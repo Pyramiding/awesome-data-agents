@@ -6,7 +6,7 @@
 
 A source-checked guide to AI data agents: architectures, implementations, semantic layers, benchmarks and production practices. Chinese notes, original-language sources.
 
-**297 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `68` 研究 · `35` 持续文档 · `25` 评测
+**311 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `82` 研究 · `35` 持续文档 · `25` 评测
 
 **资料截止：2026-11-30（Asia/Shanghai）** · [学术会议论文](#学术会议论文) · [论文与复现材料](#附代码与数据的论文) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
 
@@ -574,9 +574,32 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 
 ### 学术会议论文
 
+#### SIGIR CIKM WSDM 论文
+
+补录 **14 篇** 2026 年会议论文，覆盖表格发现、财务核对、工作簿操作、时序预测和证据评测。每条均附作者代码、数据入口与复现说明。 [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library)
+
+| 会议与轨道 | 论文 | 工程阅读重点 | 代码、数据与复现说明 |
+|---|---|---|---|
+| SIGIR 2026 · Full Research | [FollowTable](https://doi.org/10.1145/3805712.3809658) | 分开检验表主题相关性和模型是否遵守具体检索条件。 | [固定版基线与评测命令](https://github.com/AriKing11/FollowTable_Benchmark/blob/bdff0a70fdf0651276a8f22350466c327903b205/experiments/src/README.md) · [固定版四组公开检索数据](https://github.com/AriKing11/FollowTable_Benchmark/tree/bdff0a70fdf0651276a8f22350466c327903b205/data) |
+| SIGIR 2026 · Resources | [TReB](https://doi.org/10.1145/3805712.3808617) | 按表格技能定位分析失败，交叉比较文本推理与程序执行。 | [固定版 Apache-2.0 评测代码和说明](https://github.com/JT-LM/jiutian-treb/blob/b85df3df14c13d619043cc223349ab664a24e7f3/README.md#-how-to-evaluate-llms-on-treb) · [TReB 作者公开数据](https://huggingface.co/datasets/JT-LM/JIUTIAN-TReB/tree/main) |
+| SIGIR 2026 · Resources | [FinAuditing](https://doi.org/10.1145/3805712.3808578) · [Cardiff 大学公开发表版](https://orca.cardiff.ac.uk/id/eprint/188425/) | 以真实 XBRL 资料复核财务语义匹配、关系识别与数字一致性。 | [固定版 MIT 入门套件与评测说明](https://github.com/The-FinAI/FinAuditing/blob/ccf99d9b0a1610576f8997fb18b35076c9bbb838/README.md) · [作者三项财务审计数据](https://huggingface.co/collections/TheFinAI/finauditing-taxonomy-structured-auditing-68e5f80606e22454027075e7) |
+| SIGIR 2026 · Resources | [AgentSim](https://doi.org/10.1145/3805712.3808577) | 沿公开轨迹核查每一步取证，并标记模型和人工验证如何介入。 | [固定版 Apache-2.0 代码与运行说明](https://github.com/searchsim-org/sigir26-agentsim/blob/e711e3c5c66deb079e7478c8e24bb9008e1e5648/README.md) · [公开 Agent-Trace Corpus](https://huggingface.co/datasets/searchsim/agentsim-atc) · [公开多跳证据轨迹](https://huggingface.co/datasets/searchsim/agentsim-atc-multihop) |
+| SIGIR 2026 · Resources | [DeepResearch-9K](https://doi.org/10.1145/3805712.3808597) | 从高难测试集检查多步检索与工具调用，再对照作者训练配置。 | [固定版作者代码与训练评测说明](https://github.com/Applied-Machine-Learning-Lab/SIGIR2026_DeepResearch-R1/blob/93e646fbd67988a19f8a27152db893ae117d938f/README.md) · [公开 DeepResearch-9K 数据](https://huggingface.co/datasets/artillerywu/DeepResearch-9K) · [公开 DeepResearch-Hard 评测集](https://huggingface.co/datasets/artillerywu/DeepResearch-Hard) |
+| CIKM 2026 · Demo | [TabClaw](https://doi.org/10.1145/3799682.3840274) | 用样例复查执行前计划确认、多表分工和技能沉淀。 | [固定版作者代码与本地启动说明](https://github.com/ustc-table-mining/TabClaw/blob/420125a1207a25216b9d1443522a3ff0e3f1a921/README.md) · [固定版公开表格样例](https://github.com/ustc-table-mining/TabClaw/tree/420125a1207a25216b9d1443522a3ff0e3f1a921/demo_data) |
+| CIKM 2026 · Demo | [TabgenQA](https://doi.org/10.1145/3799682.3840263) | 生成可核查答案的多表求和、均值与极值题，再导出评测输入。 | [固定版 Demo 源码与 Docker 说明](https://github.com/dtalab-unimore/TabgenQA/blob/432bad6d32e4b44452288a861f24ef7b66344717/README.md) · [Gradino 固定版公开数据](https://github.com/dtalab-unimore/Gradino/tree/1669bff296816b9a27a0f8b625917299eb98173b/datasets) |
+| CIKM 2026 · Full Research | [AlphaCast](https://doi.org/10.1145/3799682.3840596) | 对照时序特征、历史案例和预测反思如何进入同一分析流程。 | [固定版代码、案例库与实验命令](https://github.com/ustc-time-series/AlphaCast/blob/aa8b70b50921753b1dbdae9e264a523052d9a331/README.md) · [论文使用的 ETT 公开数据](https://github.com/zhouhaoyi/ETDataset/tree/main/ETT-small) |
+| CIKM 2026 · Full Research | [StatSheets](https://doi.org/10.1145/3799682.3840907) | 在查数之前先测工作簿表头、单元格类型和表格范围。 | [作者 v1.1.0 代码与实验说明](https://github.com/AntoineGauquier/Structured-Prediction-for-Scalable-Spreadsheet-Table-Understanding/tree/v1.1.0) · [StatSheets 数据与复现归档](https://zenodo.org/records/21975228) |
+| CIKM 2026 · Resources | [BWOR](https://doi.org/10.1145/3799682.3840171) | 用中英成对题核对数学约束、求解器代码与目标值。 | [固定版作者 Agent 与执行说明](https://github.com/bwz96sco/or_llm_agent/blob/5dccdaab89ab91c3cb28066fe849423dc124d287/README.md) · [BWOR 公开中英题和参考答案](https://huggingface.co/datasets/SJTU/BWOR) |
+| WSDM 2026 · Full Research | [TableMind](https://doi.org/10.1145/3773966.3777932) | 让模型执行代码后复看结果，再用作者权重和公开基准评测。 | [固定版作者代码与训练评测说明](https://github.com/ustc-table-mining/TableMind/blob/af03dcc8890ca1ac30ba942925807bd5c7424f17/README.md) · [公开训练与评测数据](https://huggingface.co/datasets/Jclennon/TableMind-data) · [作者公开模型权重](https://huggingface.co/Jclennon/TableMind) |
+| WSDM 2026 · Full Research · Oral | [CoDA](https://doi.org/10.1145/3773966.3777986) | 对照分层规划与检索执行，检查取证结果如何返回规划器。 | [固定版作者代码与复现说明](https://github.com/liuxuanzhang718/CoDA/blob/d856acb6763d462e6bbe94023dd34a0f3af10200/README.md) · [FlashRAG 公开问答数据](https://huggingface.co/datasets/RUC-NLPIR/FlashRAG_datasets) |
+| WSDM 2026 · Full Research | [C²-Cite](https://doi.org/10.1145/3773966.3777933) | 分开测回答和引文，核对引用是否实际支撑结论。 | [固定版 Apache-2.0 代码和评测命令](https://github.com/BAI-LAB/c2cite/blob/3f0ac1495858e660c4acd74fcbb8065c88ce4658/README.md) · [ALCE 公开评测数据包](https://huggingface.co/datasets/princeton-nlp/ALCE-data) · [SynSciQA 训练材料](https://github.com/EdisonNi-hku/Robust_Evidence_Based_QA) |
+| WSDM 2026 · Full Research | [TimeReasoner](https://doi.org/10.1145/3773966.3777931) | 用 ETTh1 脚本检查预测窗口、推理策略与误差的关系。 | [固定版 ETTh1 实验脚本](https://github.com/ustc-time-series/TimeReasoner/blob/9bed75b6ea71b05bc57216891bb9de71122cfb68/script/ETTh1/ETTh1_96_96.py) · [ETT 公开时序数据](https://github.com/zhouhaoyi/ETDataset/tree/main/ETT-small) · [作者公开稿中的提示与实验设置](https://arxiv.org/html/2505.24511) |
+
+TabgenQA 链接底层 Gradino 已发布数据。用演示系统生成新数据需配置模型。TimeReasoner 的公开脚本覆盖 ETTh1 示例，其他数据按论文设置准备。
+
 #### AAAI IJCAI ICDE 论文
 
-补录 **14 篇** 2026 年会议论文。每篇给出会议出处、作者代码、公开数据或样例，以及一条可从文档着手的运行路线。 [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library)
+补录 **14 篇** 2026 年会议论文。每篇给出会议出处、作者代码、公开数据或样例，以及一条可从文档着手的运行路线。 [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/d676fdfc91a27d4a27b1c7d66ba2d7b780fad4db#aaai-ijcai-icde-论文)
 
 | 会议与轨道 | 论文 | 工程阅读重点 | 代码、数据与复现说明 |
 |---|---|---|---|

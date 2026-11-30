@@ -8404,9 +8404,677 @@
       "status": "published",
       "added_on": "2026-11-30",
       "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sigir-followtable-instruction-following-table-retrieval",
+      "title": "FollowTable: A Benchmark for Instruction-Following Table Retrieval",
+      "date": "2026-07-19",
+      "organization": "SIGIR 2026 · Full Research",
+      "url": "https://doi.org/10.1145/3805712.3809658",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3805712.3809658",
+      "date_evidence": "Crossref 记录 SIGIR 2026 正式版（668–678 页）于 2026-07-19 在线出版。大会在 7 月 20–24 日举行。",
+      "tags": [
+        "table-retrieval",
+        "benchmark",
+        "data-discovery",
+        "evaluation",
+        "instructions"
+      ],
+      "summary": "为同一检索主题变更具体指令，检查系统是否会按所需实体、数据字段或筛选条件改变表格排序。",
+      "use_case": "先跑 BM25 基线，分别比较仅按主题查找和带条件查找的候选排序，再用指令响应指标定位差异。",
+      "caveat": "公开包用于检索组件评测。部分稠密模型需要额外权重、许可或 API。",
+      "reading_path": [
+        {
+          "title": "固定版基线与评测命令",
+          "url": "https://github.com/AriKing11/FollowTable_Benchmark/blob/bdff0a70fdf0651276a8f22350466c327903b205/experiments/src/README.md",
+          "focus": "按作者命令先校验数据，再跑 BM25 与排序指标。"
+        },
+        {
+          "title": "固定版四组公开检索数据",
+          "url": "https://github.com/AriKing11/FollowTable_Benchmark/tree/bdff0a70fdf0651276a8f22350466c327903b205/data",
+          "focus": "对照同一主题下的不同约束和表格候选。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2605.00400"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sigir-treb-table-reasoning-skills-benchmark",
+      "title": "TReB: A Comprehensive Benchmark for Evaluating Table Reasoning Capabilities of Large Language Models",
+      "date": "2026-07-19",
+      "organization": "SIGIR 2026 · Resources",
+      "url": "https://doi.org/10.1145/3805712.3808617",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3805712.3808617",
+      "date_evidence": "Crossref 记录 SIGIR 2026 正式版（3267–3275 页）于 2026-07-19 在线出版。大会在 7 月 20–24 日举行。",
+      "tags": [
+        "table-reasoning",
+        "benchmark",
+        "data-analysis",
+        "code-generation",
+        "evaluation"
+      ],
+      "summary": "把表格推理拆成可单独评测的技能，对照文本、程序和图像等输入处理方式在相同类型任务上的表现。",
+      "use_case": "用公开任务按技能选题，再用作者评测脚本分别运行推理和判分，对照代码执行与最终结论。",
+      "caveat": "数据可从文件目录下载。不同运行方式需各自的模型配置，含自动判分的实验还需要匹配的判断模型。",
+      "reading_path": [
+        {
+          "title": "固定版 Apache-2.0 评测代码和说明",
+          "url": "https://github.com/JT-LM/jiutian-treb/blob/b85df3df14c13d619043cc223349ab664a24e7f3/README.md#-how-to-evaluate-llms-on-treb",
+          "focus": "按 run_eval.py 的推理和评判参数跑一个任务切分。"
+        },
+        {
+          "title": "TReB 作者公开数据",
+          "url": "https://huggingface.co/datasets/JT-LM/JIUTIAN-TReB/tree/main",
+          "focus": "核对表格、任务描述及参考答案。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者项目与任务说明",
+          "url": "https://jt-lm.github.io/jiutian-treb/"
+        },
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2506.18421"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sigir-finauditing-xbrl-financial-audit-benchmark",
+      "date": "2026-07-19",
+      "title": "FinAuditing: A Financial Taxonomy-Structured Multi-Document Benchmark for Evaluating LLMs",
+      "organization": "SIGIR 2026 · Resources",
+      "url": "https://doi.org/10.1145/3805712.3808578",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3805712.3808578",
+      "date_evidence": "Crossref 记录 SIGIR 2026 正式版（3456–3463 页）于 2026-07-19 在线出版。大会在 7 月 20–24 日举行。",
+      "tags": [
+        "finance",
+        "benchmark",
+        "xbrl",
+        "numerical-reasoning",
+        "verification"
+      ],
+      "summary": "从真实 XBRL 财报构造 1,102 项跨文档任务，分别评测科目语义映射、财务关系抽取和数值一致性。",
+      "use_case": "用作者提供的入门脚本或笔记本分别对照三个任务，看错误来自证据定位、科目识别还是计算。",
+      "caveat": "论文全量集与作者后续发布的小子集有独立数据卡。完整模型评测按相应版本配置。",
+      "reading_path": [
+        {
+          "title": "固定版 MIT 入门套件与评测说明",
+          "url": "https://github.com/The-FinAI/FinAuditing/blob/ccf99d9b0a1610576f8997fb18b35076c9bbb838/README.md",
+          "focus": "按本地 StartKit 或三个任务的笔记本运行。"
+        },
+        {
+          "title": "作者三项财务审计数据",
+          "url": "https://huggingface.co/collections/TheFinAI/finauditing-taxonomy-structured-auditing-68e5f80606e22454027075e7",
+          "focus": "选用与论文实验一致的 FinSM、FinRE 或 FinMR 数据版本。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "Cardiff 大学公开发表版",
+          "url": "https://orca.cardiff.ac.uk/id/eprint/188425/"
+        },
+        {
+          "title": "作者开放稿",
+          "url": "https://arxiv.org/abs/2510.08886"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sigir-agentsim-verifiable-retrieval-traces",
+      "title": "AgentSim: A Platform for Verifiable Agent-Trace Simulation",
+      "date": "2026-07-19",
+      "organization": "SIGIR 2026 · Resources",
+      "url": "https://doi.org/10.1145/3805712.3808577",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3805712.3808577",
+      "date_evidence": "Crossref 记录 SIGIR 2026 正式版（3523–3529 页）于 2026-07-19 在线出版。大会在 7 月 20–24 日举行。",
+      "tags": [
+        "trace",
+        "retrieval",
+        "evaluation",
+        "benchmark",
+        "verification"
+      ],
+      "summary": "在文档集合上模拟检索增强 Agent，记录能追溯到支撑文档的步骤轨迹，并支持模型校验和人工复核。",
+      "use_case": "先加载公开轨迹检查检索、判断与答案的对应关系，再从同一文档集合生成对照样例。",
+      "caveat": "公开轨迹为模拟数据。上游文档仍按原数据授权使用，真实线上系统的错误分布需要用自己的轨迹检查。",
+      "reading_path": [
+        {
+          "title": "固定版 Apache-2.0 代码与运行说明",
+          "url": "https://github.com/searchsim-org/sigir26-agentsim/blob/e711e3c5c66deb079e7478c8e24bb9008e1e5648/README.md",
+          "focus": "查看模拟生成、验证、导出数据和最小运行方式。"
+        },
+        {
+          "title": "公开 Agent-Trace Corpus",
+          "url": "https://huggingface.co/datasets/searchsim/agentsim-atc",
+          "focus": "从任务和轨迹切分追溯证据。"
+        },
+        {
+          "title": "公开多跳证据轨迹",
+          "url": "https://huggingface.co/datasets/searchsim/agentsim-atc-multihop",
+          "focus": "用于需要多次检索的流程对照。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2604.26653"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sigir-deepresearch-9k-agent-benchmark",
+      "title": "DeepResearch-9K: A Challenging Benchmark Dataset of Deep-Research Agent",
+      "date": "2026-07-19",
+      "organization": "SIGIR 2026 · Resources",
+      "url": "https://doi.org/10.1145/3805712.3808597",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3805712.3808597",
+      "date_evidence": "Crossref 记录 SIGIR 2026 正式版（3481–3488 页）于 2026-07-19 在线出版。大会在 7 月 20–24 日举行。",
+      "tags": [
+        "research-agent",
+        "tool-use",
+        "benchmark",
+        "retrieval",
+        "training"
+      ],
+      "summary": "用需要多步搜集证据和推理的问题训练、评测深度研究 Agent，公开作者训练样本和单独的高难测试集。",
+      "use_case": "先用高难评测切分观察工具查询与答案，再按作者说明核对独立训练配置。",
+      "caveat": "完整训练依赖 CUDA、vLLM 与相应模型和搜索配置。动态网页的可用性和内容可能变化。",
+      "reading_path": [
+        {
+          "title": "固定版作者代码与训练评测说明",
+          "url": "https://github.com/Applied-Machine-Learning-Lab/SIGIR2026_DeepResearch-R1/blob/93e646fbd67988a19f8a27152db893ae117d938f/README.md",
+          "focus": "查看检索环境和训练评测配置。"
+        },
+        {
+          "title": "公开 DeepResearch-9K 数据",
+          "url": "https://huggingface.co/datasets/artillerywu/DeepResearch-9K",
+          "focus": "核对任务格式和训练切分。"
+        },
+        {
+          "title": "公开 DeepResearch-Hard 评测集",
+          "url": "https://huggingface.co/datasets/artillerywu/DeepResearch-Hard",
+          "focus": "使用更难的测试问题核对输出与证据。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "cikm-tabclaw-interactive-spreadsheet-agent",
+      "title": "TabClaw: An Interactive and Self-Evolving Agent for Spreadsheet Manipulation and Table Reasoning",
+      "date": "2026-11-06",
+      "organization": "CIKM 2026 · Demo",
+      "url": "https://doi.org/10.1145/3799682.3840274",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3799682.3840274",
+      "date_evidence": "Crossref 记录 CIKM 2026 正式版（9097–9101 页）于 2026-11-06 在线出版。大会在 11 月 7–11 日举行。",
+      "tags": [
+        "spreadsheet",
+        "data-analysis",
+        "multi-agent",
+        "skills",
+        "workflow"
+      ],
+      "summary": "支持本地交互式工作簿分析，先让用户查看和调整计划，再并行处理多表并汇总结果。复杂操作可通过记录沉淀为可复用技能。",
+      "use_case": "在样例 CSV 或工作簿上观察计划确认、执行自检、多表聚合和技能保存。",
+      "caveat": "公开样本用于体验 Demo。运行需要配置兼容模型端点，结果依赖模型和任务数据。",
+      "reading_path": [
+        {
+          "title": "固定版作者代码与本地启动说明",
+          "url": "https://github.com/ustc-table-mining/TabClaw/blob/420125a1207a25216b9d1443522a3ff0e3f1a921/README.md",
+          "focus": "按项目配置模型，再启动网页端。"
+        },
+        {
+          "title": "固定版公开表格样例",
+          "url": "https://github.com/ustc-table-mining/TabClaw/tree/420125a1207a25216b9d1443522a3ff0e3f1a921/demo_data",
+          "focus": "选择样例测试单表分析和多表探索。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者中文项目与架构说明",
+          "url": "https://agentr1.github.io/tab-claw/"
+        },
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2606.10316"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "cikm-tabgenqa-multitable-numerical-benchmark-generator",
+      "title": "TabgenQA: A Platform for Non-Relational, Multi-Tabular, Numerical QA Benchmark Generation and LLM Evaluation",
+      "date": "2026-11-06",
+      "organization": "CIKM 2026 · Demo",
+      "url": "https://doi.org/10.1145/3799682.3840263",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3799682.3840263",
+      "date_evidence": "Crossref 记录 CIKM 2026 正式版（9102–9107 页）于 2026-11-06 在线出版。大会在 11 月 7–11 日举行。",
+      "tags": [
+        "tabular",
+        "benchmark",
+        "synthetic-data",
+        "numerical-reasoning",
+        "evaluation"
+      ],
+      "summary": "用交互界面生成非关系型的多表数值问题，可选表格规模、聚合类型和跨表依赖，检查参考答案并导出评测数据。",
+      "use_case": "用 Docker 启动 Demo，先选小规模任务生成和导出 CSV 或 JSON，再查看多表数值推理的失败样例。",
+      "caveat": "演示生成需要模型 API。公开数据入口指向底层 Gradino 的固定样例，和用新配置生成的 Demo 输出分别记录。",
+      "reading_path": [
+        {
+          "title": "固定版 Demo 源码与 Docker 说明",
+          "url": "https://github.com/dtalab-unimore/TabgenQA/blob/432bad6d32e4b44452288a861f24ef7b66344717/README.md",
+          "focus": "按启动步骤生成一个小批次，检查问题、表格与参考答案。"
+        },
+        {
+          "title": "Gradino 固定版公开数据",
+          "url": "https://github.com/dtalab-unimore/Gradino/tree/1669bff296816b9a27a0f8b625917299eb98173b/datasets",
+          "focus": "先查看底层生成器的公开数据结构和任务样例。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者机构公开论文入口",
+          "url": "https://www.eurecom.edu/en/publication/9032"
+        },
+        {
+          "title": "作者实验室 Demo 获奖说明",
+          "url": "https://www.dtalab.unimore.it/tabgenqa-wins-best-demo-paper-award-at-cikm-2026/"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "cikm-alphacast-agentic-time-series-forecasting",
+      "date": "2026-11-06",
+      "title": "AlphaCast: A Human Wisdom-LLM Intelligence Co-Reasoning Framework for Time Series Forecasting",
+      "organization": "CIKM 2026 · Full Research",
+      "url": "https://doi.org/10.1145/3799682.3840596",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3799682.3840596",
+      "date_evidence": "Crossref 记录 CIKM 2026 正式版（6322–6333 页）于 2026-11-06 在线出版。大会在 11 月 7–11 日举行。",
+      "tags": [
+        "time-series",
+        "forecasting",
+        "data-analysis",
+        "multi-agent",
+        "verification"
+      ],
+      "summary": "用调查、生成和反思三个环节做时序预测，结合时间特征、领域资料和历史案例，核对中间预测并在预算内修订。",
+      "use_case": "选论文使用的 ETTh 或 ETTm 公开数据，对照案例检索、预测输出及反思前后的变化。",
+      "caveat": "作者代码提供运行与构建案例库步骤。需自行准备数据、模型服务和相应检查点，作者案例库构建示例使用 CUDA。",
+      "reading_path": [
+        {
+          "title": "固定版代码、案例库与实验命令",
+          "url": "https://github.com/ustc-time-series/AlphaCast/blob/aa8b70b50921753b1dbdae9e264a523052d9a331/README.md",
+          "focus": "按文档配置数据及检查点，再运行案例库构建和 run_experiment.py。"
+        },
+        {
+          "title": "论文使用的 ETT 公开数据",
+          "url": "https://github.com/zhouhaoyi/ETDataset/tree/main/ETT-small",
+          "focus": "用公开 ETTh 或 ETTm 数据，按论文窗口和模型设置复查。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文与实验设置",
+          "url": "https://arxiv.org/html/2511.08947"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "cikm-statsheets-spreadsheet-structure-benchmark",
+      "title": "Structured Prediction for Scalable Spreadsheet Table Understanding: From Cell Types to Table Ranges",
+      "date": "2026-11-06",
+      "organization": "CIKM 2026 · Full Research",
+      "url": "https://doi.org/10.1145/3799682.3840907",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3799682.3840907",
+      "date_evidence": "Crossref 记录 CIKM 2026 正式版（1303–1313 页）于 2026-11-06 在线出版。大会在 11 月 7–11 日举行。",
+      "tags": [
+        "spreadsheet",
+        "benchmark",
+        "data-ingestion",
+        "schema",
+        "evaluation"
+      ],
+      "summary": "发布 14 家机构的 737 张统计工作表，标注单元格语义与 818 个表格区域。可检验数据导入时表头、单位与边界是否识别正确。",
+      "use_case": "先读作者复现包的单元格分类和区域提取流程，再用一份公开统计表比较标注和输出。",
+      "caveat": "MIT 覆盖代码，CC BY 4.0 覆盖标注。原始工作表各有数据条款，可从归档清单核对。该成果用于评测表格解析组件。",
+      "reading_path": [
+        {
+          "title": "作者 v1.1.0 代码与实验说明",
+          "url": "https://github.com/AntoineGauquier/Structured-Prediction-for-Scalable-Spreadsheet-Table-Understanding/tree/v1.1.0",
+          "focus": "查看单元格分类与表格范围提取步骤。"
+        },
+        {
+          "title": "StatSheets 数据与复现归档",
+          "url": "https://zenodo.org/records/21975228",
+          "focus": "下载带来源清单、标注和脚本的版本化归档。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者公开论文 PDF",
+          "url": "https://pierre.senellart.com/publications/gauquier2026structured.pdf"
+        },
+        {
+          "title": "作者扩展版本",
+          "url": "https://arxiv.org/abs/2608.16050"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "cikm-bwor-bilingual-optimization-benchmark",
+      "title": "BWOR: A Bilingual Benchmark for Modeling and Solving Operations Research Problems from Natural Language",
+      "date": "2026-11-06",
+      "organization": "CIKM 2026 · Resources",
+      "url": "https://doi.org/10.1145/3799682.3840171",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3799682.3840171",
+      "date_evidence": "Crossref 记录 CIKM 2026 正式版（9051–9054 页）于 2026-11-06 在线出版。大会在 11 月 7–11 日举行。",
+      "tags": [
+        "benchmark",
+        "operations-research",
+        "numerical-reasoning",
+        "code-generation",
+        "execution"
+      ],
+      "summary": "用 82 道中英双语运筹题检验从自然语言到数学建模、求解器代码和数值目标值的过程，按运行结果对答案验真。",
+      "use_case": "选中英对应题比较约束、目标和生成脚本，运行作者 Agent 参考流程，复查求解器结果。",
+      "caveat": "题目为公开教学式运筹案例。执行时按题目和作者配置安装相应求解器并配置模型，商业求解器适用其使用条款。",
+      "reading_path": [
+        {
+          "title": "固定版作者 Agent 与执行说明",
+          "url": "https://github.com/bwz96sco/or_llm_agent/blob/5dccdaab89ab91c3cb28066fe849423dc124d287/README.md",
+          "focus": "查看建模、代码生成和调试步骤，按环境要求跑一题。"
+        },
+        {
+          "title": "BWOR 公开中英题和参考答案",
+          "url": "https://huggingface.co/datasets/SJTU/BWOR",
+          "focus": "选择对应语言和题目，核查目标值。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "公开数据的 Zenodo 归档",
+          "url": "https://zenodo.org/records/20120692"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "wsdm-tablemind-programmatic-table-agent",
+      "date": "2026-02-21",
+      "title": "TableMind: An Autonomous Programmatic Agent for Tool-Augmented Table Reasoning",
+      "organization": "WSDM 2026 · Full Research",
+      "url": "https://doi.org/10.1145/3773966.3777932",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3773966.3777932",
+      "date_evidence": "Crossref 记录 WSDM 2026 正式版（260–270 页）于 2026-02-21 在线出版。大会在 2 月 22–26 日举行。",
+      "tags": [
+        "table-reasoning",
+        "tool-use",
+        "data-analysis",
+        "training",
+        "execution"
+      ],
+      "summary": "把复杂表格问题拆成计划、代码执行和反思迭代，使用监督轨迹和强化学习训练小模型调用工具、核对数字和修正分析。",
+      "use_case": "先用公开模型及评测切分走一条表格分析链路，核对中间代码与最后答案，再根据作者数据对照训练过程。",
+      "caveat": "完整训练需按作者环境配置模型和 GPU。跨基准比较需固定数据来源、部署与评测版本。",
+      "reading_path": [
+        {
+          "title": "固定版作者代码与训练评测说明",
+          "url": "https://github.com/ustc-table-mining/TableMind/blob/af03dcc8890ca1ac30ba942925807bd5c7424f17/README.md",
+          "focus": "按作者工作流配置训练与评测环境。"
+        },
+        {
+          "title": "公开训练与评测数据",
+          "url": "https://huggingface.co/datasets/Jclennon/TableMind-data",
+          "focus": "核对各数据切分和表格任务字段。"
+        },
+        {
+          "title": "作者公开模型权重",
+          "url": "https://huggingface.co/Jclennon/TableMind",
+          "focus": "选用论文相应模型验证推理输出。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2509.06278"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "wsdm-coda-context-decoupled-retrieval-agent",
+      "title": "CoDA: A Context-Decoupled Hierarchical Agent with Reinforcement Learning",
+      "date": "2026-02-21",
+      "organization": "WSDM 2026 · Full Research · Oral",
+      "url": "https://doi.org/10.1145/3773966.3777986",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3773966.3777986",
+      "date_evidence": "Crossref 记录 WSDM 2026 正式版（436–446 页）于 2026-02-21 在线出版。大会在 2 月 22–26 日举行。",
+      "tags": [
+        "retrieval",
+        "orchestration",
+        "training",
+        "multi-hop",
+        "context"
+      ],
+      "summary": "高层规划器保留问题和子目标，低层检索执行器在独立上下文里查证并回传简短结果，减少原始文档挤占规划上下文。",
+      "use_case": "从公开多跳问题中选样本，检查规划、取证和短结果回传如何分开，并对照完整文档提示的行为。",
+      "caveat": "该研究关注多跳检索编排。完整复现需部署本地检索器、准备维基百科语料并按配置运行模型训练或评测。",
+      "reading_path": [
+        {
+          "title": "固定版作者代码与复现说明",
+          "url": "https://github.com/liuxuanzhang718/CoDA/blob/d856acb6763d462e6bbe94023dd34a0f3af10200/README.md",
+          "focus": "查阅语料下载和检索环境，按训练或评测入口运行。"
+        },
+        {
+          "title": "FlashRAG 公开问答数据",
+          "url": "https://huggingface.co/datasets/RUC-NLPIR/FlashRAG_datasets",
+          "focus": "按作者说明选择适合的多跳切分。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2512.12716"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "wsdm-c2-cite-contextual-attribution",
+      "title": "C²-Cite: Contextual-Aware Citation Generation for Attributed Large Language Models",
+      "date": "2026-02-21",
+      "organization": "WSDM 2026 · Full Research",
+      "url": "https://doi.org/10.1145/3773966.3777933",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3773966.3777933",
+      "date_evidence": "Crossref 记录 WSDM 2026 正式版（871–880 页）于 2026-02-21 在线出版。大会在 2 月 22–26 日举行。",
+      "tags": [
+        "citations",
+        "evidence",
+        "verification",
+        "evaluation",
+        "retrieval"
+      ],
+      "summary": "在生成文本时显式选择能支撑陈述的上下文文档，通过证据约束和评测检查归因表现。",
+      "use_case": "从 ALCE 公开任务开始，把答案覆盖、引用是否对应证据和引用完整性分别评估。",
+      "caveat": "这是引用归因组件。运行需要 CUDA 和匹配的模型配置，作者后续扩展稿与会议原版需分别对照。",
+      "reading_path": [
+        {
+          "title": "固定版 Apache-2.0 代码和评测命令",
+          "url": "https://github.com/BAI-LAB/c2cite/blob/3f0ac1495858e660c4acd74fcbb8065c88ce4658/README.md",
+          "focus": "按下载评测数据和运行 c2cite.py 的说明对照配置。"
+        },
+        {
+          "title": "ALCE 公开评测数据包",
+          "url": "https://huggingface.co/datasets/princeton-nlp/ALCE-data",
+          "focus": "取得作者评测脚本所用的 ALCE 数据文件。"
+        },
+        {
+          "title": "SynSciQA 训练材料",
+          "url": "https://github.com/EdisonNi-hku/Robust_Evidence_Based_QA",
+          "focus": "了解合成问答与证据数据的来源和处理。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放扩展稿",
+          "url": "https://arxiv.org/abs/2602.00004"
+        },
+        {
+          "title": "ALCE 评测实现和指标",
+          "url": "https://github.com/princeton-nlp/ALCE"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "wsdm-timereasoner-time-series-reasoning",
+      "date": "2026-02-21",
+      "title": "Can Slow-Thinking LLMs Reason Over Time? Empirical Studies in Time Series Forecasting",
+      "organization": "WSDM 2026 · Full Research",
+      "url": "https://doi.org/10.1145/3773966.3777931",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3773966.3777931",
+      "date_evidence": "Crossref 记录 WSDM 2026 正式版（99–110 页）于 2026-02-21 在线出版。大会在 2 月 22–26 日举行。",
+      "tags": [
+        "time-series",
+        "forecasting",
+        "data-analysis",
+        "evaluation",
+        "benchmark"
+      ],
+      "summary": "把时序预测表述为带上下文条件的推理过程，对照直接生成、分段推理与历史窗口对误差的影响。",
+      "use_case": "先用作者 ETTh1 脚本和公开 ETT 切分，核对回看长度、预测窗口与误差随时间步的变化。",
+      "caveat": "作者公开脚本覆盖 ETTh1 示例。复现整套实验需按论文准备其他数据切分和模型接口。",
+      "reading_path": [
+        {
+          "title": "固定版 ETTh1 实验脚本",
+          "url": "https://github.com/ustc-time-series/TimeReasoner/blob/9bed75b6ea71b05bc57216891bb9de71122cfb68/script/ETTh1/ETTh1_96_96.py",
+          "focus": "查看数据路径、历史长度和预测参数。"
+        },
+        {
+          "title": "ETT 公开时序数据",
+          "url": "https://github.com/zhouhaoyi/ETDataset/tree/main/ETT-small",
+          "focus": "选择 ETTh1 或 ETTh2 的 CSV 文件。"
+        },
+        {
+          "title": "作者公开稿中的提示与实验设置",
+          "url": "https://arxiv.org/html/2505.24511",
+          "focus": "结合论文第 4、5 节对照模型提示、窗口设置和指标。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-sigir-cikm-wsdm",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-11-30",
+      "window_start": "2026-01-01",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "d676fdfc91a27d4a27b1c7d66ba2d7b780fad4db",
+      "previous_total": 297,
+      "added_total": 14,
+      "updated_total": 0,
+      "added_ids": [
+        "sigir-followtable-instruction-following-table-retrieval",
+        "sigir-treb-table-reasoning-skills-benchmark",
+        "sigir-finauditing-xbrl-financial-audit-benchmark",
+        "sigir-agentsim-verifiable-retrieval-traces",
+        "sigir-deepresearch-9k-agent-benchmark",
+        "cikm-tabclaw-interactive-spreadsheet-agent",
+        "cikm-tabgenqa-multitable-numerical-benchmark-generator",
+        "cikm-alphacast-agentic-time-series-forecasting",
+        "cikm-statsheets-spreadsheet-structure-benchmark",
+        "cikm-bwor-bilingual-optimization-benchmark",
+        "wsdm-tablemind-programmatic-table-agent",
+        "wsdm-coda-context-decoupled-retrieval-agent",
+        "wsdm-c2-cite-contextual-attribution",
+        "wsdm-timereasoner-time-series-reasoning"
+      ],
+      "updated_ids": [],
+      "review_note": "补录 SIGIR 5 篇、CIKM 5 篇、WSDM 4 篇。核验正式出版、会议轨道及公开作者材料，注明预生成数据、演示和复现依赖。"
+    },
     {
       "id": "2026-11-30-aaai-ijcai-icde",
       "kind": "thematic-enrichment",

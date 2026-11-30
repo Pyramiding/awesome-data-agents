@@ -4,9 +4,15 @@
 
 这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
 
+## SIGIR CIKM WSDM 论文
+
+- 补录 **14 篇**，累计 **297 → 311 条**。SIGIR 5 篇、CIKM 5 篇、WSDM 4 篇。 [README 论文表](README.md#sigir-cikm-wsdm-论文) · [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/d676fdfc91a27d4a27b1c7d66ba2d7b780fad4db)
+- **出版状态** 正式出版日期按 ACM DOI 登记，会期单独记录。根据官方议程标注 Full Research、Resources 与 Demo。
+- **复现条件** FollowTable 提供 BM25 基线，FinAuditing 提供真实 XBRL 派生评测，TabgenQA 链接底层 Gradino 数据与独立生成步骤。TimeReasoner 的公开脚本覆盖 ETTh1 示例。核验材料，未逐篇运行实验。
+
 ## AAAI IJCAI ICDE 论文
 
-- 补录 **14 篇**，累计 **283 → 297 条**。AAAI 5 篇、IJCAI-ECAI 3 篇、ICDE 6 篇。 [README 论文表](README.md#aaai-ijcai-icde-论文) · [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/3ea14f14c3e3c8c98a4f7f68fa06a4214369dc47)
+- 补录 **14 篇**，累计 **283 → 297 条**。AAAI 5 篇、IJCAI-ECAI 3 篇、ICDE 6 篇。 [README 论文表](README.md#aaai-ijcai-icde-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/d676fdfc91a27d4a27b1c7d66ba2d7b780fad4db#aaai-ijcai-icde-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/3ea14f14c3e3c8c98a4f7f68fa06a4214369dc47)
 - **出版状态** 使用 AAAI 论文集、IJCAI 官方论文页、ICDE 议程与 DOI 登记。IJCAI 和 ICDE 的出版记录只精确到月，会期单独注明。
 - **复现条件** 为每篇核对代码、数据入口和运行说明。IN-VKGE 的运行命令需采用实际发布的数据文件名，Hexgen-Flow 公开的是调度模拟器及轨迹。核验覆盖文档与样例入口，未逐篇执行实验。
 
