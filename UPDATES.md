@@ -4,9 +4,15 @@
 
 这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
 
+## NAACL EACL COLING 论文
+
+- 补录 **15 篇**，累计 **311 → 326 条**。NAACL 2025 4 篇、EACL 2026 6 篇、COLING 2025 5 篇。 [README 论文表](README.md#naacl-eacl-coling-论文) · [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/aa6337b807d45b1aae03e49f3cfc86548b8cecd6)
+- **出版状态** NAACL 和 COLING 回查最近已正式出版的 2025 届。EACL 回查 2026 届。发表月份和轨道使用正式论文集。 [NAACL 2025](https://aclanthology.org/events/naacl-2025/) · [EACL 2026](https://aclanthology.org/events/eacl-2026/) · [COLING 2025](https://aclanthology.org/events/coling-2025/)
+- **复现条件** PRACTIQ 附从公开 Spider 数据重建样例的流程。MiMoTable 公开工作簿与提示构建脚本，完整模型调用和批量评分须自行接入。ClinSQL 的任务和评测代码可访问，临床原库需独立授权。已核对材料，未逐篇运行实验。
+
 ## SIGIR CIKM WSDM 论文
 
-- 补录 **14 篇**，累计 **297 → 311 条**。SIGIR 5 篇、CIKM 5 篇、WSDM 4 篇。 [README 论文表](README.md#sigir-cikm-wsdm-论文) · [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/d676fdfc91a27d4a27b1c7d66ba2d7b780fad4db)
+- 补录 **14 篇**，累计 **297 → 311 条**。SIGIR 5 篇、CIKM 5 篇、WSDM 4 篇。 [README 论文表](README.md#sigir-cikm-wsdm-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/aa6337b807d45b1aae03e49f3cfc86548b8cecd6#sigir-cikm-wsdm-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/d676fdfc91a27d4a27b1c7d66ba2d7b780fad4db)
 - **出版状态** 正式出版日期按 ACM DOI 登记，会期单独记录。根据官方议程标注 Full Research、Resources 与 Demo。
 - **复现条件** FollowTable 提供 BM25 基线，FinAuditing 提供真实 XBRL 派生评测，TabgenQA 链接底层 Gradino 数据与独立生成步骤。TimeReasoner 的公开脚本覆盖 ETTh1 示例。核验材料，未逐篇运行实验。
 

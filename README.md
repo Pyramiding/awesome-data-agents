@@ -6,7 +6,7 @@
 
 A source-checked guide to AI data agents: architectures, implementations, semantic layers, benchmarks and production practices. Chinese notes, original-language sources.
 
-**311 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `82` 研究 · `35` 持续文档 · `25` 评测
+**326 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `97` 研究 · `35` 持续文档 · `25` 评测
 
 **资料截止：2026-11-30（Asia/Shanghai）** · [学术会议论文](#学术会议论文) · [论文与复现材料](#附代码与数据的论文) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
 
@@ -349,7 +349,7 @@ Trace → Evals → 回归 → 反馈/记忆
 
 这里的 **Data Agent** 指能在受治理的数据环境中，自主完成部分或全部数据发现、语义理解、查询/代码生成、执行、验证、分析、可视化、报告或后续行动的智能体系统。它不等同于只有一次 Text-to-SQL 调用的聊天框。
 
-- 优先一手来源；必须能核验到 2026 年日期或重要更新，并包含可复用的架构、实现或评测信息。
+- 优先可核验的一手架构、实现和评测资料。目录以 2026 年材料为主，指定会议的专题回查可补录较早届次，并保留发表日期。
 - 厂商内部数字只按“发布方自述”记录，不做跨系统排名；无项目级许可证的仓库只称“公开源码”。
 - `🧪` 为研究或早期项目；`♻️` 为旧项目的 2026 重要更新；`📅` 为截止日仅有议程，不能视作已有回放；`🗄️` 为已归档实现。
 
@@ -574,9 +574,33 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 
 ### 学术会议论文
 
+#### NAACL EACL COLING 论文
+
+补录 **15 篇**，覆盖 EACL 2026，以及 NAACL 和 COLING 最近已公开的 2025 届。各条沿用 ACL Anthology 的发表月份，作者文档另列代码版本、数据与运行条件。 [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library)
+
+| 会议与轨道 | 论文 | 工程阅读重点 | 代码、数据与复现说明 |
+|---|---|---|---|
+| NAACL 2025 · 主会 | [PRACTIQ](https://aclanthology.org/2025.naacl-long.13/) | 先判断问题能否回答，再评估澄清、拒答和 SQL 执行。 | [固定版作者四步数据生成和运行说明](https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql/blob/03d8ff1a530c8a3c3e6c5eb581fdb1b216808619/README.md) · [Spider 公开源数据和数据库](https://yale-lily.github.io/spider) |
+| NAACL 2025 · 主会 | [MSc-SQL](https://aclanthology.org/2025.naacl-long.107/) | 用同一批候选比较选错查询和模型没生成正确查询的区别。 | [固定版 MIT 代码、Docker 和评分命令](https://github.com/layer6ai-labs/msc-sql/blob/0ea255f7da533f02945893639b15a249e05d3c2c/README.md) · [BIRD 公开任务和 SQLite 库](https://bird-bench.github.io/) |
+| NAACL 2025 · Findings | [MMAU](https://aclanthology.org/2025.findings-naacl.267/) | 用离线测试分开评估工具规划与工具执行。 | [固定版 AXLearn 评测说明](https://github.com/apple/axlearn/blob/34aed43c1b6e581c4753d06d7cbeedd5010ef26b/docs/research/mmau/README.md) · [MMAU 公开评测文件](https://huggingface.co/datasets/apple/mmau/tree/main) |
+| NAACL 2025 · Industry | [H&PS Traffic Incidents](https://aclanthology.org/2025.naacl-industry.4/) | 用真实交通记录复查事件问答能否对齐时间、地点和类别。 | [固定版演示代码与 Notebook 说明](https://github.com/ComputerVisionFans/LLM-Hallucination-Traffic-Incidents-Dataset/blob/f2ad9cc8b1a38fc361fefa6e8b385181083540b0/README.md) · [固定版交通事件样本](https://github.com/ComputerVisionFans/LLM-Hallucination-Traffic-Incidents-Dataset/blob/f2ad9cc8b1a38fc361fefa6e8b385181083540b0/database.json) · [作者发布的完整历史记录归档](https://github.com/ComputerVisionFans/LLM-Hallucination-Traffic-Incidents-Dataset/blob/f2ad9cc8b1a38fc361fefa6e8b385181083540b0/original/Wiener_2013-2023_FullDataset.json.zip) |
+| EACL 2026 · Findings | [FeatEng](https://aclanthology.org/2026.findings-eacl.308/) | 运行生成的特征代码，用下游模型的分数变化评估实际收益。 | [固定版 Apache-2.0 代码与评测命令](https://github.com/FeatEng/FeatEng/blob/e84a86cc17bb954dd53771211699f7da5c02528c/README.md) · [公开基准任务与提示](https://huggingface.co/datasets/FeatEng/Benchmark) · [公开训练与测试表格](https://huggingface.co/datasets/FeatEng/Data) |
+| EACL 2026 · 主会 | [ClinSQL](https://aclanthology.org/2026.eacl-long.64/) | 区分临床筛选逻辑的评分与数据库实际执行结果。 | [固定版 MIT 代码及数据库评测说明](https://github.com/Barryshen1/ClinSQL/blob/1d819960eb3ce3ac0e9beb4e801810a05735fd58/README.md) · [公开 ClinSQL 基准及评分材料](https://huggingface.co/datasets/yifeis02/ClinSQL/tree/main) |
+| EACL 2026 · Findings | [LitE-SQL](https://aclanthology.org/2026.findings-eacl.186/) | 把向量选表和执行反馈纠错分开检查。 | [固定版 MIT 代码、训练与评测说明](https://github.com/shengminp/LitE-SQL/blob/e591873da0e4775bc9e830afd77beb3258d2acf6/README.md) · [BIRD 官方数据](https://bird-bench.github.io/) · [Spider 官方数据](https://yale-lily.github.io/spider) |
+| EACL 2026 · Findings | [Role-Conditioned Refusals](https://aclanthology.org/2026.findings-eacl.316/) | 按角色重复同一问数任务，核对应允许、应拒绝与误拒情况。 | [固定版生成代码与 PostgreSQL 配置说明](https://github.com/klisura-code/LLM-Access-Control-Datasets/blob/9179b2ec6d84df56803cbbeb2650cd86b7c1b56f/README.md) · [固定版 Spider 与 BIRD 角色策略数据](https://github.com/klisura-code/LLM-Access-Control-Datasets/tree/9179b2ec6d84df56803cbbeb2650cd86b7c1b56f/data) |
+| EACL 2026 · 主会 | [T²-RAGBench](https://aclanthology.org/2026.eacl-long.8/) | 沿问题、检索证据到数值答案核对财报问答。 | [固定版作者实现与评测配置](https://github.com/uhh-hcds/g4kmu-paper/tree/b35ef5f41e726d99a16ff4773b10112a1fdd1ea7) · [作者公开财报问答数据](https://huggingface.co/datasets/G4KMU/t2-ragbench) · [作者评测提交格式](https://t2ragbench.demo.hcds.uni-hamburg.de/submission.html) |
+| EACL 2026 · Findings | [MapAgent](https://aclanthology.org/2026.findings-eacl.67/) | 对照不同地理数据源的工具路由与多步求解。 | [固定版作者代码、单样本与本地测试说明](https://github.com/Hasebul/MapAgent/blob/c5d1bce2f8045157cd60d59c02b8dff28a44bbb5/README.md) · [固定版四组地理空间任务](https://github.com/Hasebul/MapAgent/tree/c5d1bce2f8045157cd60d59c02b8dff28a44bbb5/datasets_dir) |
+| COLING 2025 · 主会 | [MAC-SQL](https://aclanthology.org/2025.coling-main.36/) | 观察选表、问题拆解与 SQL 执行纠错怎样接力。 | [固定版作者代码、SQLite 示例和评分命令](https://github.com/wbbeyourself/MAC-SQL/blob/31a9df5e0d520be4769be57a4b9022e5e34a14f4/README.md) · [BIRD 公开任务和数据库](https://bird-bench.github.io/) · [Spider 公开数据](https://yale-lily.github.io/spider) |
+| COLING 2025 · 主会 | [MiMoTable](https://aclanthology.org/2025.coling-main.173/) | 对照工作簿问答、编辑和可视化的不同交付件。 | [固定版 MIT 代码与提示构建说明](https://github.com/jasonNLP/MiMoTable/blob/96ff0bc7b38f4d79e709875296ea4919940b5fe3/README.md) · [固定版公开工作簿与任务](https://github.com/jasonNLP/MiMoTable/tree/96ff0bc7b38f4d79e709875296ea4919940b5fe3/data) |
+| COLING 2025 · 主会 | [MURRE](https://aclanthology.org/2025.coling-main.386/) | 检查逐跳找表能否补齐跨表查询所需的表。 | [固定版检索、SQL 生成与评测说明](https://github.com/zhxlia/Murre/blob/d905f0fa588d49faca588bd7f6e838e46449ae77/README.md) · [固定版 Spider 与 BIRD 派生任务](https://github.com/zhxlia/Murre/tree/d905f0fa588d49faca588bd7f6e838e46449ae77/dataset) |
+| COLING 2025 · 主会 | [GraphOTTER](https://aclanthology.org/2025.coling-main.368/) | 沿表头层级和单元格关系追踪答案出处。 | [固定版图推理与启动说明](https://github.com/JDing0521/GraphOTTER/blob/f3b959eae8a090bf3df8996f39b7924050533513/README.md) · [固定版 HiTab 和 AIT-QA 任务资料](https://github.com/JDing0521/GraphOTTER/tree/f3b959eae8a090bf3df8996f39b7924050533513/dataset) |
+| COLING 2025 · 主会 | [FuncEvalGMN](https://aclanthology.org/2025.coling-main.308/) | 当数据库内容不可用时，用 SQL 对实测图评分的误判。 | [固定版作者代码与训练、评测说明](https://github.com/Leon0-0/FuncEvalGMN/blob/a92c37be21f9f32669d5113ad50bf3263c0d8144/README.md) · [公开 SQL 对及标签](https://github.com/Leon0-0/FuncEvalGMN/tree/a92c37be21f9f32669d5113ad50bf3263c0d8144/GMN/database) |
+
+PRACTIQ 可从公开 Spider 数据生成样例。MiMoTable 提供工作簿和提示构建脚本，完整评测需另接模型与评分流程。ClinSQL 的任务和评分规则可直接查看，完整数据库执行需单独申请原数据。
+
 #### SIGIR CIKM WSDM 论文
 
-补录 **14 篇** 2026 年会议论文，覆盖表格发现、财务核对、工作簿操作、时序预测和证据评测。每条均附作者代码、数据入口与复现说明。 [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library)
+补录 **14 篇** 2026 年会议论文，覆盖表格发现、财务核对、工作簿操作、时序预测和证据评测。每条均附作者代码、数据入口与复现说明。 [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/aa6337b807d45b1aae03e49f3cfc86548b8cecd6#sigir-cikm-wsdm-论文)
 
 | 会议与轨道 | 论文 | 工程阅读重点 | 代码、数据与复现说明 |
 |---|---|---|---|

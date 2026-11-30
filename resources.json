@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "as_of": "2026-11-30",
   "timezone": "Asia/Shanghai",
-  "scope": "2026-focused Data Agent architectures, public implementations, evaluations, papers, talks, and living documentation",
+  "scope": "2026-focused Data Agent architectures, public implementations, evaluations, papers, talks, and living documentation with selected papers from earlier conference editions",
   "resources": [
     {
       "id": "aws-sagemaker-context",
@@ -9043,9 +9043,637 @@
       "status": "published",
       "added_on": "2026-11-30",
       "last_verified": "2026-11-30"
+    },
+    {
+      "id": "naacl-practiq-conversational-ambiguity-text-to-sql",
+      "title": "PRACTIQ: A Practical Conversational Text-to-SQL dataset with Ambiguous and Unanswerable Queries",
+      "date": "2025-04",
+      "organization": "NAACL 2025 · 主会",
+      "url": "https://aclanthology.org/2025.naacl-long.13/",
+      "evidence_url": "https://aclanthology.org/2025.naacl-long.13/",
+      "date_evidence": "ACL Anthology 记录正式发表月份为 2025-04（255–273 页）。NAACL 2025 会期为 4 月 29 日至 5 月 4 日。",
+      "tags": [
+        "text-to-sql",
+        "conversation",
+        "benchmark",
+        "ambiguity",
+        "evaluation"
+      ],
+      "summary": "把现实问数中的含混和无法回答情况纳入多轮流程，记录何时先澄清、何时提示数据不足，以及何时能继续生成 SQL。",
+      "use_case": "从 Spider 开发数据重建一小批澄清和拒答样例，分别核查分类、回复及可执行 SQL。",
+      "caveat": "固定作者仓库提供生成代码和单元测试。复现说明以公开 Spider 输入和再生成流程为主，需配置模型端点。作者代码标注非商业条款。",
+      "reading_path": [
+        {
+          "title": "固定版作者四步数据生成和运行说明",
+          "url": "https://github.com/amazon-science/conversational-ambiguous-unanswerable-text2sql/blob/03d8ff1a530c8a3c3e6c5eb581fdb1b216808619/README.md",
+          "focus": "用生成、分类、SQL 和说明步骤重建小批数据。"
+        },
+        {
+          "title": "Spider 公开源数据和数据库",
+          "url": "https://yale-lily.github.io/spider",
+          "focus": "按作者路径准备复跑所需的公开原始数据。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "Amazon Science 项目论文页",
+          "url": "https://www.amazon.science/publications/practiq-a-practical-conversational-text-to-sql-dataset-with-ambiguous-and-unanswerable-queries"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "naacl-msc-sql-multiple-candidate-verification",
+      "title": "MSc-SQL: Multi-Sample Critiquing Small Language Models For Text-To-SQL Translation",
+      "date": "2025-04",
+      "organization": "NAACL 2025 · 主会",
+      "url": "https://aclanthology.org/2025.naacl-long.107/",
+      "evidence_url": "https://aclanthology.org/2025.naacl-long.107/",
+      "date_evidence": "ACL Anthology 记录正式发表月份为 2025-04（2145–2160 页）。NAACL 2025 会期为 4 月 29 日至 5 月 4 日。",
+      "tags": [
+        "text-to-sql",
+        "evaluation",
+        "ranking",
+        "verification",
+        "execution"
+      ],
+      "summary": "让小模型生成多个候选 SQL，再用批评模型联同候选执行信息选择结果，可单独复查生成和排序阶段。",
+      "use_case": "复用作者 Docker 配置和 BIRD 开发集，先生成候选，再分别看选择前后的执行结果和失败样例。",
+      "caveat": "评测需准备基准 SQLite 文件和兼容模型权重。作为候选生成与选择组件使用时，仍要检查上游选表和数据库配置。",
+      "reading_path": [
+        {
+          "title": "固定版 MIT 代码、Docker 和评分命令",
+          "url": "https://github.com/layer6ai-labs/msc-sql/blob/0ea255f7da533f02945893639b15a249e05d3c2c/README.md",
+          "focus": "按生成、批评和 run_eval.py 步骤对照输出。"
+        },
+        {
+          "title": "BIRD 公开任务和 SQLite 库",
+          "url": "https://bird-bench.github.io/",
+          "focus": "准备开发集的模式和原始执行库。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "naacl-mmau-agent-tool-planning-benchmark",
+      "title": "MMAU: A Holistic Benchmark of Agent Capabilities Across Diverse Domains",
+      "date": "2025-04",
+      "organization": "NAACL 2025 · Findings",
+      "url": "https://aclanthology.org/2025.findings-naacl.267/",
+      "evidence_url": "https://aclanthology.org/2025.findings-naacl.267/",
+      "date_evidence": "ACL Anthology 记录正式发表月份为 2025-04（4752–4780 页）。NAACL 2025 会期为 4 月 29 日至 5 月 4 日。",
+      "tags": [
+        "benchmark",
+        "data-science",
+        "tool-use",
+        "planning",
+        "evaluation"
+      ],
+      "summary": "离线测评工具调用、工作流依赖、编程与数学等能力，包含数据科学与机器学习编码任务。",
+      "use_case": "用 AXLearn 公开评测路径先检查工具规划和调用结果，再查看数据科学题目与实际可运行子集。",
+      "caveat": "固定版本提供工具调用、规划等的公开评测路径。README 将 Kaggle 数据科学评测器列为待补。",
+      "reading_path": [
+        {
+          "title": "固定版 AXLearn 评测说明",
+          "url": "https://github.com/apple/axlearn/blob/34aed43c1b6e581c4753d06d7cbeedd5010ef26b/docs/research/mmau/README.md",
+          "focus": "按作者文档运行已公开的工具规划或执行评测。"
+        },
+        {
+          "title": "MMAU 公开评测文件",
+          "url": "https://huggingface.co/datasets/apple/mmau/tree/main",
+          "focus": "从文件目录查看各类任务及其覆盖范围。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "naacl-traffic-incidents-spatiotemporal-benchmark",
+      "title": "How LLMs React to Industrial Spatio-Temporal Data? Assessing Hallucination with a Novel Traffic Incident Benchmark Dataset",
+      "date": "2025-04",
+      "organization": "NAACL 2025 · Industry",
+      "url": "https://aclanthology.org/2025.naacl-industry.4/",
+      "evidence_url": "https://aclanthology.org/2025.naacl-industry.4/",
+      "date_evidence": "ACL Anthology 将 Industry Track 论文（36–53 页）记为 2025-04 发表。NAACL 2025 会期为 4 月 29 日至 5 月 4 日。",
+      "tags": [
+        "geospatial",
+        "time-series",
+        "benchmark",
+        "industrial",
+        "retrieval"
+      ],
+      "summary": "用真实交通事件检验模型能否按日期、地点及类别取证，再对照检索增强与数据预处理对答案的影响。",
+      "use_case": "用公开的教学样本试一组时间与地点查询，核对回答和历史事件记录是否对应。",
+      "caveat": "固定仓库分别提供教学样本和完整历史记录归档。复跑论文的模型对比还需按论文核对题目构造、检索和模型版本。",
+      "reading_path": [
+        {
+          "title": "固定版演示代码与 Notebook 说明",
+          "url": "https://github.com/ComputerVisionFans/LLM-Hallucination-Traffic-Incidents-Dataset/blob/f2ad9cc8b1a38fc361fefa6e8b385181083540b0/README.md",
+          "focus": "按 TinyLlama Notebook 或检索演示准备小规模运行。"
+        },
+        {
+          "title": "固定版交通事件样本",
+          "url": "https://github.com/ComputerVisionFans/LLM-Hallucination-Traffic-Incidents-Dataset/blob/f2ad9cc8b1a38fc361fefa6e8b385181083540b0/database.json",
+          "focus": "查看样本记录及时间、地点字段。"
+        },
+        {
+          "title": "作者发布的完整历史记录归档",
+          "url": "https://github.com/ComputerVisionFans/LLM-Hallucination-Traffic-Incidents-Dataset/blob/f2ad9cc8b1a38fc361fefa6e8b385181083540b0/original/Wiener_2013-2023_FullDataset.json.zip",
+          "focus": "下载完整事件记录，按项目说明区分原始记录、评测问题和教学样本。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者数据与演示项目页",
+          "url": "https://sites.google.com/view/llmhallucination/home"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "eacl-feateng-executable-feature-engineering-benchmark",
+      "title": "Can Models Help Us Create Better Models? Evaluating LLMs as Data Scientists",
+      "date": "2026-03",
+      "organization": "EACL 2026 · Findings",
+      "url": "https://aclanthology.org/2026.findings-eacl.308/",
+      "evidence_url": "https://aclanthology.org/2026.findings-eacl.308/",
+      "date_evidence": "ACL Anthology 记录该论文于 2026-03 正式发表（5862–5886 页）。EACL 2026 会期为 3 月 24–29 日。",
+      "tags": [
+        "data-science",
+        "feature-engineering",
+        "benchmark",
+        "code-generation",
+        "evaluation"
+      ],
+      "summary": "让模型生成可运行的 Python 特征变换，在固定下游 XGBoost 模型上比较变换前后的表现，以真实执行结果评估特征工程。",
+      "use_case": "从一个公开任务开始，检查生成代码是否正常转换训练与测试数据，再对照变换带来的实际分数变化。",
+      "caveat": "它评估特征工程组件。运行生成模型需模型 API 或本地推理环境，完整执行按作者数据切分与参数进行。",
+      "reading_path": [
+        {
+          "title": "固定版 Apache-2.0 代码与评测命令",
+          "url": "https://github.com/FeatEng/FeatEng/blob/e84a86cc17bb954dd53771211699f7da5c02528c/README.md",
+          "focus": "按 feateng.evaluate 文档选择模型和任务。"
+        },
+        {
+          "title": "公开基准任务与提示",
+          "url": "https://huggingface.co/datasets/FeatEng/Benchmark",
+          "focus": "查看任务说明和评测输入。"
+        },
+        {
+          "title": "公开训练与测试表格",
+          "url": "https://huggingface.co/datasets/FeatEng/Data",
+          "focus": "按任务取得变换前的原始表格。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "eacl-clinsql-patient-cohort-sql-benchmark",
+      "title": "Patient-Similarity Cohort Reasoning in Clinical Text-to-SQL",
+      "date": "2026-03",
+      "organization": "EACL 2026 · 主会",
+      "url": "https://aclanthology.org/2026.eacl-long.64/",
+      "evidence_url": "https://aclanthology.org/2026.eacl-long.64/",
+      "date_evidence": "ACL Anthology 记录该论文于 2026-03 正式发表（1367–1412 页）。EACL 2026 会期为 3 月 24–29 日。",
+      "tags": [
+        "clinical-sql",
+        "text-to-sql",
+        "benchmark",
+        "multi-step",
+        "verification"
+      ],
+      "summary": "用 633 道人工标注任务评测相似队列、临床筛选条件和多表 SQL，分别检查结构化规则与执行结果。",
+      "use_case": "先阅读公开题目、SQL 和评分规则，分开核对队列筛选与执行检查，再按授权条件评估完整复跑。",
+      "caveat": "题目与评测代码公开。原始 MIMIC-IV v3.1 数据需 PhysioNet 审批，作者的数据库执行路径还需 BigQuery 项目。",
+      "reading_path": [
+        {
+          "title": "固定版 MIT 代码及数据库评测说明",
+          "url": "https://github.com/Barryshen1/ClinSQL/blob/1d819960eb3ce3ac0e9beb4e801810a05735fd58/README.md",
+          "focus": "查看模型推理、任务评分和数据库执行条件。"
+        },
+        {
+          "title": "公开 ClinSQL 基准及评分材料",
+          "url": "https://huggingface.co/datasets/yifeis02/ClinSQL/tree/main",
+          "focus": "检查公开任务与规则，区分 MIMIC-IV 原库。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "MIMIC-IV v3.1 官方访问说明",
+          "url": "https://physionet.org/content/mimiciv/3.1/"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "eacl-lite-sql-execution-guided-self-correction",
+      "title": "LitE-SQL: A Lightweight and Efficient Text-to-SQL Framework with Vector-based Schema Linking and Execution-Guided Self-Correction",
+      "date": "2026-03",
+      "organization": "EACL 2026 · Findings",
+      "url": "https://aclanthology.org/2026.findings-eacl.186/",
+      "evidence_url": "https://aclanthology.org/2026.findings-eacl.186/",
+      "date_evidence": "ACL Anthology 记录该论文于 2026-03 正式发表（3593–3608 页）。EACL 2026 会期为 3 月 24–29 日。",
+      "tags": [
+        "text-to-sql",
+        "schema-linking",
+        "execution",
+        "training",
+        "verification"
+      ],
+      "summary": "通过预计算的表列向量筛选模式，再用已经过执行反馈训练的 SQL 生成器检查并修正查询。",
+      "use_case": "用 BIRD 或 Spider 开发集对照检索到的表列与执行结果，分别观察选表失败和修正失败。",
+      "caveat": "完整训练需要依照 README 分别准备检索模型和生成模型的权重、数据和计算环境。",
+      "reading_path": [
+        {
+          "title": "固定版 MIT 代码、训练与评测说明",
+          "url": "https://github.com/shengminp/LitE-SQL/blob/e591873da0e4775bc9e830afd77beb3258d2acf6/README.md",
+          "focus": "查看数据准备、向量检索、训练与结果评估。"
+        },
+        {
+          "title": "BIRD 官方数据",
+          "url": "https://bird-bench.github.io/",
+          "focus": "准备相应数据库与开发集。"
+        },
+        {
+          "title": "Spider 官方数据",
+          "url": "https://yale-lily.github.io/spider",
+          "focus": "复查作者另一个评测基准。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "eacl-role-conditioned-refusals-sql-policy-evaluation",
+      "title": "Role-Conditioned Refusals: Evaluating Access Control Reasoning in Large Language Models",
+      "date": "2026-03",
+      "organization": "EACL 2026 · Findings",
+      "url": "https://aclanthology.org/2026.findings-eacl.316/",
+      "evidence_url": "https://aclanthology.org/2026.findings-eacl.316/",
+      "date_evidence": "ACL Anthology 记录该论文于 2026-03 正式发表（6018–6034 页）。EACL 2026 会期为 3 月 24–29 日。",
+      "tags": [
+        "access-control",
+        "text-to-sql",
+        "evaluation",
+        "governance",
+        "verification"
+      ],
+      "summary": "在同一 SQL 问题上切换表级或列级角色策略，比较模型直接判断、生成后验证与微调的允许和拒绝表现。",
+      "use_case": "用公开 JSONL 对照相同请求在不同角色下的预期结果，检查允许率、拒绝精确率和误拒情况。",
+      "caveat": "作者评测基于配置过的 PostgreSQL 数据库与研究数据。用实际系统验收时仍需数据库层账号权限与应用授权。",
+      "reading_path": [
+        {
+          "title": "固定版生成代码与 PostgreSQL 配置说明",
+          "url": "https://github.com/klisura-code/LLM-Access-Control-Datasets/blob/9179b2ec6d84df56803cbbeb2650cd86b7c1b56f/README.md",
+          "focus": "查看作者 Docker、数据导入及角色策略的实验步骤。"
+        },
+        {
+          "title": "固定版 Spider 与 BIRD 角色策略数据",
+          "url": "https://github.com/klisura-code/LLM-Access-Control-Datasets/tree/9179b2ec6d84df56803cbbeb2650cd86b7c1b56f/data",
+          "focus": "检查标签、角色和可见范围。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "eacl-t2-ragbench-financial-text-table-retrieval",
+      "title": "T2-RAGBench: Text-and-Table Benchmark for Evaluating Retrieval-Augmented Generation",
+      "date": "2026-03",
+      "organization": "EACL 2026 · 主会",
+      "url": "https://aclanthology.org/2026.eacl-long.8/",
+      "evidence_url": "https://aclanthology.org/2026.eacl-long.8/",
+      "date_evidence": "ACL Anthology 记录该论文于 2026-03 正式发表（165–191 页）。EACL 2026 会期为 3 月 24–29 日。",
+      "tags": [
+        "benchmark",
+        "finance",
+        "retrieval",
+        "table-reasoning",
+        "numerical-reasoning"
+      ],
+      "summary": "从财报等同时含文本和表格的真实资料组织 23,088 道问题，比较检索、证据上下文与数值答案的表现。",
+      "use_case": "先固定一个子集及检索方式，复查支持文档是否包含需要的表格，再用作者评分比较测试结果。",
+      "caveat": "当前公开版为 3 个子集。早期网页列过 VQAonBD，已从当前版本移除。完整评测结果依赖语料版本、模型和索引配置。",
+      "reading_path": [
+        {
+          "title": "固定版作者实现与评测配置",
+          "url": "https://github.com/uhh-hcds/g4kmu-paper/tree/b35ef5f41e726d99a16ff4773b10112a1fdd1ea7",
+          "focus": "查看固定代码中的 src、conf 和模型服务入口。"
+        },
+        {
+          "title": "作者公开财报问答数据",
+          "url": "https://huggingface.co/datasets/G4KMU/t2-ragbench",
+          "focus": "检查数据卡中的子集、表格和答案字段。"
+        },
+        {
+          "title": "作者评测提交格式",
+          "url": "https://t2ragbench.demo.hcds.uni-hamburg.de/submission.html",
+          "focus": "对照预测文件格式，数据子集以当前数据卡为准。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "eacl-mapagent-geospatial-tool-routing",
+      "date": "2026-03",
+      "organization": "EACL 2026 · Findings",
+      "title": "MapAgent: A Hierarchical Agent for Geospatial Reasoning with Dynamic Map Tool Integration",
+      "url": "https://aclanthology.org/2026.findings-eacl.67/",
+      "evidence_url": "https://aclanthology.org/2026.findings-eacl.67/",
+      "date_evidence": "ACL Anthology 记录该论文于 2026-03 正式发表。EACL 2026 会期为 3 月 24–29 日。",
+      "tags": [
+        "geospatial",
+        "tool-use",
+        "benchmark",
+        "multi-agent",
+        "data-analysis"
+      ],
+      "summary": "由规划器把地理空间问题拆成子目标，再分给文本、地图 API 和视觉等模块读取数据、计算并整合答案。",
+      "use_case": "先跑作者使用模拟客户端的本地测试，再选择公开题集对照规划与真实地图工具调用。",
+      "caveat": "在线模式需要地图服务和模型 API。实时地图和后续修订的评分方法可能影响与论文结果的比较。",
+      "reading_path": [
+        {
+          "title": "固定版作者代码、单样本与本地测试说明",
+          "url": "https://github.com/Hasebul/MapAgent/blob/c5d1bce2f8045157cd60d59c02b8dff28a44bbb5/README.md",
+          "focus": "先检查模拟客户端和运行入口，再配置需要的在线工具。"
+        },
+        {
+          "title": "固定版四组地理空间任务",
+          "url": "https://github.com/Hasebul/MapAgent/tree/c5d1bce2f8045157cd60d59c02b8dff28a44bbb5/datasets_dir",
+          "focus": "按照文本、API、视觉和地图问答任务选择复跑。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "coling-mac-sql-multi-agent-query-generation",
+      "title": "MAC-SQL: A Multi-Agent Collaborative Framework for Text-to-SQL",
+      "date": "2025-01",
+      "organization": "COLING 2025 · 主会",
+      "url": "https://aclanthology.org/2025.coling-main.36/",
+      "evidence_url": "https://aclanthology.org/2025.coling-main.36/",
+      "date_evidence": "ACL Anthology 记录 COLING 2025 主会正式论文（540–557 页）于 2025-01 发表。大会在 1 月 19–24 日举行。",
+      "tags": [
+        "text-to-sql",
+        "multi-agent",
+        "schema-linking",
+        "execution",
+        "verification"
+      ],
+      "summary": "通过三个角色分别筛选数据库模式、拆解问题和修正执行失败的查询。作者同时给出模型接口和本地 SQL-Llama 路线。",
+      "use_case": "先用 SQLite 示例观察查询生成、执行报错与修订，再按 README 对照 BIRD 或 Spider 的执行结果。",
+      "caveat": "项目原始环境依赖旧版 OpenAI Python 客户端，使用模型前要核对接口兼容性与数据快照。",
+      "reading_path": [
+        {
+          "title": "固定版作者代码、SQLite 示例和评分命令",
+          "url": "https://github.com/wbbeyourself/MAC-SQL/blob/31a9df5e0d520be4769be57a4b9022e5e34a14f4/README.md",
+          "focus": "从 run.sh 的 Spider 小样例起步，再查看 BIRD 评测。"
+        },
+        {
+          "title": "BIRD 公开任务和数据库",
+          "url": "https://bird-bench.github.io/",
+          "focus": "根据作者版本准备开发集与本地执行库。"
+        },
+        {
+          "title": "Spider 公开数据",
+          "url": "https://yale-lily.github.io/spider",
+          "focus": "准备对应查询和数据库实例。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "coling-mimotable-spreadsheet-reasoning",
+      "title": "MiMoTable: A Multi-scale Spreadsheet Benchmark with Meta Operations for Table Reasoning",
+      "date": "2025-01",
+      "organization": "COLING 2025 · 主会",
+      "url": "https://aclanthology.org/2025.coling-main.173/",
+      "evidence_url": "https://aclanthology.org/2025.coling-main.173/",
+      "date_evidence": "ACL Anthology 记录 COLING 2025 主会正式论文（2548–2560 页）于 2025-01 发表。大会在 1 月 19–24 日举行。",
+      "tags": [
+        "spreadsheet",
+        "table-reasoning",
+        "benchmark",
+        "evaluation",
+        "workflow"
+      ],
+      "summary": "用 428 份真实工作簿和 1,719 个中英问题评测表格问答、编辑和可视化，围绕基本操作组合设计题目和输出。",
+      "use_case": "选一个工作簿，分别核对问答、修改后的表格和图形产物，检查错误发生在哪类操作。",
+      "caveat": "作者 MIT 脚本用于构建模型输入和评分提示，完整模型调用及批量评分需按论文接入。",
+      "reading_path": [
+        {
+          "title": "固定版 MIT 代码与提示构建说明",
+          "url": "https://github.com/jasonNLP/MiMoTable/blob/96ff0bc7b38f4d79e709875296ea4919940b5fe3/README.md",
+          "focus": "查看任务组织及推理、评分提示生成脚本。"
+        },
+        {
+          "title": "固定版公开工作簿与任务",
+          "url": "https://github.com/jasonNLP/MiMoTable/tree/96ff0bc7b38f4d79e709875296ea4919940b5fe3/data",
+          "focus": "用真实样例区分数值答案与文件产物。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "coling-murre-multihop-table-retrieval",
+      "title": "MURRE: Multi-Hop Table Retrieval with Removal for Open-Domain Text-to-SQL",
+      "date": "2025-01",
+      "organization": "COLING 2025 · 主会",
+      "url": "https://aclanthology.org/2025.coling-main.386/",
+      "evidence_url": "https://aclanthology.org/2025.coling-main.386/",
+      "date_evidence": "ACL Anthology 记录 COLING 2025 主会正式论文（5789–5806 页）于 2025-01 发表。大会在 1 月 19–24 日举行。",
+      "tags": [
+        "data-discovery",
+        "table-retrieval",
+        "multi-hop",
+        "schema-linking",
+        "text-to-sql"
+      ],
+      "summary": "在大范围表库里逐跳检索表格，每轮从问题描述中扣除已找到的内容，让后续检索聚焦缺失的表，再生成 SQL。",
+      "use_case": "用 Spider 或 BIRD 派生任务比对每一跳的表候选，记录最终表覆盖率和 SQL 执行结果。",
+      "caveat": "作者脚本默认使用 SLURM 和自定义模型、数据路径，本地复跑需适配。评分以相应基准数据为准。",
+      "reading_path": [
+        {
+          "title": "固定版检索、SQL 生成与评测说明",
+          "url": "https://github.com/zhxlia/Murre/blob/d905f0fa588d49faca588bd7f6e838e46449ae77/README.md",
+          "focus": "按文档设置模型和脚本路径，再运行检索与生成两个阶段。"
+        },
+        {
+          "title": "固定版 Spider 与 BIRD 派生任务",
+          "url": "https://github.com/zhxlia/Murre/tree/d905f0fa588d49faca588bd7f6e838e46449ae77/dataset",
+          "focus": "查看公开的跨表问题与对应输入。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "coling-graphotter-hierarchical-table-qa",
+      "title": "GraphOTTER: Evolving LLM-based Graph Reasoning for Complex Table Question Answering",
+      "date": "2025-01",
+      "organization": "COLING 2025 · 主会",
+      "url": "https://aclanthology.org/2025.coling-main.368/",
+      "evidence_url": "https://aclanthology.org/2025.coling-main.368/",
+      "date_evidence": "ACL Anthology 记录 COLING 2025 主会正式论文（5486–5506 页）于 2025-01 发表。大会在 1 月 19–24 日举行。",
+      "tags": [
+        "table-reasoning",
+        "tool-use",
+        "question-answering",
+        "hierarchical-tables",
+        "benchmark"
+      ],
+      "summary": "把多级表头和单元格关系表示成图，由推理流程调用图导航操作查找证据，同时保留答案的表格位置。",
+      "use_case": "用 HiTab 或 AIT-QA 样例观察从表头定位到目标单元格的路径，并对照答案与引用位置。",
+      "caveat": "作者实验需要 Python、检索编码器、FAISS 索引与模型服务。按固定文档选择数据预处理和启动配置。",
+      "reading_path": [
+        {
+          "title": "固定版图推理与启动说明",
+          "url": "https://github.com/JDing0521/GraphOTTER/blob/f3b959eae8a090bf3df8996f39b7924050533513/README.md",
+          "focus": "准备索引和模型，按 start.sh 启动。"
+        },
+        {
+          "title": "固定版 HiTab 和 AIT-QA 任务资料",
+          "url": "https://github.com/JDing0521/GraphOTTER/tree/f3b959eae8a090bf3df8996f39b7924050533513/dataset",
+          "focus": "检查任务与层级表头数据。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "coling-funcevalgmn-sql-functional-correctness",
+      "date": "2025-01",
+      "organization": "COLING 2025 · 主会",
+      "title": "Towards Database-Free Text-to-SQL Evaluation: A Graph-Based Metric for Functional Correctness",
+      "url": "https://aclanthology.org/2025.coling-main.308/",
+      "evidence_url": "https://aclanthology.org/2025.coling-main.308/",
+      "date_evidence": "ACL Anthology 记录 COLING 2025 主会正式论文（4586–4610 页）于 2025-01 发表。大会在 1 月 19–24 日举行。",
+      "tags": [
+        "text-to-sql",
+        "evaluation",
+        "benchmark",
+        "verification",
+        "database"
+      ],
+      "summary": "用数据库模式构造查询算子图，学习预测 SQL 对的功能相似度，可在无查询结果时作为待复核案例的筛选信号。",
+      "use_case": "在公开 SQL 对中选取等价与不等价样例，对照图评分、真实执行以及推理依据。",
+      "caveat": "评分由模型学习，不能保证形式等价。运行需作者提供的模型权重或自行训练。",
+      "reading_path": [
+        {
+          "title": "固定版作者代码与训练、评测说明",
+          "url": "https://github.com/Leon0-0/FuncEvalGMN/blob/a92c37be21f9f32669d5113ad50bf3263c0d8144/README.md",
+          "focus": "按 environment 配置启动，选择作者检查点或自行训练。"
+        },
+        {
+          "title": "公开 SQL 对及标签",
+          "url": "https://github.com/Leon0-0/FuncEvalGMN/tree/a92c37be21f9f32669d5113ad50bf3263c0d8144/GMN/database",
+          "focus": "查看 Spider、BIRD、WikiSQL 等基准的正负样例。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-naacl-eacl-coling",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-11-30",
+      "window_start": "2025-01-01",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "aa6337b807d45b1aae03e49f3cfc86548b8cecd6",
+      "previous_total": 311,
+      "added_total": 15,
+      "updated_total": 0,
+      "added_ids": [
+        "naacl-practiq-conversational-ambiguity-text-to-sql",
+        "naacl-msc-sql-multiple-candidate-verification",
+        "naacl-mmau-agent-tool-planning-benchmark",
+        "naacl-traffic-incidents-spatiotemporal-benchmark",
+        "eacl-feateng-executable-feature-engineering-benchmark",
+        "eacl-clinsql-patient-cohort-sql-benchmark",
+        "eacl-lite-sql-execution-guided-self-correction",
+        "eacl-role-conditioned-refusals-sql-policy-evaluation",
+        "eacl-t2-ragbench-financial-text-table-retrieval",
+        "eacl-mapagent-geospatial-tool-routing",
+        "coling-mac-sql-multi-agent-query-generation",
+        "coling-mimotable-spreadsheet-reasoning",
+        "coling-murre-multihop-table-retrieval",
+        "coling-graphotter-hierarchical-table-qa",
+        "coling-funcevalgmn-sql-functional-correctness"
+      ],
+      "updated_ids": [],
+      "review_note": "补录 NAACL 2025 4 篇、EACL 2026 6 篇、COLING 2025 5 篇。按三场会议最近已出版的卷册回查，2025 年论文保留原始日期。区分作者直接发布的数据、可重建的样例和需要独立授权的源数据。"
+    },
     {
       "id": "2026-11-30-sigir-cikm-wsdm",
       "kind": "thematic-enrichment",

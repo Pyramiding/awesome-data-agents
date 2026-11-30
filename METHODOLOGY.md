@@ -6,7 +6,7 @@
 - Latest targeted evidence review: **2026-11-30**, MotherDuck playback entry and SLayer pinned license and package metadata
 - Latest incremental review: **2026-11-25–2026-11-30**, covering hands-on engineering write-ups, talk materials, and implementation releases. Earlier additions retain their original dates. The review revisits the prior cutoff day to cover publications with day-level dates.
 - Latest thematic enrichment: **2026-11-01–2026-11-30**, adding previously uncatalogued engineering cases, talk materials, open-source implementations, and research papers at their original dates
-- Latest paper artifact review: **2026-11-30**, checking SIGIR, CIKM, and WSDM proceedings and tracks, author code and sample data, and reproduction requirements for retrieval, analysis, and evaluation tools.
+- Latest paper artifact review: **2026-11-30**, checking EACL 2026 and the latest published NAACL and COLING proceedings (2025), author implementations, data inputs, and documented experimental scope.
 - Latest targeted addition: **2026-11-22**, the ISC data-agent general-requirements consultation draft only; original notice date and snapshot cutoff retained, not a full-catalog recheck
 - Scope: Data Agents for analytics, data science, data engineering, data management, and data governance
 - Default evidence: the author, project, vendor, paper, or conference's own page
@@ -19,7 +19,7 @@ This is a curated snapshot, not an exhaustive crawl and not a ranking. The goal 
 A resource must satisfy all of the following:
 
 1. It exposes a concrete architecture, implementation, evaluation method, benchmark, talk outline, or reproducible artifact.
-2. Its publication, formal appearance, repository creation, or material 2026 update can be verified.
+2. Its publication, formal appearance, repository creation, or material update can be verified. Coverage centers on 2026, with papers from earlier editions included in targeted conference reviews.
 3. It relates directly to agents that discover, understand, transform, query, analyze, visualize, govern, or act on data.
 4. A primary source is available, except for a small number of clearly labeled event recaps whose details are not available on the original site.
 
@@ -63,7 +63,7 @@ The headline total counts resource records, not companies, websites, or unique p
 - [UPDATES.md](UPDATES.md) records each review window, genuinely added records, material changes to existing records, and unresolved material-access checks. A refresh is a curated search, not a claim of exhaustive coverage.
 - The latest review uses original publication dates, dated release notes, or specific material documentation updates after the previous cutoff. Search-engine crawl dates, newly discovered old pages, cosmetic edits, and ordinary repository pushes are not treated as new releases.
 - A new version of an existing implementation updates the same resource ID and does not increase the project count. Release notes and the previous snapshot preserve the historical context.
-- A thematic enrichment can backfill relevant materials from earlier in the year. Such history entries use `kind: thematic-enrichment`, preserve the original dates and unchanged cutoff, and explicitly separate discovery from publication. Documentation enrichment and metadata corrections to existing projects are recorded as updates to their original IDs, not new implementations.
+- A thematic enrichment can backfill relevant materials from earlier dates, including the latest published editions of reviewed conferences. Such history entries use `kind: thematic-enrichment`, preserve the original dates and unchanged cutoff, and explicitly separate discovery from publication. Documentation enrichment and metadata corrections to existing projects are recorded as updates to their original IDs, not new implementations.
 - A targeted evidence refresh uses `kind: evidence-refresh` and names the reviewed IDs. It can advance the collection cutoff without changing the total; this is not a claim that all earlier entries or their supporting links were rechecked. The website’s latest-added filter uses the most recent nonempty addition batch.
 - Optional `added_on`, `last_verified`, `related_materials`, and `material_review` fields preserve discovery and access-check history separately from the source's `date`. The top-level `refresh_history` records added, materially updated, and corrected IDs separately; agenda reviews are listed only when performed in that review.
 - A localized document can materially differ from its other language versions. On November 2, the DataWorks Chinese page was dated October 29 while the English page still showed October 9. The November 5 review found the English page now dated October 29 and containing the eight-layer architecture. This corrects the language-version state without counting the older material as a new November publication.
