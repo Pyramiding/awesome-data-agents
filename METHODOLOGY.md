@@ -3,7 +3,7 @@
 ## Snapshot
 
 - Snapshot date: **2026-11-30 (Asia/Shanghai)**
-- Latest targeted evidence review: **2026-11-06**, six existing projects only; other records retain their own verification dates
+- Latest targeted evidence review: **2026-11-30**, MotherDuck playback entry and SLayer pinned license and package metadata
 - Latest incremental review: **2026-11-25–2026-11-30**, covering hands-on engineering write-ups, talk materials, and implementation releases. Earlier additions retain their original dates. The review revisits the prior cutoff day to cover publications with day-level dates.
 - Latest thematic enrichment: **2026-11-21**, covering Chinese and international engineering cases, talk materials, and project documentation with their original dates
 - Latest targeted addition: **2026-11-22**, the ISC data-agent general-requirements consultation draft only; original notice date and snapshot cutoff retained, not a full-catalog recheck

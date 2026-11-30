@@ -4,6 +4,12 @@
 
 这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
 
+## 2026-11-30：同日增量与入口复核
+
+- 从上海时间 14:07:43 的提交接着查，复核国内外公开分享、会后材料和项目的官方发布记录。可确认新增 **0 条**，目录共 **235 条**。成都和杭州两场仍可核验到活动议程。 [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/b327019950e81c56b820c6b1b714d2df633787f9)
+- MotherDuck 官网实录直连返回 502，资料主链接调整为官方视频。已核对官方频道及标题，起播受当前环境的登录验证限制。 [官方视频](https://www.youtube.com/watch?v=Z7zt59iJz9g)
+- SLayer 固定到 2.1.0 的 MIT 许可证原文，并补入 PyPI 安装包、Python 3.11+ 环境与时区验收路线。 [许可证](https://raw.githubusercontent.com/MotleyAI/slayer/v2.1.0/LICENSE) · [发布包](https://pypi.org/project/motley-slayer/2.1.0/)
+
 ## 2026-11-30：可跟做的工程分享与开源实现
 
 - **新增 11 条**，累计 **224 → 235 条**。覆盖 11 月 26–30 日的 7 条，以原始日期补录 4 条；更新 Datus Agent 与 nao 两个已有项目。 [README 明细](README.md#2026-11-30可跟做的工程分享与开源实现) · [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/f3f7e1e09a3805d9f7458513e964f2cc1931b312)

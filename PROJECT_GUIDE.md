@@ -14,7 +14,7 @@
 |---|---|---|
 | AgentSQL v4.22.0 | [固定版本安装](https://github.com/cuipengdba/agentsql/blob/v4.22.0/README.md) → [隔离与撤权设计](https://github.com/cuipengdba/agentsql/blob/v4.22.0/docs/v4.22.0-design.md) | 两个工作空间的授权查询、目录恢复、撤权后的拒绝响应和审计记录 |
 | OpenDataAgent v0.3.0 | [Compose 部署](https://github.com/opendata-lab/opendataagent/blob/v0.3.0/deploy/README.md) → [运行架构](https://github.com/opendata-lab/opendataagent/blob/v0.3.0/docs/handbook/architecture.md) | 单独配置 MySQL 后，用样例工具核对会话事件、沙箱清理和报表附件 |
-| SLayer 2.1.0 | [MCP 接入](https://docs.motley.ai/slayer/getting-started/mcp/) → [时间分组与窗口](https://docs.motley.ai/slayer/concepts/time/) | 同一指标在不同时区的生成 SQL、查询结果与粒度 |
+| SLayer 2.1.0 | Python 3.11+ · [固定安装包](https://pypi.org/project/motley-slayer/2.1.0/) → [MCP 接入](https://docs.motley.ai/slayer/getting-started/mcp/) → [时间分组与窗口](https://docs.motley.ai/slayer/concepts/time/) · [MIT 许可证](https://raw.githubusercontent.com/MotleyAI/slayer/v2.1.0/LICENSE) | 固定 `SLAYER_NOW`，比较同一指标在不同时区的生成 SQL、结果与粒度 |
 | Datasette Agent 0.7a1 | [固定版本启动](https://github.com/datasette/datasette-agent/blob/0.7a1/README.md) → [作者演示](https://datasette.io/blog/2026/datasette-agent) | 用 SQLite 样例检查实际查询、访问者权限和图表扩展；该版本为 alpha |
 
 ## 海外项目文档阅读路线

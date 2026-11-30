@@ -5697,23 +5697,31 @@
       "date_evidence": "项目 v2.1.0 发布页标注 2026-11-27，同日有对应 PyPI 包。",
       "evidence_url": "https://github.com/MotleyAI/slayer/releases/tag/v2.1.0",
       "license": "MIT",
-      "license_url": "https://github.com/MotleyAI/slayer/blob/v2.1.0/LICENSE",
+      "license_url": "https://raw.githubusercontent.com/MotleyAI/slayer/v2.1.0/LICENSE",
       "technical_material_url": "https://docs.motley.ai/slayer/getting-started/mcp/",
       "component_type": "semantic-layer",
       "use_case": "用固定样例比较同一指标在两个时区和两个窗口里的 SQL 及结果，再核对数据集校验。",
       "caveat": "SLayer 提供语义查询和 MCP 接口。模型的规划、工具授权与结果校验需要接入方配置。",
-      "related_materials": [
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "license_note": "v2.1.0 固定版本的许可证原文可直连读取，正文为 MIT License。",
+      "reading_path": [
         {
-          "title": "时间分组与窗口",
-          "url": "https://docs.motley.ai/slayer/concepts/time/"
+          "title": "SLayer 2.1.0 发布包",
+          "url": "https://pypi.org/project/motley-slayer/2.1.0/",
+          "focus": "在 Python 3.11 或以上的环境使用固定版本的 wheel 或源码包。"
         },
         {
-          "title": "固定版本发布包",
-          "url": "https://pypi.org/project/motley-slayer/2.1.0/"
+          "title": "SLayer MCP 快速开始",
+          "url": "https://docs.motley.ai/slayer/getting-started/mcp/",
+          "focus": "接入获授权的样例库，验证 MCP 能返回指标查询结果。"
+        },
+        {
+          "title": "SLayer 时间与窗口",
+          "url": "https://docs.motley.ai/slayer/concepts/time/",
+          "focus": "固定 SLAYER_NOW，比较同一指标不同时区的生成 SQL 和结果。"
         }
-      ],
-      "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      ]
     },
     {
       "id": "microsoft-fabric-copilot-dax-agent-reference",
@@ -5820,7 +5828,7 @@
       "date_basis": "event",
       "title": "Virtual Workshop: Build a Data Agent in 60 Minutes",
       "organization": "MotherDuck · Jacob Matson",
-      "url": "https://motherduck.com/videos/build-a-data-agent-workshop/",
+      "url": "https://www.youtube.com/watch?v=Z7zt59iJz9g",
       "section": "talk",
       "language": "en",
       "status": "published",
@@ -5840,8 +5848,8 @@
       ],
       "material_review": {
         "checked_on": "2026-11-30",
-        "status": "完整文字实录与官方回放入口",
-        "note": "核对了官方页索引中的带时间戳文字实录、配套代码和官方视频元数据。实录页直连一度返回 502，可使用独立视频入口。"
+        "status": "官方回放入口与带时间戳实录",
+        "note": "官方回放页能打开并显示标题与频道，播放器在核验环境要求登录，起播及完整播放待核验。官网索引可读到约 52 分钟的实录，实录页直连返回 502。"
       },
       "use_case": "复用同一套数据工具，分别在网页和消息端验证工具白名单、查询与图表输出。",
       "caveat": "演示默认关闭查询日志。要以它为起点上线，需打开审计并核对每个使用者的访问范围。",
@@ -5851,8 +5859,8 @@
       "last_verified": "2026-11-30",
       "related_materials": [
         {
-          "title": "MotherDuck 官方视频",
-          "url": "https://www.youtube.com/watch?v=Z7zt59iJz9g"
+          "title": "MotherDuck 官网带时间戳实录",
+          "url": "https://motherduck.com/videos/build-a-data-agent-workshop/"
         }
       ]
     },
@@ -5900,6 +5908,26 @@
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-same-day-material-and-license-review",
+      "kind": "targeted-review",
+      "as_of": "2026-11-30",
+      "window_start": "2026-11-30",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "b327019950e81c56b820c6b1b714d2df633787f9",
+      "previous_total": 235,
+      "added_total": 0,
+      "updated_total": 2,
+      "added_ids": [],
+      "updated_ids": [
+        "motherduck-data-agent-60-minute-workshop",
+        "motley-slayer-governed-query-compiler"
+      ],
+      "agenda_reviewed_ids": [
+        "asktable-chengdu-enterprise-data-agent-agenda"
+      ],
+      "review_note": "以上一版提交时刻 2026-11-30 14:07:43（上海时间）为界，复查国内外工程分享、主办方页面与开源发布记录，可确认新增为 0。更新 MotherDuck 官方回放入口、SLayer 固定版许可证和安装环境证据。"
+    },
     {
       "id": "2026-11-30-implementation-and-hands-on",
       "kind": "incremental",

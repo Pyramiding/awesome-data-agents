@@ -54,6 +54,8 @@ A source-checked, 2026-focused field guide to Data Agent architectures, producti
 
 ## 2026-11-30：可跟做的工程分享与开源实现
 
+**同日复核** 从 14:07:43 的提交接着查，可确认新增为 0 条。MotherDuck 主链接指向官方视频，SLayer 补齐固定版本的安装环境与许可证原文。 [本次复核记录](UPDATES.md#2026-11-30同日增量与入口复核)
+
 新增 **11 条**，其中 7 条来自 11 月 26–30 日，4 条是较早的优质补录。另更新 **2 个已有项目**。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [实录与讲义](TALKS.md#11-月-30-日补录的实录回放与讲义) · [项目启动路线](PROJECT_GUIDE.md#本轮可跟做的实现)
 
 ### 近期发布与版本
@@ -76,7 +78,7 @@ A source-checked, 2026-focused field guide to Data Agent architectures, producti
 |---|---|---|
 | 11-24 · 版本 | [Datasette Agent 0.7a1](https://agent.datasette.io/) · 开源实现 | 用 SQLite 样例验证 SQL 工具，再核对 Datasette 权限及插件扩展。 |
 | 11-24 · 发布 | [高德 Data Agent 工程实践](https://xie.infoq.cn/article/dfe92bf4f44cceed343cbf593) · 工程分享 | 沿业务澄清、可信取数和结论验证读完上下篇。 |
-| 10-01 · 场次 | [MotherDuck · 60 分钟搭建数据 Agent](https://motherduck.com/videos/build-a-data-agent-workshop/) · 实录与回放 | 跟着实录看只读连接、MCP 白名单和一套后端接入网页与 Slack。 |
+| 10-01 · 场次 | [MotherDuck · 60 分钟搭建数据 Agent](https://www.youtube.com/watch?v=Z7zt59iJz9g) · 实录与回放 | 跟着实录看只读连接、MCP 白名单和一套后端接入网页与 Slack。 |
 | 09-11 · 场次 | [Manychat · 可证的分析 Agent](https://pretalx.com/pydata-amsterdam2026/talk/BANDQK/) · 回放与架构文章 | 看 SQL、业务语境与元数据如何一同进入证据及 CI。 |
 
 ## 2026-11-25：增量更新

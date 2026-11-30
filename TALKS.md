@@ -9,10 +9,10 @@
 | 原始日期 | 分享与材料 | 跟做时看什么 |
 |---|---|---|
 | 2026-11-27 · 讲义公开 | [DynUG 会场讲义（挪威语，30 页）](https://www.dynug.no/wp-content/uploads/2026/11/1-Dynug-hostkonferanse-2026-Claude-som-analyseverktoy-i-Fabric.pdf) | 11 月 25 日场次。第 20–24 页展示如何用 Modeling MCP 补语义模型元数据，把数值查询交给预算指标、原因追问交给预算提案原文。 |
-| 2026-10-01 · 场次 | [MotherDuck · 带时间戳实录与回放入口](https://motherduck.com/videos/build-a-data-agent-workshop/) · [官方视频](https://www.youtube.com/watch?v=Z7zt59iJz9g) | 对照 Data Chat Mini 的 MCP 工具白名单、只读连接及图表输出，再看同一后端怎样接入 Slack。 |
+| 2026-10-01 · 场次 | [MotherDuck · 官方视频](https://www.youtube.com/watch?v=Z7zt59iJz9g) · [带时间戳实录](https://motherduck.com/videos/build-a-data-agent-workshop/) | 对照 Data Chat Mini 的 MCP 工具白名单、只读连接及图表输出，再看同一后端怎样接入 Slack。 |
 | 2026-09-11 · 场次 | [Manychat · PyData 场次](https://pretalx.com/pydata-amsterdam2026/talk/BANDQK/) · [官方回放](https://www.youtube.com/watch?v=IXmZU7GHFy4) · [团队架构文章](https://medium.com/manychat-engineering/answers-you-can-question-how-we-built-an-analytics-agent-you-can-verify-f34c1bbd6fd4) | 把问答所用口径、SQL 和数据来源连起来看，再看 CI 如何检查过期元数据。 |
 
-已核对讲义全文、文字实录及回放入口。DynUG 讲义也作为 Microsoft 参考实现的配套资料收录。 [讲义发布时间](https://www.dynug.no/wp-json/wp/v2/media/7196)
+已核对讲义全文、文字实录及回放入口。MotherDuck 实录页直连返回 502。MotherDuck 和 PyData 官方视频页可打开，播放器在核验环境要求登录，起播待核验。DynUG 讲义也作为 Microsoft 参考实现的配套资料收录。 [讲义发布时间](https://www.dynug.no/wp-json/wp/v2/media/7196)
 
 ## 海外工程分享
 
