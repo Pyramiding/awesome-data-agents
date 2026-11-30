@@ -6498,9 +6498,289 @@
       "evidence_url": "https://arxiv.org/abs/2611.05761",
       "added_on": "2026-11-30",
       "last_verified": "2026-11-30"
+    },
+    {
+      "id": "locust-official-statistics-data-agent-benchmark",
+      "date": "2026-11-24",
+      "title": "A Text-to-SQL Benchmark for Official Statistics",
+      "organization": "荷兰统计局 / 阿姆斯特丹大学",
+      "url": "https://arxiv.org/abs/2611.32646",
+      "date_evidence": "arXiv v1 提交于 2026-11-24T14:05:10Z。作者项目页列明参研机构。",
+      "tags": [
+        "benchmark",
+        "text-to-sql",
+        "retrieval",
+        "semantic-layer",
+        "evaluation"
+      ],
+      "summary": "LOCuST 基于荷兰官方统计资料，给出 2,241 张英荷文统计表及 2,559 个专家问题。可分别测表检索、已知表上的 SQL 生成和端到端问数。",
+      "use_case": "用同一组问题先测表检索，再固定正确数据表测 SQL，最后比较端到端偏差。",
+      "caveat": "统计表和语义图按英荷语分别下载。作者公开实现的代码许可范围仍需核实。",
+      "evidence_url": "https://arxiv.org/abs/2611.32646",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "reading_path": [
+        {
+          "title": "评测代码与题目",
+          "url": "https://github.com/lagewel001/LOCuST",
+          "focus": "读取三种任务设置和问句到 SQL 的评测输入。"
+        },
+        {
+          "title": "统计表与语义图下载",
+          "url": "https://lagewel001.github.io/LOCuST/",
+          "focus": "按语言下载表及语义图，先用小批问题对照表检索与取数。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "gdp-xlsx-professional-workbook-benchmark",
+      "date": "2026-11-13",
+      "title": "GDP.xlsx: Benchmarking Frontier Models on Professional Workbooks",
+      "organization": "Surge AI · Suhaas Garre 等",
+      "url": "https://arxiv.org/abs/2611.17766",
+      "date_evidence": "arXiv v1 提交于 2026-11-13T05:24:50Z。",
+      "tags": [
+        "benchmark",
+        "spreadsheets",
+        "evaluation",
+        "evidence"
+      ],
+      "summary": "用 13 个领域的 70 道专业工作簿任务和二元专家准则衡量答案，核查计算、证据与文本结论。作者公开 Harbor 运行器与 3 道样例。",
+      "use_case": "用开放样例检查原始表、回答和每条准则的对应关系，再复用流程设计自己的回归题。",
+      "caveat": "公开包有 3 道样例，完整研究题集含 70 道。公开样例适合验证流程。",
+      "evidence_url": "https://arxiv.org/abs/2611.17766",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "reading_path": [
+        {
+          "title": "Apache-2.0 Harbor 评测代码",
+          "url": "https://github.com/surge-ai/gdp-xlsx",
+          "focus": "按作者说明加载任务和规则，记录每条准则的结果。"
+        },
+        {
+          "title": "Hugging Face 公开样例（3 题）",
+          "url": "https://huggingface.co/datasets/surgeai/GDP.xlsx",
+          "focus": "查看随样例提供的工作簿、任务和评估材料。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "data-world-mechanism-first-analytic-environments",
+      "date": "2026-10-15",
+      "title": "Data World: Scaling Data Environments from Scratch",
+      "organization": "南京大学 LAMDA / 美团 · Zhanli Li 等",
+      "url": "https://arxiv.org/abs/2610.21656",
+      "date_evidence": "arXiv v1 标注 2026-10-15。",
+      "tags": [
+        "benchmark",
+        "synthetic-data",
+        "data-science",
+        "evaluation",
+        "evidence"
+      ],
+      "summary": "先定义生成机制与变量依赖，再生成完整状态和带缺失、噪声的可见数据文件。用单独的审计步骤确认目标能否从给 Agent 的文件中重新推导。",
+      "use_case": "选一个合成世界，区分可见文件和生成时状态，验证计算题与发现题是否都可由可见材料支持。",
+      "caveat": "环境由生成器合成。整套数据体量较大，模型、数据和生成器有各自的发行入口。",
+      "evidence_url": "https://arxiv.org/abs/2610.21656",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "reading_path": [
+        {
+          "title": "生成器、审核与评测代码",
+          "url": "https://github.com/Zhanli-Li/Data-World",
+          "focus": "按 README 的示例生成环境，检查审计结果并导出 Harbor 任务。"
+        },
+        {
+          "title": "DataWorld-Bench 数据卡与文件",
+          "url": "https://huggingface.co/datasets/Zhanli-Li/DataWorld-Bench",
+          "focus": "Apache-2.0 测试集列出 100 条，按任务选择环境文件。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "dsagentbench-real-computer-science-workflows",
+      "date": "2026-10",
+      "title": "DSAgentBench: Can Agents Automate End-to-End Data-Science Workflows in Real Computer Environments?",
+      "organization": "Mizanur Rahman 等 · EMNLP 2026",
+      "url": "https://aclanthology.org/2026.emnlp-main.107/",
+      "date_evidence": "ACL Anthology 的 EMNLP 2026 正式论文集标注 2026 年 10 月。",
+      "tags": [
+        "benchmark",
+        "data-science",
+        "workflow",
+        "evaluation",
+        "execution"
+      ],
+      "summary": "在真实桌面环境评估从数据整理到图表、建模和输出核验的完整任务。固定源码含 275 个任务配置，可与 VS Code、Jupyter 等工具及产物检查对应。",
+      "use_case": "从文档的 ds001 单题按步验证环境、工具轨迹和输出文件，再选择数据源可访问的任务扩大评测。",
+      "caveat": "完整环境需 Docker、模型配置和较多磁盘空间。部分任务使用模型辅助评分，部分输入来自 Kaggle、OpenML 等外部来源，需逐项核对访问与许可。",
+      "evidence_url": "https://aclanthology.org/2026.emnlp-main.107/",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "reading_path": [
+        {
+          "title": "固定版代码与 Docker 单题启动",
+          "url": "https://github.com/vis-nlp/DSAgentBench/tree/6e7b47195db8297671fa2c5827bfb9603c721dc8",
+          "focus": "从官方 ds001 单题试运行开始检查环境、任务输出与评分。"
+        },
+        {
+          "title": "固定版任务、样例与数据源配置",
+          "url": "https://github.com/vis-nlp/DSAgentBench/tree/6e7b47195db8297671fa2c5827bfb9603c721dc8/evaluation_examples/examples/data_science",
+          "focus": "逐题看提示、配置、数据下载位置和评测器。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "longds-bench-multi-turn-data-science",
+      "date": "2026-10",
+      "title": "LongDS-Bench: On the Failure of Long-Horizon Agentic Data Analysis",
+      "organization": "浙江大学团队 · EMNLP 2026",
+      "url": "https://aclanthology.org/2026.emnlp-main.584/",
+      "date_evidence": "ACL Anthology 的 EMNLP 2026 正式论文集标注 2026 年 10 月；arXiv 首版于 5 月 28 日提交（UTC）。",
+      "tags": [
+        "benchmark",
+        "data-science",
+        "multi-turn",
+        "memory",
+        "verification"
+      ],
+      "summary": "用基于真实 Notebook 与数据的多轮任务检查 Agent 能否继承口径、应用修改、回滚状态并保持产物一致。v1.1 Full 有 68 题、2,225 轮，Lite 有 24 题、777 轮。",
+      "use_case": "按作者说明用 Lite 的单题单轮验证环境，再用同一会话跑口径修改和回滚，检查前后产物及评审依据。",
+      "caveat": "部分 Kaggle 竞赛输入有独立的登记与使用规则。自动评分需要裁判模型。v1.1 数据与论文实验版本需对照，作者公开源码的许可范围仍需核实。",
+      "evidence_url": "https://aclanthology.org/2026.emnlp-main.584/",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "reading_path": [
+        {
+          "title": "固定源码与 Lite 单题测试",
+          "url": "https://github.com/zjunlp/DataMind/tree/a814927159470ad1624602d233f57b7c0be5882e/longds",
+          "focus": "从 Lite 的单题单轮开始，核对环境与 Agent 会话记录。"
+        },
+        {
+          "title": "LongDS v1.1 Full / Lite 数据卡",
+          "url": "https://huggingface.co/datasets/zjunlp/LongDS",
+          "focus": "对照任务清单、任务 JSON、输入文件与各数据源条件。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "fdabench-heterogeneous-analytics-reproduction",
+      "date": "2026-08-08",
+      "title": "FDABench: A Benchmark for Data Agents on Analytical Queries over Heterogeneous Data",
+      "organization": "FDABench 作者团队 · KDD 2026",
+      "url": "https://arxiv.org/abs/2509.02473",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3770855.3817454",
+      "date_evidence": "Crossref 记录 ACM KDD 2026 正式版于 2026-08-08 在线出版，arXiv 预印本首版发表于 2025 年。",
+      "tags": [
+        "benchmark",
+        "data-analysis",
+        "multimodal",
+        "workflow",
+        "evaluation"
+      ],
+      "summary": "用 2,007 道异构数据分析任务覆盖报表和不同问答类型。作者给出数据、基线 Agent 和 DAG 评分框架，可拆开研究数据准备、执行与结果评估。",
+      "use_case": "挑一类任务固定模型与输入格式，对照执行结果和评测节点，再扩大到不同任务类型。",
+      "caveat": "项目页与数据卡记录各发行版本。复现报告分数时需对齐数据、评测配置和模型。",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "reading_path": [
+        {
+          "title": "作者基线与 DAG 评测代码",
+          "url": "https://github.com/fdabench/FDAbench",
+          "focus": "按作者环境文档运行一个任务，核对每个评分步骤。"
+        },
+        {
+          "title": "FDABench-Full 数据集",
+          "url": "https://huggingface.co/datasets/FDAbench2026/FDAbench-Full",
+          "focus": "查看数据卡、字段和文件，按任务类型选择输入。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "causalds-causal-reasoning-frozen-evaluation",
+      "date": "2026-07-09",
+      "title": "CausalDS: Benchmarking Causal Reasoning in Data-Science Agents",
+      "organization": "密歇根大学 · Andrej Leban 等",
+      "url": "https://arxiv.org/abs/2607.08093",
+      "date_evidence": "arXiv v1 提交于 2026-07-09T04:03:26Z，v2 于 10 月 14 日修订。",
+      "tags": [
+        "benchmark",
+        "data-science",
+        "statistics",
+        "evaluation",
+        "synthetic-data"
+      ],
+      "summary": "用合成结构因果模型生成关联、干预和反事实分析任务。作者提供固定题集和评分器，可检查 Agent 是否在数据与题意允许的范围内做因果判断。",
+      "use_case": "先用官方 dry-run 核对 100 题固定集合，再用隔离环境运行少量任务并查看执行和评分记录。",
+      "caveat": "基准是合成场景。离线预检查不依赖 Docker 或模型 API，端到端运行需容器及所选模型服务。",
+      "evidence_url": "https://arxiv.org/abs/2607.08093",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "reading_path": [
+        {
+          "title": "Apache-2.0 评测代码",
+          "url": "https://github.com/andleb/causalds",
+          "focus": "从作者的 100 题固定集合预检查开始，再按需启动真实评测。"
+        },
+        {
+          "title": "CC0 公开数据与固定题集",
+          "url": "https://huggingface.co/datasets/andleb/causalds",
+          "focus": "对照不同因果任务的输入和数据卡规定。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-papers-with-code-and-data",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-11-30",
+      "window_start": "2026-07-09",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "6437026ec39b81c59cf0f897d6796bc7a0abfc89",
+      "previous_total": 254,
+      "added_total": 7,
+      "updated_total": 0,
+      "added_ids": [
+        "locust-official-statistics-data-agent-benchmark",
+        "gdp-xlsx-professional-workbook-benchmark",
+        "data-world-mechanism-first-analytic-environments",
+        "dsagentbench-real-computer-science-workflows",
+        "longds-bench-multi-turn-data-science",
+        "fdabench-heterogeneous-analytics-reproduction",
+        "causalds-causal-reasoning-frozen-evaluation"
+      ],
+      "updated_ids": [],
+      "review_note": "补录附公开代码和数据材料的国内外论文。区分公开整套资料、部分样例及外部数据源配置，日期按可核实的首次提交或会议出版记录。核验范围为静态材料与文档，记录每篇复现起点及条件。"
+    },
     {
       "id": "2026-11-30-november-data-agent-papers",
       "kind": "thematic-enrichment",

@@ -4,9 +4,15 @@
 
 这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
 
+## 附代码与数据的论文
+
+- 补录 **7 篇**，累计 **254 → 261 条**。每篇提供论文、作者代码、数据材料和一个复现起点。 [README 资料表](README.md#附代码与数据的论文) · [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/6437026ec39b81c59cf0f897d6796bc7a0abfc89)
+- **发布范围** GDP.xlsx 提供评测代码与 3 道公开样例。DSAgentBench 提供任务配置与数据源清单，部分输入需另行获取。LongDS-Bench 标注 Full、Lite 和竞赛数据条款。 [GDP.xlsx 数据卡](https://huggingface.co/datasets/surgeai/GDP.xlsx) · [LongDS 数据卡](https://huggingface.co/datasets/zjunlp/LongDS)
+- **证据范围** 核验论文原页、代码说明和公开数据页。原文中的指标来自各自的运行环境与任务集，本轮核验止于文档与样例材料。
+
 ## 11 月论文补录
 
-- **补入 8 篇** 公开论文，累计 **246 → 254 条**，均以 arXiv 首次提交日（UTC）为准。KDD Cup 设计空间论文另附 11 月 26 日的修订版。 [README 论文表](README.md#11-月论文补录) · [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/414d75f3cc0ee804fc88e930349dd5bb555f8edc)
+- **补入 8 篇** 公开论文，累计 **246 → 254 条**，均以 arXiv 首次提交日（UTC）为准。KDD Cup 设计空间论文另附 11 月 26 日的修订版。 [README 论文表](README.md#11-月论文补录) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/6437026ec39b81c59cf0f897d6796bc7a0abfc89#11-月论文补录) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/414d75f3cc0ee804fc88e930349dd5bb555f8edc)
 - **评测设计** DSArena 看开放式报告的用户偏好，DataTrace 对照根因与证据检查，BuySideFlow 追踪时点与数据版本。 [DSArena](https://arxiv.org/abs/2611.36888) · [DataTrace](https://arxiv.org/abs/2611.18926) · [BuySideFlow](https://arxiv.org/abs/2611.12966)
 - **核验范围** 包括 arXiv 原始页面、方法与实验限制，以及可访问的作者配套资料。论文结果按各自的题集、模型和环境记录。
 

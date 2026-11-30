@@ -6,9 +6,9 @@
 
 A source-checked guide to AI data agents: architectures, implementations, semantic layers, benchmarks and production practices. Chinese notes, original-language sources.
 
-**254 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `25` 研究 · `35` 持续文档 · `25` 评测
+**261 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `32` 研究 · `35` 持续文档 · `25` 评测
 
-**资料截止：2026-11-30（Asia/Shanghai）** · [本轮论文补录](#11-月论文补录) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
+**资料截止：2026-11-30（Asia/Shanghai）** · [论文与复现材料](#附代码与数据的论文) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
 
 ## 从这里开始 · Start here
 
@@ -572,9 +572,25 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 
 ## 论文与评测
 
+### 附代码与数据的论文
+
+补录 **7 篇** 2026 年提交或正式出版的论文。每条同时给出作者代码和可核验的数据、样例或任务入口。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library)
+
+| 原始日期与论文 | 作者代码 | 数据或样例 | 复现起点 |
+|---|---|---|---|
+| 2026-11-24 · [LOCuST](https://arxiv.org/abs/2611.32646) | [评测代码与题目](https://github.com/lagewel001/LOCuST) | [统计表与语义图下载](https://lagewel001.github.io/LOCuST/) | 按表检索、给定表 SQL、端到端三种设置定位误差。 |
+| 2026-11-13 · [GDP.xlsx](https://arxiv.org/abs/2611.17766) | [Apache-2.0 Harbor 评测代码](https://github.com/surge-ai/gdp-xlsx) | [Hugging Face 公开样例（3 题）](https://huggingface.co/datasets/surgeai/GDP.xlsx) | 用 3 道公开题验证工作簿、证据和评分流程。 |
+| 2026-10-15 · [Data World](https://arxiv.org/abs/2610.21656) | [生成器、审核与评测代码](https://github.com/Zhanli-Li/Data-World) | [DataWorld-Bench 数据卡与文件](https://huggingface.co/datasets/Zhanli-Li/DataWorld-Bench) | 先核对合成机制、可见数据与审计记录，再跑公开任务。 |
+| 2026-10 · [DSAgentBench](https://aclanthology.org/2026.emnlp-main.107/) | [固定版代码与 Docker 单题启动](https://github.com/vis-nlp/DSAgentBench/tree/6e7b47195db8297671fa2c5827bfb9603c721dc8) | [固定版任务、样例与数据源配置](https://github.com/vis-nlp/DSAgentBench/tree/6e7b47195db8297671fa2c5827bfb9603c721dc8/evaluation_examples/examples/data_science) | 从 ds001 单题验证桌面工具链、数据加载和最终产物。 |
+| 2026-10 · [LongDS-Bench](https://aclanthology.org/2026.emnlp-main.584/) | [固定源码与 Lite 单题测试](https://github.com/zjunlp/DataMind/tree/a814927159470ad1624602d233f57b7c0be5882e/longds) | [LongDS v1.1 Full / Lite 数据卡](https://huggingface.co/datasets/zjunlp/LongDS) | 先跑 Lite 单题，再检查长对话中的口径修改、回滚与产物一致性。 |
+| 2026-08-08 · [FDABench（KDD 正式版）](https://arxiv.org/abs/2509.02473) | [作者基线与 DAG 评测代码](https://github.com/fdabench/FDAbench) | [FDABench-Full 数据集](https://huggingface.co/datasets/FDAbench2026/FDAbench-Full) | 对照异构输入、基线执行与 DAG 评分。 |
+| 2026-07-09 · [CausalDS](https://arxiv.org/abs/2607.08093) | [Apache-2.0 评测代码](https://github.com/andleb/causalds) | [CC0 公开数据与固定题集](https://huggingface.co/datasets/andleb/causalds) | 先预检查 100 题，再对照关联、干预和反事实任务。 |
+
+复现条件见各条目导读。GDP.xlsx 公开 3 道样例，论文评测使用 70 道题。DSAgentBench 和 LongDS-Bench 的部分原始输入由外部数据源按自身条款提供。
+
 ### 11 月论文补录
 
-补录 **8 篇** 11 月公开论文，以 arXiv v1 的 UTC 日期为准。每篇导读给出可借鉴的方法和论文实验的适用范围。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library)
+补录 **8 篇** 11 月公开论文，以 arXiv v1 的 UTC 日期为准。每篇导读给出可借鉴的方法和论文实验的适用范围。 [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/6437026ec39b81c59cf0f897d6796bc7a0abfc89#11-月论文补录)
 
 | 首次提交（UTC） | 论文 | 工程阅读重点 |
 |---|---|---|
