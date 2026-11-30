@@ -7760,9 +7760,682 @@
       "status": "published",
       "added_on": "2026-11-30",
       "last_verified": "2026-11-30"
+    },
+    {
+      "id": "aaai-sheetbrain-spreadsheet-reasoning-agent",
+      "date": "2026-03-14",
+      "title": "SheetBrain: A Neuro-Symbolic Agent for Accurate Reasoning over Complex and Large Spreadsheets",
+      "organization": "AAAI 2026 · 技术主会 · Oral",
+      "url": "https://doi.org/10.1609/aaai.v40i40.40671",
+      "evidence_url": "https://api.crossref.org/works/10.1609/aaai.v40i40.40671",
+      "date_evidence": "AAAI 2026 正式论文集第 40 卷第 40 期（33800–33808 页），出版记录日期为 2026-03-14。",
+      "tags": [
+        "spreadsheet",
+        "data-analysis",
+        "execution",
+        "agent",
+        "verification"
+      ],
+      "summary": "按工作簿结构做摘要和定位，用工具执行生成的步骤，再结合结果回答跨表问题。公开实现提供 Excel CLI 和受限解释器。",
+      "use_case": "选一个小型公开工作簿跑 CLI，检查问题对应的工作表、工具输出与最后答案。",
+      "caveat": "CLI 需要配置模型接口。作者当前公开实现使用受限解释器，复现论文数字前须核对版本与设置。",
+      "reading_path": [
+        {
+          "title": "固定版 MIT 代码与 CLI 示例",
+          "url": "https://github.com/microsoft/SheetBrain/blob/68fdda3c52603ce4f67b22f32c787c5cdcc1c59d/README.md",
+          "focus": "按单工作簿示例核对工具调用与回答。"
+        },
+        {
+          "title": "公开工作簿基准文件",
+          "url": "https://huggingface.co/datasets/neuromaner/sheetbench/tree/main",
+          "focus": "通过 Files 获取工作簿与题目。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2510.19247"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "aaai-datamind-analysis-empirical-study",
+      "date": "2026-03-14",
+      "title": "Why Do Open-Source LLMs Struggle with Data Analysis? A Systematic Empirical Study",
+      "organization": "AAAI 2026 · 技术主会",
+      "url": "https://doi.org/10.1609/aaai.v40i41.40831",
+      "evidence_url": "https://api.crossref.org/works/10.1609/AAAI.V40I41.40831",
+      "date_evidence": "AAAI 2026 正式论文集第 40 卷第 41 期（35239–35247 页），出版记录日期为 2026-03-14。",
+      "tags": [
+        "data-analysis",
+        "data-science",
+        "benchmark",
+        "training",
+        "evaluation"
+      ],
+      "summary": "按分析任务和错误类型拆解开放模型的失败，再用针对性训练提高生成与执行分析代码的能力。",
+      "use_case": "先用公开 7B 权重和 QRData 跑一小批评测，再对照 DiscoveryBench 上更开放的分析任务。",
+      "caveat": "完整评测需单独下载基准数据。作者本地推理与训练说明使用 CUDA、vLLM 或 LLaMA-Factory。",
+      "reading_path": [
+        {
+          "title": "固定版诊断、训练与评测文档",
+          "url": "https://github.com/zjunlp/DataMind/blob/a814927159470ad1624602d233f57b7c0be5882e/datamind-analysis/README.md",
+          "focus": "查看数据下载脚本、训练配置和推理评测步骤。"
+        },
+        {
+          "title": "作者公开 SFT 数据",
+          "url": "https://huggingface.co/datasets/zjunlp/DataMind-Analysis-SFT-Data",
+          "focus": "核对训练数据字段和版本。"
+        },
+        {
+          "title": "QRData 公开基准",
+          "url": "https://github.com/xxxiaol/QRData",
+          "focus": "用发布的 CSV 准备数据推理任务。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "DiscoveryBench 官方数据与代码",
+          "url": "https://github.com/allenai/discoverybench"
+        },
+        {
+          "title": "作者公开 7B 权重",
+          "url": "https://huggingface.co/zjunlp/DataMind-Analysis-Qwen2.5-7B"
+        },
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2506.19794"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "aaai-autolink-agentic-schema-linking",
+      "date": "2026-03-14",
+      "title": "AutoLink: Autonomous Schema Exploration and Expansion for Scalable Schema Linking in Text-to-SQL at Scale",
+      "organization": "AAAI 2026 · 技术主会",
+      "url": "https://doi.org/10.1609/aaai.v40i40.40672",
+      "evidence_url": "https://api.crossref.org/works/10.1609/aaai.v40i40.40672",
+      "date_evidence": "AAAI 2026 正式论文集第 40 卷第 40 期（33809–33817 页），出版记录日期为 2026-03-14。",
+      "tags": [
+        "database",
+        "schema-linking",
+        "text-to-sql",
+        "execution",
+        "benchmark"
+      ],
+      "summary": "通过 Agent 探索数据库，反复补齐候选表列，再把候选 SQL 的执行、修订和选择纳入同一条流程。",
+      "use_case": "从 BIRD 开发集跑 schema linking，再对照模型可见的字段与生成的查询。",
+      "caveat": "需配置模型端点。Spider2-Lite 的部分任务需有授权的 BigQuery 或 Snowflake 环境。",
+      "reading_path": [
+        {
+          "title": "固定版 Apache-2.0 代码与两个运行入口",
+          "url": "https://github.com/wzy416/AutoLink/blob/26c723158445d5c831290315c9a93ba76eb5bd0e/README.md",
+          "focus": "先运行 schema linking，再运行 SQL 生成和执行校验。"
+        },
+        {
+          "title": "BIRD 数据与 SQLite 开发集",
+          "url": "https://bird-bench.github.io/",
+          "focus": "取得数据库与评测问题。"
+        },
+        {
+          "title": "Spider2-Lite 数据与云仓说明",
+          "url": "https://spider2-sql.github.io/",
+          "focus": "核对任务所需库和执行环境。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2511.17190"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "aaai-dscodebench-data-science-code",
+      "date": "2026-03-14",
+      "title": "DSCodeBench: A Realistic Benchmark for Data Science Code Generation",
+      "organization": "AAAI 2026 · 技术主会",
+      "url": "https://doi.org/10.1609/aaai.v40i38.40540",
+      "evidence_url": "https://api.crossref.org/works/10.1609/aaai.v40i38.40540",
+      "date_evidence": "AAAI 2026 正式论文集第 40 卷第 38 期（32628–32636 页），出版记录日期为 2026-03-14。",
+      "tags": [
+        "data-science",
+        "benchmark",
+        "code-generation",
+        "evaluation",
+        "execution"
+      ],
+      "summary": "公开 1,000 个数据科学 Python 编程任务及评测器，适合隔离检验 DataAgent 所生成的分析代码能否通过测试。",
+      "use_case": "选一个公开题目，用项目指明的依赖和数据核对测试输出，再对照不同模型的代码。",
+      "caveat": "基准评测代码生成能力。复跑时按任务使用匹配的输入数据、依赖和测试。",
+      "reading_path": [
+        {
+          "title": "固定版评测代码与依赖说明",
+          "url": "https://github.com/ShuyinOuyang/DSCodeBench/blob/e75ef26fedea7415bdffd3e1cbff95ddad89e7e2/benchmark_construction_evaluation/README.md",
+          "focus": "查看环境、题集处理和评估步骤。"
+        },
+        {
+          "title": "固定版 1,000 道任务",
+          "url": "https://github.com/ShuyinOuyang/DSCodeBench/tree/e75ef26fedea7415bdffd3e1cbff95ddad89e7e2/benchmark",
+          "focus": "查看作者发布的问题和标注。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2505.15621"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "aaai-retrysql-self-correcting-query-generation",
+      "date": "2026-03-14",
+      "title": "RetrySQL: Text-to-SQL Training with Retry Data for Self-Correcting Query Generation",
+      "organization": "AAAI 2026 · 技术主会",
+      "url": "https://doi.org/10.1609/aaai.v40i39.40556",
+      "evidence_url": "https://api.crossref.org/works/10.1609/aaai.v40i39.40556",
+      "date_evidence": "AAAI 2026 正式论文集第 40 卷第 39 期（32773–32781 页），出版记录日期为 2026-03-14。",
+      "tags": [
+        "text-to-sql",
+        "training",
+        "execution",
+        "verification",
+        "database"
+      ],
+      "summary": "构造显式的失败查询和重试轨迹，让模型学习利用执行反馈修复 SQL。",
+      "use_case": "从 BIRD 开发集评测开始，再检查模式链接、错误样本生成与重试数据的处理步骤。",
+      "caveat": "这是 SQL 自纠错组件。重新生成完整重试数据需要模型 API，完整训练需 GPU。BIRD 等数据需按作者说明准备。",
+      "reading_path": [
+        {
+          "title": "固定版 MIT 代码与生成、训练、评测命令",
+          "url": "https://github.com/allegro/RetrySQL/blob/13899db528be1c4aadfdbc0de654b799eb592bc7/README.md",
+          "focus": "按 Makefile 下载或准备 BIRD 数据，复查重试生成与评测。"
+        },
+        {
+          "title": "BIRD 官方数据",
+          "url": "https://bird-bench.github.io/",
+          "focus": "按作者路径准备训练与评测切分。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2507.02529"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "ijcai-in-vkge-information-needs-enrichment",
+      "date": "2026-09",
+      "title": "Information-Needs-Guided Virtual Knowledge Graph Enrichment via Large Language Models",
+      "organization": "IJCAI-ECAI 2026 · 主会",
+      "url": "https://ijcai.org/proceedings/2026/448",
+      "evidence_url": "https://api.crossref.org/works/10.24963/ijcai.2026/448",
+      "date_evidence": "IJCAI 正式论文集标注 Main Track（4026–4034 页）。Crossref 出版月份为 2026-09，会期为 8 月 15–21 日。",
+      "tags": [
+        "knowledge-graph",
+        "data-integration",
+        "ontology",
+        "execution",
+        "verification"
+      ],
+      "summary": "遇到无法回答的查询时，先检查信息需求是否有数据支撑，再用现有本体和关系数据补映射，循环执行与修正 SPARQL。",
+      "use_case": "用作者的 Bgee 快速检查模式核对未覆盖问题，观察候选映射及查询结果变化。",
+      "caveat": "测试模式需要 Python、Docker 服务与模型配置。作者 README 中的示例文件名与发布目录不同，需将 --dataset 指向实际文件。",
+      "reading_path": [
+        {
+          "title": "固定版架构、Docker 与快速运行说明",
+          "url": "https://github.com/HomuraT/IN-VKGEnrichment/blob/6694020cc3d0932d84c65142bd1b4382836e144e/README.md",
+          "focus": "按 test 模式启动后端和检索服务，然后运行 Bgee 示例。"
+        },
+        {
+          "title": "固定版 Bgee 与 NPD 问题数据",
+          "url": "https://github.com/HomuraT/IN-VKGEnrichment/tree/6694020cc3d0932d84c65142bd1b4382836e144e/resources/datasets",
+          "focus": "将 --dataset 改为目录中的 bgee_dataset_1217.jsonl 或相应 NPD 文件。"
+        },
+        {
+          "title": "固定版 Bgee 与 NPD 运行命令",
+          "url": "https://github.com/HomuraT/IN-VKGEnrichment/blob/6694020cc3d0932d84c65142bd1b4382836e144e/common-commands.md",
+          "focus": "使用与发布文件一致的运行命令，核对 SPARQL 配置、评测和汇总。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "related_materials": [
+        {
+          "title": "公开本体、映射与基准文件",
+          "url": "https://github.com/HomuraT/IN-VKGEnrichment/tree/6694020cc3d0932d84c65142bd1b4382836e144e/resources"
+        }
+      ]
+    },
+    {
+      "id": "ijcai-rt-qa-executable-workflow-benchmark",
+      "date": "2026-09",
+      "title": "Benchmarking Real-Time Question Answering via Executable Code Workflows",
+      "organization": "IJCAI-ECAI 2026 · 主会",
+      "url": "https://ijcai.org/proceedings/2026/682",
+      "evidence_url": "https://api.crossref.org/works/10.24963/ijcai.2026/682",
+      "date_evidence": "IJCAI 正式论文集标注 Main Track（6127–6135 页）。Crossref 出版月份为 2026-09，会期为 8 月 15–21 日。",
+      "tags": [
+        "benchmark",
+        "data-freshness",
+        "web-data",
+        "execution",
+        "verification"
+      ],
+      "summary": "把标准答案写成可执行取数流程，在评测时同时运行工作流和 Agent，用于观察时间敏感数据与动态答案是否一致。",
+      "use_case": "选一组公开题目比较同一题在不同时间运行的输出，再检查数据源、执行时间和结果记录。",
+      "caveat": "运行需要浏览器、搜索服务及模型配置。网页可用性和时点变化会影响复测。",
+      "reading_path": [
+        {
+          "title": "固定版代码、配置及评测文档",
+          "url": "https://github.com/leaves-slient/RT-Bench/blob/40b807d06565a68de1789df16acc6ee766271cd5/README.md",
+          "focus": "按文档配置运行器，再检查输出和评测分开落盘的流程。"
+        },
+        {
+          "title": "固定版公开 L1/L2/L3 数据",
+          "url": "https://github.com/leaves-slient/RT-Bench/tree/40b807d06565a68de1789df16acc6ee766271cd5/dataset",
+          "focus": "检查分级问题集与公开的 realtime-benchmark.json。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2604.16349"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "ijcai-structurebench-structured-generation",
+      "date": "2026-09",
+      "title": "StructureBench: A Unified Benchmark Suite for Multi-Scenario Structured Generation Tasks with On-Device Models",
+      "organization": "IJCAI-ECAI 2026 · 主会",
+      "url": "https://ijcai.org/proceedings/2026/267",
+      "evidence_url": "https://api.crossref.org/works/10.24963/ijcai.2026/267",
+      "date_evidence": "IJCAI 正式论文集标注 Main Track（2400–2408 页）。Crossref 出版月份为 2026-09，会期为 8 月 15–21 日。",
+      "tags": [
+        "benchmark",
+        "structured-output",
+        "tool-calling",
+        "text-to-sql",
+        "evaluation"
+      ],
+      "summary": "在小模型上比较受约束生成对 JSON、工具调用和 SQL 等输出的影响，给出不同任务和解码策略的基线及可检查约束。",
+      "use_case": "选择 SQL 或工具调用子集，分别对照约束满足情况和任务结果，再查看生成耗时。",
+      "caveat": "这是结构化输出评测组件。公开 SQL 数据为合成任务，适合测试生成约束与格式。",
+      "reading_path": [
+        {
+          "title": "固定版 Apache-2.0 代码与运行参数",
+          "url": "https://github.com/Str-Ben/StructureBench/blob/db4a8eca2f629ea0b8809930085ccae2bef91010/README.md",
+          "focus": "选择数据集、模型与解码配置，运行基准。"
+        },
+        {
+          "title": "公开 SQL 数据",
+          "url": "https://huggingface.co/datasets/gretelai/synthetic_text_to_sql",
+          "focus": "查看合成文本、数据库上下文和 SQL 标注。"
+        },
+        {
+          "title": "固定版各子集和约束说明",
+          "url": "https://github.com/Str-Ben/StructureBench/blob/db4a8eca2f629ea0b8809930085ccae2bef91010/appendix.md",
+          "focus": "定位 SQL 和工具调用的评测规则。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "icde-leaf-sql-skeleton-search",
+      "date": "2026-05",
+      "title": "LEAF-SQL: Level-Wise Exploration with Adaptive Fine-Graining for Text-to-SQL Skeleton Prediction",
+      "organization": "ICDE 2026 · Research",
+      "url": "https://doi.org/10.1109/ICDE65706.2026.00181",
+      "evidence_url": "https://api.crossref.org/works/10.1109/ICDE65706.2026.00181",
+      "date_evidence": "Crossref 的 ICDE 2026 论文集出版月份为 2026-05（2420–2433 页）。会议在 5 月 4–8 日举行。",
+      "tags": [
+        "text-to-sql",
+        "database",
+        "execution",
+        "search",
+        "benchmark"
+      ],
+      "summary": "把 SQL 骨架预测当成由粗到细的树搜索，利用模型反馈和 SQL 执行结果定位、展开与筛选候选。",
+      "use_case": "先跑作者的简化例子理解搜索，再接入 BIRD SQLite 开发库复查完整运行。",
+      "caveat": "公开 example.py 是简化演示。完整版本需要 BIRD 数据和分别部署的模型服务，作者文档中的硬件配置只是一个实例。",
+      "reading_path": [
+        {
+          "title": "固定版代码、简化示例与完整部署",
+          "url": "https://github.com/Atlamtiz/LEAF-SQL/blob/d02bfd1618c8649d220f29e9a2341f95aac546cb/README.md",
+          "focus": "先看 example.py，再按标准用法接入数据库和两个模型服务。"
+        },
+        {
+          "title": "BIRD 官方 SQLite 数据",
+          "url": "https://bird-bench.github.io/",
+          "focus": "准备开发集问题和本地数据库。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "icde-text2vectorsql-hybrid-query",
+      "date": "2026-05",
+      "title": "Text2VectorSQL: Towards a Unified Interface for Vector Search and SQL Queries",
+      "organization": "ICDE 2026 · Research",
+      "url": "https://doi.org/10.1109/ICDE65706.2026.00109",
+      "evidence_url": "https://api.crossref.org/works/10.1109/ICDE65706.2026.00109",
+      "date_evidence": "Crossref 的 ICDE 2026 论文集出版月份为 2026-05（1406–1419 页）。会议在 5 月 4–8 日举行。",
+      "tags": [
+        "text-to-sql",
+        "vector-search",
+        "benchmark",
+        "database",
+        "verification"
+      ],
+      "summary": "将向量条件与关系查询写入统一接口，在 SQLite、PostgreSQL 和 ClickHouse 上对照执行结果。适合评测 Agent 的混合查询工具。",
+      "use_case": "下载 VectorSQLBench 从单个 SQLite 样例开始，检查混合查询的语义匹配和返回结果。",
+      "caveat": "完整实验需要相应扩展和嵌入、模型服务。下载归档后按说明设置数据目录。",
+      "reading_path": [
+        {
+          "title": "固定版代码与三种数据库复现指南",
+          "url": "https://github.com/OpenDCAI/Text2VectorSQL/blob/05195ea7b32ca5b31593f96bf074c3f8761f05d7/REPRODUCTION_GUIDE.md",
+          "focus": "从 SQLite 样例开始，检查数据库配置、数据目录和评测命令。"
+        },
+        {
+          "title": "VectorSQLBench 公开基准",
+          "url": "https://huggingface.co/datasets/VectorSQL/VectorSQLBench",
+          "focus": "核对正式评测任务，再按下方配套归档准备向量库与 SQLite 示例。"
+        },
+        {
+          "title": "作者配套数据归档",
+          "url": "https://huggingface.co/datasets/dongwenyao/text2vecsql_zip/tree/main",
+          "focus": "从作者下载器所用的归档准备配套文件。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者数据下载器",
+          "url": "https://github.com/OpenDCAI/Text2VectorSQL/blob/05195ea7b32ca5b31593f96bf074c3f8761f05d7/Data_Synthesizer/tools/download_data.py"
+        },
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2506.23071"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "icde-hexgen-flow-agentic-sql-scheduling",
+      "date": "2026-05",
+      "title": "HEXGEN-FLOW: Optimizing LLM Inference Request Scheduling for Agentic Text-to-SQL",
+      "organization": "ICDE 2026 · Research",
+      "url": "https://doi.org/10.1109/ICDE65706.2026.00134",
+      "evidence_url": "https://api.crossref.org/works/10.1109/ICDE65706.2026.00134",
+      "date_evidence": "Crossref 的 ICDE 2026 论文集出版月份为 2026-05（1759–1772 页）。会议在 5 月 4–8 日举行。",
+      "tags": [
+        "text-to-sql",
+        "orchestration",
+        "inference",
+        "evaluation",
+        "latency"
+      ],
+      "summary": "按多阶段 Text-to-SQL 工作流调度模型请求，可通过公开模拟器比较负载、引擎配置和调度策略对尾延迟的影响。",
+      "use_case": "用仓库的 JSON 请求轨迹启动模拟器，比较相同流量下的逐请求及端到端延迟。",
+      "caveat": "公开包覆盖公开轨迹的调度模拟。直接重现论文中的线上部署还需服务实现与部署环境。",
+      "reading_path": [
+        {
+          "title": "固定版模拟器与运行说明",
+          "url": "https://github.com/Relaxed-System-Lab/Hexgen-Flow/blob/09e9a20779b6883c6bf2c2bc07af6df5d75e7f36/README.md",
+          "focus": "按 start_simulator.py 文档生成 trace 与 latency 结果。"
+        },
+        {
+          "title": "固定版公开推理请求轨迹",
+          "url": "https://github.com/Relaxed-System-Lab/Hexgen-Flow/blob/09e9a20779b6883c6bf2c2bc07af6df5d75e7f36/simulator/cli/input_file_trace3.json",
+          "focus": "查看推理请求长度及输入样例。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2505.05286"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "icde-fusionsql-label-free-evaluation",
+      "date": "2026-05",
+      "title": "An Efficient and Effective Evaluator for Text2SQL Models on Unseen and Unlabeled Data",
+      "organization": "ICDE 2026 · Research",
+      "url": "https://doi.org/10.1109/ICDE65706.2026.00182",
+      "evidence_url": "https://api.crossref.org/works/10.1109/ICDE65706.2026.00182",
+      "date_evidence": "Crossref 的 ICDE 2026 论文集出版月份为 2026-05（2434–2447 页）。会议在 5 月 4–8 日举行。",
+      "tags": [
+        "text-to-sql",
+        "evaluation",
+        "benchmark",
+        "database",
+        "execution"
+      ],
+      "summary": "用合成数据库、问句和查询构造可控样本，并结合分布偏移估计未标注数据上的执行准确率。实现还包含可独立运行的 SQL 执行评测。",
+      "use_case": "先对有标注的 BIRD 预测运行执行评测，再查看合成数据与偏移估计流程的输入输出。",
+      "caveat": "未标注集上的准确率是估计值。需要准备相应数据、模型预测和配置；运行完整合成流程还需要模型接口。",
+      "reading_path": [
+        {
+          "title": "固定版 MIT 代码与评测、合成说明",
+          "url": "https://github.com/phkhanhtrinh23/FusionSQL/blob/1d3ea4d189ca31e401d3b1325d9d9234ca0ba5aa/README.md",
+          "focus": "查看标准 SQL 评测、合成数据生成和回归拟合。"
+        },
+        {
+          "title": "BIRD 官方数据与参考 SQL",
+          "url": "https://bird-bench.github.io/",
+          "focus": "用已标注数据校准后再查看估计路径。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2603.07841"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "icde-sqlmorph-fine-grained-sql-evaluation",
+      "date": "2026-05",
+      "title": "SQLMorph: Query Mutation and Fine-Grained Metrics for Text-to-SQL Evaluation",
+      "organization": "ICDE 2026 · Research · EAB",
+      "url": "https://doi.org/10.1109/ICDE65706.2026.00196",
+      "evidence_url": "https://api.crossref.org/works/10.1109/ICDE65706.2026.00196",
+      "date_evidence": "Crossref 的 ICDE 2026 论文集出版月份为 2026-05（2628–2640 页）。官方议程列为 Experiment, Analysis, and Benchmark。",
+      "tags": [
+        "text-to-sql",
+        "benchmark",
+        "evaluation",
+        "execution",
+        "verification"
+      ],
+      "summary": "增加可控连接和语言变体来定位模型失效。对查询结果分别度量多出的内容和缺失的内容，辅助排查等值判定无法解释的偏差。",
+      "use_case": "用公开查询变异样本跑结果指标，区分连接复杂度和问法变化带来的错误。",
+      "caveat": "论文指标对照以所选数据库与变异规则为准。完整实验按说明准备 BIRD 和变异、评测环境。",
+      "reading_path": [
+        {
+          "title": "固定版 MIT 指标代码及用法",
+          "url": "https://github.com/dais-labo/sqlmorph/blob/4fbaf87790a145ce9c07ed264257b78aea1f724d/docs/METRICS.md",
+          "focus": "查看结果集合的精细评分，以及如何运行样例。"
+        },
+        {
+          "title": "固定版查询变异样本",
+          "url": "https://github.com/dais-labo/sqlmorph/blob/4fbaf87790a145ce9c07ed264257b78aea1f724d/experiments/metrics/table_shape_sensitivity/mutants_v1.json",
+          "focus": "核对变异规则和样例的预期差别。"
+        },
+        {
+          "title": "BIRD 原始库与数据",
+          "url": "https://bird-bench.github.io/",
+          "focus": "准备扩展实验所需的公开源数据。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2609.08950"
+        },
+        {
+          "title": "连接扩展复现说明",
+          "url": "https://github.com/dais-labo/sqlmorph/blob/4fbaf87790a145ce9c07ed264257b78aea1f724d/docs/JQE.md"
+        },
+        {
+          "title": "问句扩写复现说明",
+          "url": "https://github.com/dais-labo/sqlmorph/blob/4fbaf87790a145ce9c07ed264257b78aea1f724d/docs/TQA.md"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "icde-text2sql-flow-sql-aware-augmentation",
+      "date": "2026-05",
+      "title": "Text2SQL-Flow: A Robust SQL-Aware Data Augmentation Framework for Text-to-SQL",
+      "organization": "ICDE 2026 · Research",
+      "url": "https://doi.org/10.1109/ICDE65706.2026.00267",
+      "evidence_url": "https://api.crossref.org/works/10.1109/ICDE65706.2026.00267",
+      "date_evidence": "Crossref 的 ICDE 2026 论文集出版月份为 2026-05（3308–3321 页）。会议在 5 月 4–8 日举行。",
+      "tags": [
+        "text-to-sql",
+        "synthetic-data",
+        "training",
+        "retrieval",
+        "data-engineering"
+      ],
+      "summary": "按 SQL 语义与查询结构扩写训练数据，再用掩码问句与 SQL 对齐训练检索模型，为问数 Agent 提供更贴近目标问题的示例。",
+      "use_case": "先加载公开 SQLFlow 样本，检查数据库结构和查询变换，再选择跑数据构造、微调或检索中的一段。",
+      "caveat": "运行原数据构造需要语言模型和嵌入接口。训练与论文评测要对齐依赖、版本和模型设置。",
+      "reading_path": [
+        {
+          "title": "数据构造、训练与检索的作者复现说明",
+          "url": "https://github.com/TechNomad-ds/Text2SQL-Flow/blob/b6416bda8c0e1184d6e1b50eb1b59fa2e472e2e7/README.md",
+          "focus": "按任务选择 DataFlow 数据管线或训练与检索步骤。"
+        },
+        {
+          "title": "SQLFlow 公开数据集",
+          "url": "https://huggingface.co/datasets/debugger123/SQLFlow",
+          "focus": "在运行合成管线前检查发布字段与样本。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "公开 SQLFlow-7B 权重",
+          "url": "https://huggingface.co/debugger123/SQLFlow-7B"
+        },
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2511.10192v4"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-aaai-ijcai-icde",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-11-30",
+      "window_start": "2026-01-01",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "3ea14f14c3e3c8c98a4f7f68fa06a4214369dc47",
+      "previous_total": 283,
+      "added_total": 14,
+      "updated_total": 0,
+      "added_ids": [
+        "aaai-sheetbrain-spreadsheet-reasoning-agent",
+        "aaai-datamind-analysis-empirical-study",
+        "aaai-autolink-agentic-schema-linking",
+        "aaai-dscodebench-data-science-code",
+        "aaai-retrysql-self-correcting-query-generation",
+        "ijcai-in-vkge-information-needs-enrichment",
+        "ijcai-rt-qa-executable-workflow-benchmark",
+        "ijcai-structurebench-structured-generation",
+        "icde-leaf-sql-skeleton-search",
+        "icde-text2vectorsql-hybrid-query",
+        "icde-hexgen-flow-agentic-sql-scheduling",
+        "icde-fusionsql-label-free-evaluation",
+        "icde-sqlmorph-fine-grained-sql-evaluation",
+        "icde-text2sql-flow-sql-aware-augmentation"
+      ],
+      "updated_ids": [],
+      "review_note": "补录 AAAI 5 篇、IJCAI-ECAI 3 篇、ICDE 6 篇。核对正式出版、轨道与作者材料。记录完整实验、公开子集和模拟实验的适用条件。"
+    },
     {
       "id": "2026-11-30-kdd-neurips-www",
       "kind": "thematic-enrichment",

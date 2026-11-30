@@ -6,7 +6,7 @@
 
 A source-checked guide to AI data agents: architectures, implementations, semantic layers, benchmarks and production practices. Chinese notes, original-language sources.
 
-**283 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `54` 研究 · `35` 持续文档 · `25` 评测
+**297 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `68` 研究 · `35` 持续文档 · `25` 评测
 
 **资料截止：2026-11-30（Asia/Shanghai）** · [学术会议论文](#学术会议论文) · [论文与复现材料](#附代码与数据的论文) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
 
@@ -574,9 +574,32 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 
 ### 学术会议论文
 
+#### AAAI IJCAI ICDE 论文
+
+补录 **14 篇** 2026 年会议论文。每篇给出会议出处、作者代码、公开数据或样例，以及一条可从文档着手的运行路线。 [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library)
+
+| 会议与轨道 | 论文 | 工程阅读重点 | 代码、数据与复现说明 |
+|---|---|---|---|
+| AAAI 2026 · 技术主会 · Oral | [SheetBrain](https://doi.org/10.1609/aaai.v40i40.40671) · [作者开放论文](https://arxiv.org/abs/2510.19247) | 从工作簿结构定位到受限工具执行，检查跨表问数的依据。 | [固定版 MIT 代码与 CLI 示例](https://github.com/microsoft/SheetBrain/blob/68fdda3c52603ce4f67b22f32c787c5cdcc1c59d/README.md) · [公开工作簿基准文件](https://huggingface.co/datasets/neuromaner/sheetbench/tree/main) |
+| AAAI 2026 · 技术主会 | [DataMind-Analysis](https://doi.org/10.1609/aaai.v40i41.40831) · [作者开放论文](https://arxiv.org/abs/2506.19794) | 按错误类型追查分析代码失效，再对照专项训练数据和公开权重。 | [固定版诊断、训练与评测文档](https://github.com/zjunlp/DataMind/blob/a814927159470ad1624602d233f57b7c0be5882e/datamind-analysis/README.md) · [作者公开 SFT 数据](https://huggingface.co/datasets/zjunlp/DataMind-Analysis-SFT-Data) · [QRData 公开基准](https://github.com/xxxiaol/QRData) |
+| AAAI 2026 · 技术主会 | [AutoLink](https://doi.org/10.1609/aaai.v40i40.40672) · [作者开放论文](https://arxiv.org/abs/2511.17190) | 分步观察选表、选列和查询修订，先从 BIRD 本地开发集验证。 | [固定版 Apache-2.0 代码与两个运行入口](https://github.com/wzy416/AutoLink/blob/26c723158445d5c831290315c9a93ba76eb5bd0e/README.md) · [BIRD 数据与 SQLite 开发集](https://bird-bench.github.io/) · [Spider2-Lite 数据与云仓说明](https://spider2-sql.github.io/) |
+| AAAI 2026 · 技术主会 | [DSCodeBench](https://doi.org/10.1609/aaai.v40i38.40540) · [作者开放论文](https://arxiv.org/abs/2505.15621) | 把数据科学代码能力单独取出来，用公开题目和运行结果评估。 | [固定版评测代码与依赖说明](https://github.com/ShuyinOuyang/DSCodeBench/blob/e75ef26fedea7415bdffd3e1cbff95ddad89e7e2/benchmark_construction_evaluation/README.md) · [固定版 1,000 道任务](https://github.com/ShuyinOuyang/DSCodeBench/tree/e75ef26fedea7415bdffd3e1cbff95ddad89e7e2/benchmark) |
+| AAAI 2026 · 技术主会 | [RetrySQL](https://doi.org/10.1609/aaai.v40i39.40556) · [作者开放论文](https://arxiv.org/abs/2507.02529) | 把失败查询和修订显式纳入训练，检验自纠错能否恢复正确结果。 | [固定版 MIT 代码与生成、训练、评测命令](https://github.com/allegro/RetrySQL/blob/13899db528be1c4aadfdbc0de654b799eb592bc7/README.md) · [BIRD 官方数据](https://bird-bench.github.io/) |
+| IJCAI-ECAI 2026 · 主会 | [IN-VKGE](https://ijcai.org/proceedings/2026/448) | 复查空结果究竟来自映射缺失、数据支撑不足，还是表达式需修正。 | [固定版架构、Docker 与快速运行说明](https://github.com/HomuraT/IN-VKGEnrichment/blob/6694020cc3d0932d84c65142bd1b4382836e144e/README.md) · [固定版 Bgee 与 NPD 问题数据](https://github.com/HomuraT/IN-VKGEnrichment/tree/6694020cc3d0932d84c65142bd1b4382836e144e/resources/datasets) · [固定版 Bgee 与 NPD 运行命令](https://github.com/HomuraT/IN-VKGEnrichment/blob/6694020cc3d0932d84c65142bd1b4382836e144e/common-commands.md) |
+| IJCAI-ECAI 2026 · 主会 | [RT-QA](https://ijcai.org/proceedings/2026/682) | 把参考答案由固定文本改成取数脚本，评估实时数据问答。 | [固定版代码、配置及评测文档](https://github.com/leaves-slient/RT-Bench/blob/40b807d06565a68de1789df16acc6ee766271cd5/README.md) · [固定版公开 L1/L2/L3 数据](https://github.com/leaves-slient/RT-Bench/tree/40b807d06565a68de1789df16acc6ee766271cd5/dataset) |
+| IJCAI-ECAI 2026 · 主会 | [StructureBench](https://ijcai.org/proceedings/2026/267) | 检查小模型在 SQL 和工具调用中是否按要求生成可执行结构。 | [固定版 Apache-2.0 代码与运行参数](https://github.com/Str-Ben/StructureBench/blob/db4a8eca2f629ea0b8809930085ccae2bef91010/README.md) · [公开 SQL 数据](https://huggingface.co/datasets/gretelai/synthetic_text_to_sql) · [固定版各子集和约束说明](https://github.com/Str-Ben/StructureBench/blob/db4a8eca2f629ea0b8809930085ccae2bef91010/appendix.md) |
+| ICDE 2026 · Research | [LEAF-SQL](https://doi.org/10.1109/ICDE65706.2026.00181) | 从简化例子分辨 SQL 骨架、执行反馈和搜索剪枝，再用 BIRD 对照。 | [固定版代码、简化示例与完整部署](https://github.com/Atlamtiz/LEAF-SQL/blob/d02bfd1618c8649d220f29e9a2341f95aac546cb/README.md) · [BIRD 官方 SQLite 数据](https://bird-bench.github.io/) |
+| ICDE 2026 · Research | [Text2VectorSQL](https://doi.org/10.1109/ICDE65706.2026.00109) | 对照向量检索与 SQL 组合时的执行结果，先走最小 SQLite 示例。 | [固定版代码与三种数据库复现指南](https://github.com/OpenDCAI/Text2VectorSQL/blob/05195ea7b32ca5b31593f96bf074c3f8761f05d7/REPRODUCTION_GUIDE.md) · [VectorSQLBench 公开基准](https://huggingface.co/datasets/VectorSQL/VectorSQLBench) · [作者配套数据归档](https://huggingface.co/datasets/dongwenyao/text2vecsql_zip/tree/main) |
+| ICDE 2026 · Research | [Hexgen-Flow](https://doi.org/10.1109/ICDE65706.2026.00134) | 用同一批多阶段 SQL 请求对照调度策略与端到端延迟。 | [固定版模拟器与运行说明](https://github.com/Relaxed-System-Lab/Hexgen-Flow/blob/09e9a20779b6883c6bf2c2bc07af6df5d75e7f36/README.md) · [固定版公开推理请求轨迹](https://github.com/Relaxed-System-Lab/Hexgen-Flow/blob/09e9a20779b6883c6bf2c2bc07af6df5d75e7f36/simulator/cli/input_file_trace3.json) |
+| ICDE 2026 · Research | [FusionSQL](https://doi.org/10.1109/ICDE65706.2026.00182) | 先使用可执行评测校准，再比较无标签准确率估计与真实评分。 | [固定版 MIT 代码与评测、合成说明](https://github.com/phkhanhtrinh23/FusionSQL/blob/1d3ea4d189ca31e401d3b1325d9d9234ca0ba5aa/README.md) · [BIRD 官方数据与参考 SQL](https://bird-bench.github.io/) |
+| ICDE 2026 · Research · EAB | [SQLMorph](https://doi.org/10.1109/ICDE65706.2026.00196) | 对查询做受控变异，判断结果漏行、多行或连接复杂度增加时的变化。 | [固定版 MIT 指标代码及用法](https://github.com/dais-labo/sqlmorph/blob/4fbaf87790a145ce9c07ed264257b78aea1f724d/docs/METRICS.md) · [固定版查询变异样本](https://github.com/dais-labo/sqlmorph/blob/4fbaf87790a145ce9c07ed264257b78aea1f724d/experiments/metrics/table_shape_sensitivity/mutants_v1.json) · [BIRD 原始库与数据](https://bird-bench.github.io/) |
+| ICDE 2026 · Research | [Text2SQL-Flow](https://doi.org/10.1109/ICDE65706.2026.00267) | 核对合成问句和 SQL 是否配对，以及检索能否找到结构相关的示例。 | [数据构造、训练与检索的作者复现说明](https://github.com/TechNomad-ds/Text2SQL-Flow/blob/b6416bda8c0e1184d6e1b50eb1b59fa2e472e2e7/README.md) · [SQLFlow 公开数据集](https://huggingface.co/datasets/debugger123/SQLFlow) |
+
+IN-VKGE 请用固定版命令文档里的文件名，主 README 的示例路径与发布数据不同。Hexgen-Flow 的公开材料覆盖调度模拟。其余依赖和数据条件见网页版导读。
+
 #### KDD NeurIPS WWW 论文
 
-补录 **10 篇** 2026 年会议论文，按实验起点整理代码、数据和运行条件。NeurIPS 官网已列出相关海报，正文链接指向作者公开稿，最终论文集尚未核验。ReFuGe 的正式出版信息见 KAIST 记录，正文可从作者公开稿阅读。 [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library)
+补录 **10 篇** 2026 年会议论文，按实验起点整理代码、数据和运行条件。NeurIPS 官网已列出相关海报，正文链接指向作者公开稿，最终论文集尚未核验。ReFuGe 的正式出版信息见 KAIST 记录，正文可从作者公开稿阅读。 [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/3ea14f14c3e3c8c98a4f7f68fa06a4214369dc47#kdd-neurips-www-论文)
 
 | 会议与轨道 | 论文 | 工程阅读重点 | 代码、数据与复现说明 |
 |---|---|---|---|
