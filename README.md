@@ -6,9 +6,9 @@
 
 A source-checked guide to AI data agents: architectures, implementations, semantic layers, benchmarks and production practices. Chinese notes, original-language sources.
 
-**246 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `17` 研究 · `35` 持续文档 · `25` 评测
+**254 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `25` 研究 · `35` 持续文档 · `25` 评测
 
-**资料截止：2026-11-30（Asia/Shanghai）** · [本轮补录](#11-月工程落地与开源实现补录) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
+**资料截止：2026-11-30（Asia/Shanghai）** · [本轮论文补录](#11-月论文补录) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
 
 ## 从这里开始 · Start here
 
@@ -54,7 +54,7 @@ A source-checked, 2026-focused field guide to Data Agent architectures, producti
 
 ## 11 月工程落地与开源实现补录
 
-回查 11 月 1–30 日，补录 **11 条**（中文 6 条、英文 5 条）。表中沿用各材料的原始日期。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [公开分享导航](TALKS.md#11-月工程分享补录) · [固定版本启动路线](PROJECT_GUIDE.md#11-月专题补录的启动路线)
+回查 11 月 1–30 日，补录 **11 条**（中文 6 条、英文 5 条）。表中沿用各材料的原始日期。 [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/414d75f3cc0ee804fc88e930349dd5bb555f8edc#11-月工程落地与开源实现补录) · [公开分享导航](TALKS.md#11-月工程分享补录) · [固定版本启动路线](PROJECT_GUIDE.md#11-月专题补录的启动路线)
 
 ### 可读案例与公开回放
 
@@ -571,6 +571,21 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 | [SQLBot](https://github.com/dataease/SQLBot) | ChatBI 应用 / MCP 提供方 | 术语与 SQL 示例辅助问数，支持工作空间和嵌入式接入；v1.10.3 增加动态检索策略等。 | [FIT2CLOUD modified GPLv3](https://github.com/dataease/SQLBot/blob/main/LICENSE)，含附加条件；2026-10-29 release |
 
 ## 论文与评测
+
+### 11 月论文补录
+
+补录 **8 篇** 11 月公开论文，以 arXiv v1 的 UTC 日期为准。每篇导读给出可借鉴的方法和论文实验的适用范围。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library)
+
+| 首次提交（UTC） | 论文 | 工程阅读重点 |
+|---|---|---|
+| 2026-11-27 | [DSArena](https://arxiv.org/abs/2611.36888) | 用匿名报告的双选评测开放分析任务，观察人评与自动裁判的差异。 |
+| 2026-11-21 | [KDD Cup 2026 Data Agent 设计空间](https://arxiv.org/abs/2611.28970) | 从十强实现对照任务编排、证据复用与状态管理。 |
+| 2026-11-18 | [DSFlow](https://arxiv.org/abs/2611.25111) | 把统计假设检查接到方法选择、降级与报告审计。 |
+| 2026-11-13 | [DataTrace](https://arxiv.org/abs/2611.18926) | 分别检查根因正确性和实际访问的证据路径。 |
+| 2026-11-13 | [MEM-SQL / HARE](https://arxiv.org/abs/2611.18338) | 区分单条复用与跨查询重组，再判断何时加载 schema。 |
+| 2026-11-09 | [OGDA](https://arxiv.org/abs/2611.12114) | 用可回查原表的本体和动作图限制异构数据探索。 |
+| 2026-11-07 | [BuySideFlow](https://arxiv.org/abs/2611.12966) | 检查数据可见时间和版本，捕捉数值碰巧正确的时点错误。 |
+| 2026-11-04 | [BobFlow](https://arxiv.org/abs/2611.05761) | 用可查看中间结果的数据流承接人工检查和反馈。 |
 
 ### Benchmark 选择指南
 

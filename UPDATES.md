@@ -4,9 +4,15 @@
 
 这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
 
+## 11 月论文补录
+
+- **补入 8 篇** 公开论文，累计 **246 → 254 条**，均以 arXiv 首次提交日（UTC）为准。KDD Cup 设计空间论文另附 11 月 26 日的修订版。 [README 论文表](README.md#11-月论文补录) · [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/414d75f3cc0ee804fc88e930349dd5bb555f8edc)
+- **评测设计** DSArena 看开放式报告的用户偏好，DataTrace 对照根因与证据检查，BuySideFlow 追踪时点与数据版本。 [DSArena](https://arxiv.org/abs/2611.36888) · [DataTrace](https://arxiv.org/abs/2611.18926) · [BuySideFlow](https://arxiv.org/abs/2611.12966)
+- **核验范围** 包括 arXiv 原始页面、方法与实验限制，以及可访问的作者配套资料。论文结果按各自的题集、模型和环境记录。
+
 ## 11 月工程落地与开源实现补录
 
-- **回查窗口** 2026-11-01 至 2026-11-30（上海时间）。补入 11 条此前漏收的资料，累计 **235 → 246 条**。 [README 明细](README.md#11-月工程落地与开源实现补录) · [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/3d675e4b76553241d3eff0b4184e46a401fbe3eb)
+- **回查窗口** 2026-11-01 至 2026-11-30（上海时间）。补入 11 条此前漏收的资料，累计 **235 → 246 条**。 [README 明细](README.md#11-月工程落地与开源实现补录) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/414d75f3cc0ee804fc88e930349dd5bb555f8edc#11-月工程落地与开源实现补录) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/3d675e4b76553241d3eff0b4184e46a401fbe3eb)
 - **工程材料** 4 条公开分享，3 篇技术案例或教程，4 个开源实现。 [公开分享导航](TALKS.md#11-月工程分享补录) · [固定版本启动路线](PROJECT_GUIDE.md#11-月专题补录的启动路线)
 - **核验范围** 记录实录、回放与案例整理的实际入口。开源项目核验发行记录、许可证、源码启动方式和样例，版本与场次日期沿用原始材料。
 

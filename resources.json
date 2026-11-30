@@ -6273,9 +6273,257 @@
       "caveat": "这是 AdventureWorks 样例演示，实际工作区接入需评估权限和已验证问句。",
       "added_on": "2026-11-30",
       "last_verified": "2026-11-30"
+    },
+    {
+      "id": "dsarena-data-science-human-preference",
+      "date": "2026-11-27",
+      "title": "DSArena: Evaluating LLMs as Data Science Agents through Human Preferences",
+      "organization": "Maojun Sun 等 · arXiv",
+      "tags": [
+        "evaluation",
+        "data-science",
+        "analytics",
+        "human-in-the-loop",
+        "visualization"
+      ],
+      "summary": "用户提交数据和任务，对两份匿名分析报告做盲选。论文用 2,038 票比较 12 个候选模型，并用 500 对报告考察模型裁判与人类选择的差异。",
+      "date_evidence": "arXiv v1 提交于 2026-11-27T04:39:53Z。",
+      "use_case": "固定同一道开放分析题，对报告的事实、图表和解释做盲评，再与规则评测和模型裁判对照。",
+      "caveat": "结果反映特定任务来源、参与者和运行框架下的偏好；数据计算正确性仍需单独验收。",
+      "url": "https://arxiv.org/abs/2611.36888",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "evidence_url": "https://arxiv.org/abs/2611.36888",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "kddcup-data-agent-design-space-paper",
+      "date": "2026-11-21",
+      "title": "A Design Space for Data Agents: Insights from KDD Cup 2026",
+      "organization": "Boyan Li 等 · arXiv",
+      "tags": [
+        "architecture",
+        "workflow",
+        "evidence",
+        "state",
+        "evaluation"
+      ],
+      "summary": "梳理 KDD Cup 排名前十的系统提交，按流程编排、分析功能和工作状态归纳选型。论文指出多个候选答案共用同一证据时，共识也可能沿用同一个错误。",
+      "date_evidence": "arXiv v1 提交于 2026-11-21T18:15:14Z，v2 于 11 月 26 日更新。",
+      "use_case": "比对几个候选分析方案是否依赖相同中间结果，记录证据来源和需要单独复核的步骤。",
+      "caveat": "结论是对竞赛实现的观察，机制的效果仍需在固定配置与任务下做对照。",
+      "related_materials": [
+        {
+          "title": "作者 v2 论文与设计机制表",
+          "url": "https://arxiv.org/pdf/2611.28970v2"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2611.28970",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "evidence_url": "https://arxiv.org/abs/2611.28970",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "dsflow-statistical-diagnostics",
+      "date": "2026-11-18",
+      "title": "DSFlow: A Neuro-Symbolic Data Workflow Agent with Statistical Diagnostic Guardrails",
+      "organization": "Junfeng Nie / Xiaohui Chen · arXiv",
+      "tags": [
+        "workflow",
+        "data-science",
+        "statistics",
+        "verification",
+        "evidence"
+      ],
+      "summary": "在 LangGraph 中让模型选择分析技能，再用确定性的统计诊断决定执行、澄清、重规划或回退。回归和聚类案例展示了如何用诊断结果修正方法并记录理由。",
+      "date_evidence": "arXiv v1 提交于 2026-11-18T19:48:14Z。",
+      "use_case": "为回归等分析任务准备违反适用条件的样例，确认诊断能触发改用方法并在报告留下记录。",
+      "caveat": "论文主要以回归和聚类案例说明设计，迁移到其他任务时需重新定义统计条件和回退路径。",
+      "url": "https://arxiv.org/abs/2611.25111",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "evidence_url": "https://arxiv.org/abs/2611.25111",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "datatrace-evidence-grounded-root-cause",
+      "date": "2026-11-13",
+      "title": "DataTrace: Benchmarking Data Agents for Evidence-Grounded Root-Cause Localization",
+      "organization": "Tung Sum Thomas Kwok 等 · arXiv",
+      "tags": [
+        "benchmark",
+        "data-engineering",
+        "evidence",
+        "evaluation",
+        "observability"
+      ],
+      "summary": "用 83 个可运行环境构造已知的数据管道故障。分别评分根因是否正确、Agent 检查了多少标准证据路径，识别结论正确但支撑不足的运行。",
+      "date_evidence": "arXiv v1 提交于 2026-11-13T20:27:06Z。",
+      "use_case": "为故障排查任务同时定义根因、证据路径和应采集的调用轨迹，分别验收。",
+      "caveat": "任务采用受控故障。访问了证据节点只能证明检查覆盖，推理是否实际使用该证据需另行判断。",
+      "related_materials": [
+        {
+          "title": "作者项目页与数据清单",
+          "url": "https://hkustdial.github.io/datatrace/"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2611.18926",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "evidence_url": "https://arxiv.org/abs/2611.18926",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "memsql-historical-query-reuse",
+      "date": "2026-11-13",
+      "title": "MEM-SQL: Memory-Empowered Text-to-SQL",
+      "organization": "Xiaoqi Wang 等 · arXiv",
+      "tags": [
+        "text-to-sql",
+        "memory",
+        "evaluation",
+        "schema-linking",
+        "cost-control"
+      ],
+      "summary": "用 HARE 的 1,600 个请求衡量历史 SQL 的复用。MEM-SQL 先检索已验证的查询和片段，证据不足时才扩展到 schema；复用多条查询并重新组合仍是明显瓶颈。",
+      "date_evidence": "arXiv v1 提交于 2026-11-13T15:49:41Z。",
+      "use_case": "将复用样本按整条历史 SQL、多个片段组合和无可复用内容建组，分别比较正确率及输入成本。",
+      "caveat": "效果取决于历史查询质量、schema 兼容性与检索设计，论文数字来自 HARE 和所测模型。",
+      "url": "https://arxiv.org/abs/2611.18338",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "evidence_url": "https://arxiv.org/abs/2611.18338",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "ogda-ontology-grounded-data-lakes",
+      "date": "2026-11-09",
+      "title": "OGDA: Ontology-Grounded Data Agents for Reliable Analysis over Heterogeneous Data Lakes",
+      "organization": "Boyi Zhang 等 · arXiv",
+      "tags": [
+        "ontology",
+        "data-lake",
+        "retrieval",
+        "workflow",
+        "verification"
+      ],
+      "summary": "用提议和核验角色把异构表压缩成经原始数据校验的本体，再以动作图约束选表和数据转换。实验覆盖 KramaBench 与 DiscoveryBench。",
+      "date_evidence": "arXiv v1 提交于 2026-11-09T09:26:35Z。",
+      "use_case": "在多表分析中记录本体条目对应的数据来源、选表结果和转换动作，再与直接逐表探索对照。",
+      "caveat": "实验面向记录型数据源。代码需要配置模型、外部数据集和文档所列沙箱环境。",
+      "related_materials": [
+        {
+          "title": "作者的实现与运行说明",
+          "url": "https://github.com/HKUST-KnowComp/OGDA"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2611.12114",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "evidence_url": "https://arxiv.org/abs/2611.12114",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "buysideflow-point-in-time-validity",
+      "date": "2026-11-07",
+      "title": "BuySideFlow: A Point-in-Time Benchmark for LLM Agents in Investment Research",
+      "organization": "Dong Bo 等 · arXiv",
+      "tags": [
+        "benchmark",
+        "data-quality",
+        "sql",
+        "python",
+        "verification"
+      ],
+      "summary": "用 408 个投研任务评测 SQL 及 SQL–Python 流程是否遵守时点约束。审计涵盖数据披露截止、历史状态和记录版本，揭示答案数值正确但引用了当时不可用信息的情况。",
+      "date_evidence": "arXiv v1 提交于 2026-11-07T12:55:19Z。",
+      "use_case": "固定一个决策日期，复核检索和计算的每一步是否只读取该日期前可见的数据版本。",
+      "caveat": "完整复跑需要按论文附录 C 取得固定金融库的只读访问。论文每模型每题保留一次运行。",
+      "reading_path": [
+        {
+          "title": "作者全文的时点规则与审计方法",
+          "url": "https://arxiv.org/html/2611.12966v1",
+          "focus": "阅读 §2.2 和 §3.2，分别核对可见性、历史状态与记录版本。"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2611.12966",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "evidence_url": "https://arxiv.org/abs/2611.12966",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "bobflow-human-agent-dataflows",
+      "date": "2026-11-04",
+      "title": "BobFlow: Towards Human-Agent Collaborative Data Science Using Dataflows",
+      "organization": "Jiadong Bai / Yicong Huang / Chen Li · arXiv",
+      "tags": [
+        "workflow",
+        "data-science",
+        "human-in-the-loop",
+        "evidence",
+        "execution"
+      ],
+      "summary": "把分析表示为人和 Agent 都能检查的数据流。Agent 以 ReAct 迭代构建并执行流程，分析人员检查中间步骤并给反馈。论文对照了脚本式 Agent，并做了用户研究。",
+      "date_evidence": "arXiv v1 提交于 2026-11-04T00:02:41Z。",
+      "use_case": "让分析人员以同一问句对照脚本和数据流形式，记录能否查明输入、发现错误步骤并给出有效反馈。",
+      "caveat": "论文对照范围是文章所用模型、任务和用户研究，提升幅度需结合该设置。",
+      "url": "https://arxiv.org/abs/2611.05761",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "evidence_url": "https://arxiv.org/abs/2611.05761",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-november-data-agent-papers",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-11-30",
+      "window_start": "2026-11-01",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "414d75f3cc0ee804fc88e930349dd5bb555f8edc",
+      "previous_total": 246,
+      "added_total": 8,
+      "updated_total": 0,
+      "added_ids": [
+        "dsarena-data-science-human-preference",
+        "kddcup-data-agent-design-space-paper",
+        "dsflow-statistical-diagnostics",
+        "datatrace-evidence-grounded-root-cause",
+        "memsql-historical-query-reuse",
+        "ogda-ontology-grounded-data-lakes",
+        "buysideflow-point-in-time-validity",
+        "bobflow-human-agent-dataflows"
+      ],
+      "updated_ids": [],
+      "review_note": "11 月论文专题。8 篇公开研究以 arXiv v1 提交日期（UTC）收录，记录工作流、本体、历史查询复用、评测和实验边界。配套代码、项目页或论文全文入口随论文收录。"
+    },
     {
       "id": "2026-11-30-november-implementation-backfill",
       "kind": "thematic-enrichment",
