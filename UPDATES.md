@@ -4,9 +4,15 @@
 
 这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
 
+## 学术会议论文
+
+- 补录 **12 篇**，累计 **261 → 273 条**。覆盖 ICML、ICLR、ACL、EMNLP、SIGMOD 与 VLDB，并为 DAB、DataCross 补入正式论文集入口。 [README 论文表](README.md#学术会议论文) · [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/063e58637963be72f8df227573e9f08d935b5aa7)
+- **会议出处** 使用 PMLR、ACL Anthology、ICLR 论文集、PVLDB 与大会正式议程。记录主会、Findings、Industry 和 Demo 轨道，以及在线出版与会期差异。
+- **复现入口** 包括固定代码、公开数据或样例。作者需另行授权的数据和工具配置已在导读注明，结果按论文各自的实验设置理解。
+
 ## 附代码与数据的论文
 
-- 补录 **7 篇**，累计 **254 → 261 条**。每篇提供论文、作者代码、数据材料和一个复现起点。 [README 资料表](README.md#附代码与数据的论文) · [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/6437026ec39b81c59cf0f897d6796bc7a0abfc89)
+- 补录 **7 篇**，累计 **254 → 261 条**。每篇提供论文、作者代码、数据材料和一个复现起点。 [README 资料表](README.md#附代码与数据的论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/063e58637963be72f8df227573e9f08d935b5aa7#附代码与数据的论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/6437026ec39b81c59cf0f897d6796bc7a0abfc89)
 - **发布范围** GDP.xlsx 提供评测代码与 3 道公开样例。DSAgentBench 提供任务配置与数据源清单，部分输入需另行获取。LongDS-Bench 标注 Full、Lite 和竞赛数据条款。 [GDP.xlsx 数据卡](https://huggingface.co/datasets/surgeai/GDP.xlsx) · [LongDS 数据卡](https://huggingface.co/datasets/zjunlp/LongDS)
 - **证据范围** 核验论文原页、代码说明和公开数据页。原文中的指标来自各自的运行环境与任务集，本轮核验止于文档与样例材料。
 

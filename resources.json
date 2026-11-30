@@ -1404,7 +1404,7 @@
       "date": "2026-01-29",
       "date_basis": "published",
       "title": "DataCross: A Unified Benchmark and Agent Framework for Cross-Modal Heterogeneous Data Analysis",
-      "organization": "Research paper",
+      "organization": "DataCross 作者团队 · EMNLP 2026 Findings",
       "url": "https://arxiv.org/abs/2601.21403",
       "section": "research",
       "language": "en",
@@ -1413,6 +1413,14 @@
         "benchmark",
         "multimodal",
         "multi-agent"
+      ],
+      "last_verified": "2026-11-30",
+      "related_materials": [
+        {
+          "title": "EMNLP 2026 Findings 正式论文",
+          "url": "https://aclanthology.org/2026.findings-emnlp.1229/",
+          "date": "2026-10"
+        }
       ]
     },
     {
@@ -1436,7 +1444,7 @@
       "date": "2026-03-21",
       "date_basis": "published",
       "title": "Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents",
-      "organization": "UC Berkeley EPIC et al.",
+      "organization": "UC Berkeley EPIC 等 · EMNLP 2026 主会",
       "url": "https://arxiv.org/abs/2603.20576",
       "section": "research",
       "language": "en",
@@ -1445,6 +1453,14 @@
         "benchmark",
         "enterprise",
         "multi-database"
+      ],
+      "last_verified": "2026-11-30",
+      "related_materials": [
+        {
+          "title": "EMNLP 2026 主会正式论文",
+          "url": "https://aclanthology.org/2026.emnlp-main.1872/",
+          "date": "2026-10"
+        }
       ]
     },
     {
@@ -6756,9 +6772,483 @@
       ],
       "added_on": "2026-11-30",
       "last_verified": "2026-11-30"
+    },
+    {
+      "id": "emnlp-dsaeval-real-world-data-science",
+      "date": "2026-10",
+      "title": "DSAEval: Evaluating Data Science Agents on a Wide Range of Real-World Data Science Problems",
+      "url": "https://aclanthology.org/2026.emnlp-main.970/",
+      "date_evidence": "ACL Anthology 收录于 EMNLP 2026 主会论文集，卷标为 2026 年 10 月。",
+      "tags": [
+        "benchmark",
+        "data-science",
+        "evaluation",
+        "workflow",
+        "evidence"
+      ],
+      "summary": "在 285 个数据集上用 641 道问题评估真实数据科学流程，结合推理、执行代码与答案结果考察 Agent。数据形式含结构化表和非结构化材料。",
+      "use_case": "选一个结构化任务和一个非结构化任务，用相同运行器对照代码、可用证据和最终答案。",
+      "caveat": "完整下载需要 Kaggle 凭据，模型评测还需 API 配置。论文结果对应作者设置及其任务覆盖。",
+      "reading_path": [
+        {
+          "title": "任务 JSON、下载器与评估器",
+          "url": "https://github.com/AMA-CMFAI/DSAEval",
+          "focus": "先检查任务清单和单次执行输出，再启用数据下载与评分。"
+        },
+        {
+          "title": "作者项目与任务说明",
+          "url": "https://dsaeval.github.io/DSAEval/",
+          "focus": "了解真实数据题目和任务类别。"
+        }
+      ],
+      "date_basis": "published",
+      "evidence_url": "https://aclanthology.org/2026.emnlp-main.970/",
+      "organization": "EMNLP 2026 · 主会",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "emnlp-grace-ds-correction-environment",
+      "date": "2026-10",
+      "title": "GRACE-DS: a Guarded Reward-guided Agent Correction Environment in Data Science",
+      "url": "https://aclanthology.org/2026.emnlp-industry.244/",
+      "date_evidence": "ACL Anthology 的 EMNLP 2026 Industry Track 卷标为 2026 年 10 月。",
+      "tags": [
+        "data-science",
+        "evaluation",
+        "workflow",
+        "regression",
+        "verification"
+      ],
+      "summary": "把规划、数据检查、特征工程、训练、验证、修补和提交组织为可检查的表格 AutoML 流程。以隐藏可执行检查评估修补是否遵守既定协议和数据隔离。",
+      "use_case": "先做配置 dry run，再给一项表格任务保留原始代码、修补差异和各检查结果。",
+      "caveat": "针对不做外部搜索的表格建模流程。完整评测需要 Kaggle 数据及模型凭据。",
+      "reading_path": [
+        {
+          "title": "论文版 MIT 代码与配置预检",
+          "url": "https://github.com/Alexx221x/GRACE-DS/tree/archive",
+          "focus": "用 archive 版本对照配置 dry run、修补及评估输出。"
+        }
+      ],
+      "date_basis": "published",
+      "evidence_url": "https://aclanthology.org/2026.emnlp-industry.244/",
+      "organization": "EMNLP 2026 · Industry",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "emnlp-bird-spider-enterprise-ent",
+      "date": "2026-10",
+      "title": "Text-to-SQL Benchmarks Toward Enterprise Realities: Under Massive Scopes, Complex Schemas and Scattered Knowledge",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1971/",
+      "date_evidence": "ACL Anthology 的 EMNLP 2026 Findings 卷标为 2026 年 10 月。",
+      "tags": [
+        "benchmark",
+        "text-to-sql",
+        "schema-linking",
+        "retrieval",
+        "evaluation"
+      ],
+      "summary": "BIRD-Ent 与 Spider-Ent 为 1,534 和 602 道题加入更广的数据范围、复杂 schema 和分散业务知识，检验 Agent 如何获取上下文并生成查询。",
+      "use_case": "先用示例预测和 SQLite 离线评分核对执行结果，再单独记录 Agent 的表选择与知识查找。",
+      "caveat": "公开材料包括数据、样例预测与执行评分。完整的模型生成和工具配置需按各自实验设置另行准备。",
+      "reading_path": [
+        {
+          "title": "数据、原始 SQLite 库与执行评测脚本",
+          "url": "https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent",
+          "focus": "先验证示例预测的离线评分，再替换为自己的查询。"
+        }
+      ],
+      "date_basis": "published",
+      "evidence_url": "https://aclanthology.org/2026.findings-emnlp.1971/",
+      "organization": "EMNLP 2026 · Findings",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "icml-dsgym-data-science-agents",
+      "date": "2026-09-29",
+      "title": "DSGym: A Holistic Framework for Evaluating and Training Data Science Agents",
+      "url": "https://proceedings.mlr.press/v306/nie26b.html",
+      "date_evidence": "PMLR 306:93032–93069，出版元数据为 2026-09-29，会议于 7 月举行。",
+      "tags": [
+        "data-science",
+        "benchmark",
+        "evaluation",
+        "execution",
+        "sandbox"
+      ],
+      "summary": "把多套数据科学任务接入统一的可执行环境，允许替换任务、Agent 框架和工具。论文还检查模型能否在缺少真实输入时碰巧答对，用来改进任务的证据要求。",
+      "use_case": "从固定版小样本运行开始，比较完整输入和移除关键数据时的成绩，再检查任务的可验证性。",
+      "caveat": "运行需要文档所列 Python 和 Docker。DSPredict 在线任务另有 Kaggle 参赛权限，部分训练功能有待发布。",
+      "reading_path": [
+        {
+          "title": "固定版评测框架与启动说明",
+          "url": "https://github.com/fannie1208/DSGym/tree/461a464da3e5d2bbea409462c61c8999527b4616",
+          "focus": "按 README 用少量任务验证 Docker 执行与打分流程。"
+        },
+        {
+          "title": "固定版数据目录与样例",
+          "url": "https://github.com/fannie1208/DSGym/tree/461a464da3e5d2bbea409462c61c8999527b4616/data",
+          "focus": "了解输入覆盖与各数据源的访问条件。"
+        }
+      ],
+      "date_basis": "published",
+      "evidence_url": "https://proceedings.mlr.press/v306/nie26b.html",
+      "organization": "ICML 2026 · 主会",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "icml-deepanalyze-autonomous-data-science",
+      "date": "2026-09-29",
+      "title": "DeepAnalyze: Agentic Large Language Models for Autonomous Data Science",
+      "url": "https://proceedings.mlr.press/v306/zhang26aq.html",
+      "date_evidence": "PMLR 306:155234–155257，出版元数据为 2026-09-29。作者早期预印本和代码发表于 2025 年。",
+      "tags": [
+        "data-science",
+        "training",
+        "workflow",
+        "analytics",
+        "visualization"
+      ],
+      "summary": "以分阶段的轨迹训练让模型逐步学习执行取数、变换、分析和报告任务，再整合成从原始数据到研究报告的工作流。",
+      "use_case": "以作者的小型贷款分析样例做起，核对输入、代码和报告。进一步比较训练数据与推理产物的差异。",
+      "caveat": "本地启动与论文训练需要不同的算力和配置。当前仓库的 UI 功能按所选版本核对。",
+      "reading_path": [
+        {
+          "title": "固定源码与启动说明",
+          "url": "https://github.com/ruc-datalab/DeepAnalyze/tree/afc697a11675c59683b9f6596c3ab3b3d661182a",
+          "focus": "检查本地模型服务与示例输入。"
+        },
+        {
+          "title": "公开模型权重",
+          "url": "https://huggingface.co/RUC-DataLab/DeepAnalyze-8B",
+          "focus": "核对推理配置和公共许可。"
+        },
+        {
+          "title": "DataScience-Instruct 训练数据",
+          "url": "https://huggingface.co/datasets/RUC-DataLab/DataScience-Instruct-500K",
+          "focus": "查看样例轨迹和字段说明。"
+        }
+      ],
+      "date_basis": "published",
+      "evidence_url": "https://proceedings.mlr.press/v306/zhang26aq.html",
+      "organization": "ICML 2026 · 主会",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "icml-r3dao-reactive-agent-orchestration",
+      "date": "2026-09-29",
+      "title": "R³DAO: Reactive Recovery and Reconstruction for Long-horizon Data Agent Orchestration",
+      "url": "https://proceedings.mlr.press/v306/liu26at.html",
+      "date_evidence": "PMLR 306:76437–76455，出版元数据为 2026-09-29，会议于 7 月举行。",
+      "tags": [
+        "data-science",
+        "workflow",
+        "architecture",
+        "state",
+        "regression"
+      ],
+      "summary": "把长流程分成层次任务图，让执行反馈触发拓扑调整与失败后的局部恢复。保留可复用的中间状态，为后续规划和重试提供依据。",
+      "use_case": "构造一个中间节点失败的任务，记录重新规划时用了哪些已有状态，以及实际重跑的节点。",
+      "caveat": "评测使用 MLE-bench 一类数据科学建模任务，结果需按该类任务与实验预算理解。",
+      "reading_path": [
+        {
+          "title": "作者源码与本地界面启动说明",
+          "url": "https://github.com/notoufa/R3DAO",
+          "focus": "对照规划、执行、反馈角色和运行产物目录。"
+        }
+      ],
+      "date_basis": "published",
+      "evidence_url": "https://proceedings.mlr.press/v306/liu26at.html",
+      "organization": "ICML 2026 · 主会",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "pvldb-toffee-data-agent-trajectory-demo",
+      "date": "2026-09-14",
+      "title": "Demonstrating TOFFEE: A Learned System for Synthesizing Data Agent Trajectories at Scale",
+      "url": "https://www.vldb.org/pvldb/vol19/p4738-cong.pdf",
+      "evidence_url": "https://api.crossref.org/works/10.14778/3827998.3828110",
+      "date_evidence": "PVLDB 19(12):4738–4741，Crossref 在线出版日期为 2026-09-14。VLDB 官方议程列为 Demo（9 月 1 日、3 日）。",
+      "tags": [
+        "synthetic-data",
+        "training",
+        "workflow",
+        "trace",
+        "data-science"
+      ],
+      "summary": "展示用执行结果引导树搜索，合成 Data Agent 的工作轨迹。系统界面把任务组织、轨迹探索和导出串起来，展示用于微调或作为推理示例的两条路径。",
+      "use_case": "用作者的单条轨迹样例核对任务输入、执行结果和可复用产物，再区分训练与上下文示例的用途。",
+      "caveat": "这是 Demo 论文。运行需配置模型 API，作者发布的数据与论文训练设置需分别核对。",
+      "reading_path": [
+        {
+          "title": "固定代码与一轨迹样例",
+          "url": "https://github.com/wang0702/TOFFEE/blob/83d202ff2f47729f36724adcd6093a2ae44d7052/README.md",
+          "focus": "按 README 找到演示数据与单条轨迹验证。"
+        },
+        {
+          "title": "作者 TOFFEE-30K 数据入口",
+          "url": "https://huggingface.co/datasets/toffee2027/toffee-30k",
+          "focus": "按数据卡核对当前发布范围。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "VLDB 官方 Demo 名单",
+          "url": "https://vldb.org/2026/demonstrations.html"
+        },
+        {
+          "title": "作者 arXiv 版本",
+          "url": "https://arxiv.org/abs/2607.06233"
+        }
+      ],
+      "date_basis": "published",
+      "organization": "VLDB 2026 · Demo",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "acl-datascibench-execution-benchmark",
+      "date": "2026-07",
+      "title": "DataSciBench: An LLM Agent Benchmark for Data Science",
+      "url": "https://aclanthology.org/2026.findings-acl.181/",
+      "date_evidence": "ACL Anthology 的 ACL 2026 Findings 卷标为 2026 年 7 月，预印本首次公开于 2025 年。",
+      "tags": [
+        "benchmark",
+        "data-science",
+        "execution",
+        "evaluation",
+        "python"
+      ],
+      "summary": "运行 Agent 的分析代码，再按可执行规则核验数据科学任务的产物。任务覆盖多类计算、建模或展示，用于定位结果和执行环节的失误。",
+      "use_case": "先用作者文档的无外部数据依赖样例，确认输出、执行和规则核验链路。",
+      "caveat": "完整数据集需要登录并接受发布条款。论文分数对应所测模型、代码运行与评分版本。",
+      "reading_path": [
+        {
+          "title": "作者代码与单任务运行说明",
+          "url": "https://github.com/THUDM/DataSciBench/",
+          "focus": "可从单题或无外部依赖的样例启动。"
+        },
+        {
+          "title": "数据卡与访问申请",
+          "url": "https://huggingface.co/datasets/zd21/DataSciBench",
+          "focus": "确认下载条件与数据许可后选择任务。"
+        }
+      ],
+      "date_basis": "published",
+      "evidence_url": "https://aclanthology.org/2026.findings-acl.181/",
+      "organization": "ACL 2026 · Findings",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "acl-finch-spreadsheet-workflows",
+      "date": "2026-07",
+      "title": "Finch: Benchmarking Finance & Accounting across Spreadsheet-Centric Enterprise Workflows",
+      "url": "https://aclanthology.org/2026.findings-acl.523/",
+      "date_evidence": "ACL Anthology 的 ACL 2026 Findings 卷标为 2026 年 7 月，预印本首次公开于 2025 年。",
+      "tags": [
+        "spreadsheets",
+        "benchmark",
+        "workflow",
+        "evaluation",
+        "evidence"
+      ],
+      "summary": "用 172 个财会工作流及其 384 个子任务评估跨工作簿分析，任务包含编辑、核对和提交完整产物。公开资料包含源文件、参考文件及评估相关代码。",
+      "use_case": "选择一个工作流，逐步核对源文件、公式、结果文件和评估项。",
+      "caveat": "后续自动评估器与论文人评设置有区别。复现原版协议应对齐对应分支和 Excel 预处理环境。",
+      "reading_path": [
+        {
+          "title": "作者原版协议与评估代码",
+          "url": "https://github.com/FinWorkBench/Finch/tree/previous",
+          "focus": "查看论文版处理流程与 Excel 环境说明。"
+        },
+        {
+          "title": "公开工作流与工作簿",
+          "url": "https://huggingface.co/datasets/FinWorkBench/Finch",
+          "focus": "对照任务、源文件和参考文件。"
+        }
+      ],
+      "date_basis": "published",
+      "evidence_url": "https://aclanthology.org/2026.findings-acl.523/",
+      "organization": "ACL 2026 · Findings",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sigmod-drama-open-domain-analytics",
+      "date": "2026-06-02",
+      "date_basis": "event",
+      "title": "DRAMA: Unifying Data Retrieval and Analysis for Open-Domain Analytic Queries",
+      "url": "https://doi.org/10.1145/3769781",
+      "evidence_url": "https://2026.sigmod.org/sigmod_program_detailed.shtml",
+      "date_evidence": "PACMMOD 3(6) 正式文章于 2025-12-05 在线出版。SIGMOD 2026 官方日程于 2026-06-02 的 Research-1 场次列出该论文；条目以此场次记载。",
+      "tags": [
+        "analytics",
+        "retrieval",
+        "data-engineering",
+        "evidence",
+        "evaluation"
+      ],
+      "summary": "把开放域的数据检索与可执行分析纳入同一流程，使多步分析能够追溯到检索材料和实际计算。公开 DramaBench、评测代码和示例结果可对照。",
+      "use_case": "固定一条开放域问题，记录检索结果、计算步骤和最终回答，随后与作者标准结果做对照。",
+      "caveat": "不同检索材料与执行环境会影响结果，复现时需固定来源、使用的模型与评估配置。",
+      "reading_path": [
+        {
+          "title": "固定系统代码与评测说明",
+          "url": "https://github.com/uiuc-kang-lab/drama/tree/72baf854658d83244b94014af31dbb1e9e200e7d",
+          "focus": "对照检索、分析和评估入口。"
+        },
+        {
+          "title": "固定 DramaBench 任务与参考结果",
+          "url": "https://github.com/uiuc-kang-lab/drama/tree/72baf854658d83244b94014af31dbb1e9e200e7d/drama-bench",
+          "focus": "不混用查询任务、核验任务和参考答案版本。"
+        }
+      ],
+      "organization": "SIGMOD 2026 · Research",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "pvldb-taco-cross-database-text-to-sql",
+      "date": "2026-05-08",
+      "title": "TACO: A Benchmark for Open-Domain Text-to-SQL with Ambiguous and Cross-Database Queries",
+      "url": "https://www.vldb.org/pvldb/vol19/p1386-fan.pdf",
+      "evidence_url": "https://api.crossref.org/works/10.14778/3797919.3797942",
+      "date_evidence": "PVLDB 19(6):1386–1399。Crossref 的在线出版日期为 2026-05-08，卷期日期为 2 月。",
+      "tags": [
+        "text-to-sql",
+        "benchmark",
+        "schema-linking",
+        "retrieval",
+        "multi-database"
+      ],
+      "summary": "将含糊需求、开放库表发现和跨库查询组合到同一基准。基线 TACO-SQL 将问题改写、找表与查询规划拆成步骤，便于定位各环节的错误。",
+      "use_case": "对一个跨库问题分别复核意图澄清、目标库表和最终执行结果。",
+      "caveat": "开放域设置依赖作者提供的数据库和任务分布，跨库工具配置需按实验说明对齐。",
+      "reading_path": [
+        {
+          "title": "基线实现与复现说明",
+          "url": "https://github.com/Akanezora0/TACO-Benchmark",
+          "focus": "按 README 对照问题改写、表链接与规划三个阶段。"
+        },
+        {
+          "title": "作者数据入口",
+          "url": "https://huggingface.co/datasets/Akanezora/TACO-Benchmark",
+          "focus": "查看任务、数据库和评估输入的组织方式。"
+        }
+      ],
+      "date_basis": "published",
+      "organization": "PVLDB 19(6) · 研究论文",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "iclr-darebench-data-science-fidelity",
+      "date": "2026-04-23/2026-04-27",
+      "date_basis": "event",
+      "title": "DARE-bench: Evaluating Modeling and Instruction Fidelity of LLMs in Data Science",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/f72d4fdfd5eb425cd81df9fe6272a533-Abstract-Conference.html",
+      "date_evidence": "ICLR 官方 Conference 论文集收录，官方会期为 2026-04-23 至 2026-04-27。",
+      "tags": [
+        "benchmark",
+        "data-science",
+        "evaluation",
+        "statistics",
+        "verification"
+      ],
+      "summary": "针对分类、回归与时间序列，分别测预测建模表现及按指定步骤执行的程度。论文覆盖 6,300 项任务，作者提供可运行的公开子集。",
+      "use_case": "用同一数据文件分别检查模型指标和步骤遵循，再看哪类错误在只测结果时容易遗漏。",
+      "caveat": "作者当前公布 324 条评测任务。底层数据文件按 Kaggle 或原数据源条款提供，程序材料按仓库许可证说明使用。",
+      "reading_path": [
+        {
+          "title": "作者代码与运行说明",
+          "url": "https://github.com/Snowflake-Labs/dare-bench",
+          "focus": "对照分类、回归和时间序列的评测配置。"
+        },
+        {
+          "title": "已发布评测子集",
+          "url": "https://github.com/Snowflake-Labs/dare-bench/tree/main/data/eval",
+          "focus": "从问题清单选择一项建模题和步骤遵循题。"
+        }
+      ],
+      "evidence_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/f72d4fdfd5eb425cd81df9fe6272a533-Abstract-Conference.html",
+      "organization": "ICLR 2026 · 主会",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-academic-conference-papers",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-11-30",
+      "window_start": "2026-01-01",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "063e58637963be72f8df227573e9f08d935b5aa7",
+      "previous_total": 261,
+      "added_total": 12,
+      "updated_total": 2,
+      "added_ids": [
+        "emnlp-dsaeval-real-world-data-science",
+        "emnlp-grace-ds-correction-environment",
+        "emnlp-bird-spider-enterprise-ent",
+        "icml-dsgym-data-science-agents",
+        "icml-deepanalyze-autonomous-data-science",
+        "icml-r3dao-reactive-agent-orchestration",
+        "pvldb-toffee-data-agent-trajectory-demo",
+        "acl-datascibench-execution-benchmark",
+        "acl-finch-spreadsheet-workflows",
+        "sigmod-drama-open-domain-analytics",
+        "pvldb-taco-cross-database-text-to-sql",
+        "iclr-darebench-data-science-fidelity"
+      ],
+      "updated_ids": [
+        "dab-paper",
+        "datacross"
+      ],
+      "review_note": "按 2026 年会议及正式论文集补录 12 篇，标明主会、Findings、Industry、Demo 与数据库研究论文。出版日按原始记录，DRAMA 按 2026 SIGMOD 正式场次记录。DAB 和 DataCross 补论文集入口，原始条目与首次公开日期沿用。"
+    },
     {
       "id": "2026-11-30-papers-with-code-and-data",
       "kind": "thematic-enrichment",

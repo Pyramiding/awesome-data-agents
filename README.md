@@ -6,9 +6,9 @@
 
 A source-checked guide to AI data agents: architectures, implementations, semantic layers, benchmarks and production practices. Chinese notes, original-language sources.
 
-**261 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `32` 研究 · `35` 持续文档 · `25` 评测
+**273 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `44` 研究 · `35` 持续文档 · `25` 评测
 
-**资料截止：2026-11-30（Asia/Shanghai）** · [论文与复现材料](#附代码与数据的论文) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
+**资料截止：2026-11-30（Asia/Shanghai）** · [学术会议论文](#学术会议论文) · [论文与复现材料](#附代码与数据的论文) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
 
 ## 从这里开始 · Start here
 
@@ -572,9 +572,30 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 
 ## 论文与评测
 
+### 学术会议论文
+
+补录 **12 篇** 2026 年会议论文。日期依据见条目导读，其中 DRAMA 已在 2025 年出版，列入 2026 年 SIGMOD 研究议程。作者材料注明版本和复现条件。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library)
+
+| 会议与轨道 | 论文 | 工程阅读重点 | 作者代码与数据 |
+|---|---|---|---|
+| EMNLP 2026 · 主会 | [DSAEval](https://aclanthology.org/2026.emnlp-main.970/) | 用真实任务对照执行代码、过程证据与结果。 | [任务 JSON、下载器与评估器](https://github.com/AMA-CMFAI/DSAEval) · [作者项目与任务说明](https://dsaeval.github.io/DSAEval/) |
+| EMNLP 2026 · Industry | [GRACE-DS](https://aclanthology.org/2026.emnlp-industry.244/) | 用隐藏检查定位表格 Agent 的流程违规与纠错效果。 | [论文版 MIT 代码与配置预检](https://github.com/Alexx221x/GRACE-DS/tree/archive) |
+| EMNLP 2026 · Findings | [BIRD-Ent / Spider-Ent](https://aclanthology.org/2026.findings-emnlp.1971/) | 在离线 SQLite 上复核复杂 schema 与分散知识下的 SQL 结果。 | [数据、原始 SQLite 库与执行评测脚本](https://huggingface.co/datasets/jjjycaptain/BIRD-Spider-Ent) |
+| ICML 2026 · 主会 | [DSGym](https://proceedings.mlr.press/v306/nie26b.html) | 统一可执行评测，检查模型答对时是否需要真实数据。 | [固定版评测框架与启动说明](https://github.com/fannie1208/DSGym/tree/461a464da3e5d2bbea409462c61c8999527b4616) · [固定版数据目录与样例](https://github.com/fannie1208/DSGym/tree/461a464da3e5d2bbea409462c61c8999527b4616/data) |
+| ICML 2026 · 主会 | [DeepAnalyze](https://proceedings.mlr.press/v306/zhang26aq.html) | 对照课程式轨迹训练、公开权重和从数据到报告的样例。 | [固定源码与启动说明](https://github.com/ruc-datalab/DeepAnalyze/tree/afc697a11675c59683b9f6596c3ab3b3d661182a) · [公开模型权重](https://huggingface.co/RUC-DataLab/DeepAnalyze-8B) · [DataScience-Instruct 训练数据](https://huggingface.co/datasets/RUC-DataLab/DataScience-Instruct-500K) |
+| ICML 2026 · 主会 | [R³DAO](https://proceedings.mlr.press/v306/liu26at.html) | 让失败反馈重构工作流，并核对复用状态和重跑范围。 | [作者源码与本地界面启动说明](https://github.com/notoufa/R3DAO) |
+| VLDB 2026 · Demo | [TOFFEE](https://www.vldb.org/pvldb/vol19/p4738-cong.pdf) | 对照执行引导的轨迹合成、审核与导出。 | [固定代码与一轨迹样例](https://github.com/wang0702/TOFFEE/blob/83d202ff2f47729f36724adcd6093a2ae44d7052/README.md) · [作者 TOFFEE-30K 数据入口](https://huggingface.co/datasets/toffee2027/toffee-30k) |
+| ACL 2026 · Findings | [DataSciBench](https://aclanthology.org/2026.findings-acl.181/) | 先复跑无外部依赖的任务，再把检查扩展到代码与产物。 | [作者代码与单任务运行说明](https://github.com/THUDM/DataSciBench/) · [数据卡与访问申请](https://huggingface.co/datasets/zd21/DataSciBench) |
+| ACL 2026 · Findings | [Finch](https://aclanthology.org/2026.findings-acl.523/) | 用公开工作簿复核完整财会流程和中间产物。 | [作者原版协议与评估代码](https://github.com/FinWorkBench/Finch/tree/previous) · [公开工作流与工作簿](https://huggingface.co/datasets/FinWorkBench/Finch) |
+| SIGMOD 2026 · Research | [DRAMA](https://doi.org/10.1145/3769781) | 把开放域取数、实际计算和证据链放到同一评测里。 | [固定系统代码与评测说明](https://github.com/uiuc-kang-lab/drama/tree/72baf854658d83244b94014af31dbb1e9e200e7d) · [固定 DramaBench 任务与参考结果](https://github.com/uiuc-kang-lab/drama/tree/72baf854658d83244b94014af31dbb1e9e200e7d/drama-bench) |
+| PVLDB 19(6) · 研究论文 | [TACO](https://www.vldb.org/pvldb/vol19/p1386-fan.pdf) | 把模糊问题、开放库表检索与跨库执行分开验收。 | [基线实现与复现说明](https://github.com/Akanezora0/TACO-Benchmark) · [作者数据入口](https://huggingface.co/datasets/Akanezora/TACO-Benchmark) |
+| ICLR 2026 · 主会 | [DARE-bench](https://proceedings.iclr.cc/paper_files/paper/2026/hash/f72d4fdfd5eb425cd81df9fe6272a533-Abstract-Conference.html) | 分别验收预测效果和指定分析步骤是否遵循。 | [作者代码与运行说明](https://github.com/Snowflake-Labs/dare-bench) · [已发布评测子集](https://github.com/Snowflake-Labs/dare-bench/tree/main/data/eval) |
+
+已有两篇也补上了正式版本入口。 [DAB · EMNLP 主会](https://aclanthology.org/2026.emnlp-main.1872/) · [DataCross · EMNLP Findings](https://aclanthology.org/2026.findings-emnlp.1229/)
+
 ### 附代码与数据的论文
 
-补录 **7 篇** 2026 年提交或正式出版的论文。每条同时给出作者代码和可核验的数据、样例或任务入口。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library)
+补录 **7 篇** 2026 年提交或正式出版的论文。每条同时给出作者代码和可核验的数据、样例或任务入口。 [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/063e58637963be72f8df227573e9f08d935b5aa7#附代码与数据的论文)
 
 | 原始日期与论文 | 作者代码 | 数据或样例 | 复现起点 |
 |---|---|---|---|
