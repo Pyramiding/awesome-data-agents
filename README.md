@@ -6,9 +6,9 @@
 
 A source-checked guide to AI data agents: architectures, implementations, semantic layers, benchmarks and production practices. Chinese notes, original-language sources.
 
-**235 条资料** · `85` 架构与实践 · `36` 公开实现 · `37` 分享与议程 · `17` 研究 · `35` 持续文档 · `25` 评测
+**246 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `17` 研究 · `35` 持续文档 · `25` 评测
 
-**资料截止：2026-11-30（Asia/Shanghai）** · [本轮新增](#2026-11-30可跟做的工程分享与开源实现) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
+**资料截止：2026-11-30（Asia/Shanghai）** · [本轮补录](#11-月工程落地与开源实现补录) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
 
 ## 从这里开始 · Start here
 
@@ -52,11 +52,36 @@ A source-checked, 2026-focused field guide to Data Agent architectures, producti
 
 </details>
 
+## 11 月工程落地与开源实现补录
+
+回查 11 月 1–30 日，补录 **11 条**（中文 6 条、英文 5 条）。表中沿用各材料的原始日期。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [公开分享导航](TALKS.md#11-月工程分享补录) · [固定版本启动路线](PROJECT_GUIDE.md#11-月专题补录的启动路线)
+
+### 可读案例与公开回放
+
+| 原始日期 | 材料 | 可核对的实现 |
+|---|---|---|
+| 11-25 · 发布 | [网易云音乐 · Doris Summit 查询治理](https://www.selectdb.com/blog/netease-cloud-music-apache-doris-ai-query-governance) | 检查 Agent SQL 的执行前授权、执行中限流与审计。 |
+| 11-21 · 发布 | [镜舟 MirrorPilot · 七步执行链](https://mirrorship.ai/zh/blog/mirrorpilot-data-agent-7-step-workflow) | 沿视图路由、工具参数、自然周对比和渠道下钻逐步核对。 |
+| 11-18 · 发布 | [阿里云 MaxAgent · 作业诊断与定时巡检](https://xie.infoq.cn/article/ae9949cbcdc7dce37ebe012ba) | 从 Instance ID、LogView 到定时巡检和钉钉证据报告。 |
+| 11-13 · 发布 | [Adswerve · BigQuery 两个报表落地案例](https://adswerve.com/blog/how-bigquery-agents-replaced-hours-of-reporting-for-two-enterprises) | 对照预处理表、用户凭据、定时刷新和查询窗口。 |
+| 11-10 · 发布 | [本体建模与 GMV 异常 · 中文录屏](https://developer.cloud.tencent.com/video/88586) | 从 24 分钟看本体映射和收入下钻，从 30:14 看异常工作流。 |
+| 11-09 · 发布 | [巴黎 Meetup · 五个分析 Agent 回放](https://getnao.io/blog/agentic-analytics-meetup-paris-shark-tank/) | 沿分段比较 MCP 范围、指标审核、拒答与上线评测。 |
+| 11-03 · 发布 | [Dataracity · Fabric 语义模型前后对照](https://www.youtube.com/watch?v=1oPGjC1dP-4) | 用 AdventureWorks 的同一组问句复查模式精简、已验证答案和时间口径。 |
+
+### 可按文档上手的开源实现
+
+| 原始日期 | 材料 | 可核对的实现 |
+|---|---|---|
+| 11-27 · 版本 | [DataSwarm v0.0.2.beta](https://github.com/openJiuwen-ai/DataSwarm) | 用固定版启动说明和销售样例检查取数、分析与报告产物。 |
+| 11-24 · 版本 | [NVIDIA Auto Ontology v1.3.0](https://github.com/NVIDIA/auto-ontology) | 用 Compose 和样例库跑通本体生成、语义召回与 ReAct 问数。 |
+| 11-21 · 版本 | [DQAgent v0.3.0](https://wanghesong2019.github.io/dataquality-agent/) | 从内置 DuckDB 样例跑数据质量检测，对照根因证据和人工复核。 |
+| 11-16 · 版本 | [CSVQL v3.1.0](https://melihbirim.github.io/csvql/) | 无需模型账号先跑本地 CSV 查询，再核对 JOIN 限额与拒绝审计。 |
+
 ## 2026-11-30：可跟做的工程分享与开源实现
 
 **同日复核** 从 14:07:43 的提交接着查，可确认新增为 0 条。MotherDuck 主链接指向官方视频，SLayer 补齐固定版本的安装环境与许可证原文。 [本次复核记录](UPDATES.md#2026-11-30同日增量与入口复核)
 
-新增 **11 条**，其中 7 条来自 11 月 26–30 日，4 条是较早的优质补录。另更新 **2 个已有项目**。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [实录与讲义](TALKS.md#11-月-30-日补录的实录回放与讲义) · [项目启动路线](PROJECT_GUIDE.md#本轮可跟做的实现)
+新增 **11 条**，其中 7 条来自 11 月 26–30 日，4 条是较早的优质补录。另更新 **2 个已有项目**。 [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/3d675e4b76553241d3eff0b4184e46a401fbe3eb#2026-11-30可跟做的工程分享与开源实现) · [实录与讲义](TALKS.md#11-月-30-日补录的实录回放与讲义) · [项目启动路线](PROJECT_GUIDE.md#本轮可跟做的实现)
 
 ### 近期发布与版本
 

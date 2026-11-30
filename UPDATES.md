@@ -4,6 +4,12 @@
 
 这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
 
+## 11 月工程落地与开源实现补录
+
+- **回查窗口** 2026-11-01 至 2026-11-30（上海时间）。补入 11 条此前漏收的资料，累计 **235 → 246 条**。 [README 明细](README.md#11-月工程落地与开源实现补录) · [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/3d675e4b76553241d3eff0b4184e46a401fbe3eb)
+- **工程材料** 4 条公开分享，3 篇技术案例或教程，4 个开源实现。 [公开分享导航](TALKS.md#11-月工程分享补录) · [固定版本启动路线](PROJECT_GUIDE.md#11-月专题补录的启动路线)
+- **核验范围** 记录实录、回放与案例整理的实际入口。开源项目核验发行记录、许可证、源码启动方式和样例，版本与场次日期沿用原始材料。
+
 ## 2026-11-30：同日增量与入口复核
 
 - 从上海时间 14:07:43 的提交接着查，复核国内外公开分享、会后材料和项目的官方发布记录。可确认新增 **0 条**，目录共 **235 条**。成都和杭州两场仍可核验到活动议程。 [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/b327019950e81c56b820c6b1b714d2df633787f9)
@@ -12,7 +18,7 @@
 
 ## 2026-11-30：可跟做的工程分享与开源实现
 
-- **新增 11 条**，累计 **224 → 235 条**。覆盖 11 月 26–30 日的 7 条，以原始日期补录 4 条；更新 Datus Agent 与 nao 两个已有项目。 [README 明细](README.md#2026-11-30可跟做的工程分享与开源实现) · [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/f3f7e1e09a3805d9f7458513e964f2cc1931b312)
+- **新增 11 条**，累计 **224 → 235 条**。覆盖 11 月 26–30 日的 7 条，以原始日期补录 4 条；更新 Datus Agent 与 nao 两个已有项目。 [README 明细](README.md#2026-11-30可跟做的工程分享与开源实现) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/3d675e4b76553241d3eff0b4184e46a401fbe3eb#2026-11-30可跟做的工程分享与开源实现) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/f3f7e1e09a3805d9f7458513e964f2cc1931b312)
 - **实现材料** 收录固定版本的启动说明、设计、许可证和可核对的演示步骤。项目中的部署和验收结果按作者报告记载。 [项目启动路线](PROJECT_GUIDE.md#本轮可跟做的实现)
 - **公开分享** 核对 MotherDuck 文字实录、PyData 官方回放入口和 DynUG 完整讲义。成都活动目前复核到议程。 [分享导航](TALKS.md#11-月-30-日补录的实录回放与讲义)
 

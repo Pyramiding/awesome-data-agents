@@ -5905,9 +5905,403 @@
       "evidence_url": "https://pretalx.com/pydata-amsterdam2026/talk/BANDQK/",
       "added_on": "2026-11-30",
       "last_verified": "2026-11-30"
+    },
+    {
+      "id": "openjiuwen-dataswarm-beta-data-analysis",
+      "date": "2026-11-27",
+      "date_basis": "released",
+      "title": "DataSwarm",
+      "organization": "openJiuwen",
+      "url": "https://github.com/openJiuwen-ai/DataSwarm",
+      "section": "open-source",
+      "language": "zh",
+      "status": "early",
+      "tags": [
+        "analytics",
+        "multi-agent",
+        "workflow",
+        "visualization",
+        "sql"
+      ],
+      "summary": "由会话、上下文、规划到编译执行组织数据分析，工作空间隔离数据源、会话与产物。固定版本附中文启动说明、样例和可对照的分析报告。",
+      "date_evidence": "官方 releases.atom 记录 v0.0.2.beta 发布于 2026-11-27T10:03:52Z。",
+      "evidence_url": "https://github.com/openJiuwen-ai/DataSwarm/releases/tag/v0.0.2.beta",
+      "license": "Apache-2.0",
+      "license_url": "https://raw.githubusercontent.com/openJiuwen-ai/DataSwarm/v0.0.2.beta/LICENSE",
+      "technical_material_url": "https://github.com/openJiuwen-ai/DataSwarm/blob/v0.0.2.beta/README.zh.md",
+      "component_type": "agent",
+      "use_case": "按固定版说明启前后端，取样例报告里的月度和区域问题，核对生成的统计口径与报告产物。",
+      "caveat": "v0.0.2.beta 为预览版本，启动依赖本地 Python、Node 和已配置的模型服务。",
+      "reading_path": [
+        {
+          "title": "固定版销售分析样例报告",
+          "url": "https://github.com/openJiuwen-ai/DataSwarm/blob/v0.0.2.beta/examples/report/sales-analysis-report.md",
+          "focus": "对照区域、月份和品类拆分，以及输出指标口径。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "netease-music-doris-omniproxy-summit",
+      "date": "2026-11-25",
+      "date_basis": "published",
+      "title": "网易云音乐基于 Apache Doris 的 AI 数据统一查询与治理实践",
+      "organization": "网易云音乐 · 赵荣生 / SelectDB",
+      "url": "https://www.selectdb.com/blog/netease-cloud-music-apache-doris-ai-query-governance",
+      "section": "talk",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "sql",
+        "governance",
+        "data-engineering",
+        "identity",
+        "audit"
+      ],
+      "summary": "以 Omni Proxy 统一接入 Doris、Impala、MySQL，结合 Gravitino 管理元数据与路由。拆解 Agent 生成 SQL 在执行前的身份和数据权限、执行中的风险评分、执行后的审计。",
+      "date_evidence": "SelectDB 主办方页面标注 2026-11-25，并明确说明材料整理自 Doris Summit 2026 演讲。",
+      "material_type": [
+        "talk-recap"
+      ],
+      "material_review": {
+        "checked_on": "2026-11-30",
+        "status": "大会技术整理稿与架构图",
+        "note": "核对了讲者署名、公开正文和原文图示。"
+      },
+      "use_case": "用同一查询分别测试直连内部模型、外部模型模式及越权访问，留存实际路由、SQL 评分和审计链。",
+      "caveat": "查询量与成功率来自演讲者报告，按网易云音乐的工作负载理解。",
+      "evidence_url": "https://www.selectdb.com/blog/netease-cloud-music-apache-doris-ai-query-governance",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "nvidia-auto-ontology-react-text-to-sql",
+      "date": "2026-11-24",
+      "date_basis": "released",
+      "title": "NVIDIA Auto Ontology",
+      "organization": "NVIDIA",
+      "url": "https://github.com/NVIDIA/auto-ontology",
+      "section": "open-source",
+      "language": "en",
+      "status": "active-project",
+      "tags": [
+        "ontology",
+        "semantic-layer",
+        "text-to-sql",
+        "mcp",
+        "workflow"
+      ],
+      "summary": "从关系库元数据生成术语、指标和连接关系供 Agent 检索。v1.3.0 将 Text-to-SQL 改为单 ReAct 循环，配套 PostgreSQL 销售样例和可启动的本地问答链路。",
+      "date_evidence": "官方 v1.3.0 发布于 2026-11-24T14:56:31Z。",
+      "evidence_url": "https://github.com/NVIDIA/auto-ontology/releases/tag/v1.3.0",
+      "license": "Apache-2.0",
+      "license_url": "https://raw.githubusercontent.com/NVIDIA/auto-ontology/v1.3.0/LICENSE",
+      "technical_material_url": "https://github.com/NVIDIA/auto-ontology/blob/v1.3.0/README.md#quickstart",
+      "component_type": "semantic-layer",
+      "use_case": "启动 Wide World Importers 样例，用一个销售问题核对召回的业务定义、实际 SQL 和结果。",
+      "caveat": "样例需要配置模型服务。自动生成的本体和查询仍需按组织口径与授权复核。",
+      "reading_path": [
+        {
+          "title": "v1.3.0 架构文档",
+          "url": "https://github.com/NVIDIA/auto-ontology/blob/v1.3.0/docs/architecture.md",
+          "focus": "对照本体构建与读取、工具调用、ReAct 循环和 SQL 结果。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "mirrorpilot-seven-step-semantic-query",
+      "date": "2026-11-21",
+      "date_basis": "published",
+      "title": "拆解 MirrorPilot：一个 Data Agent 从业务提问到可信答案的 7 步链路",
+      "organization": "镜舟科技",
+      "url": "https://mirrorship.ai/zh/blog/mirrorpilot-data-agent-7-step-workflow",
+      "section": "architecture",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "semantic-layer",
+        "sql",
+        "context",
+        "governance",
+        "evidence"
+      ],
+      "summary": "用销售问题拆解七步链路。先检索授权语义视图摘要，再展开所选视图的指标与维度；执行工具校验字段，以两段完整自然周查询和渠道下钻支撑解释。",
+      "date_evidence": "作者在 SegmentFault 的全文标注 2026-11-21，镜舟官网同文标注 11 月 26 日更新。",
+      "evidence_url": "https://segmentfault.com/a/1190000048417514",
+      "use_case": "把一个环比销售问题改成有歧义的时间范围，检查工具参数、口径和分渠道金额能否逐步追溯。",
+      "caveat": "样例来自产品团队说明，复核时应区分语义视图权限、实际运行环境和查询数据。",
+      "related_materials": [
+        {
+          "title": "从业务上下文到可检查 SQL",
+          "url": "https://mirrorship.ai/zh/blog/from-context-to-inspectable-sql"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "dqagent-quality-detection-and-diagnosis",
+      "date": "2026-11-21",
+      "date_basis": "released",
+      "title": "DQAgent",
+      "organization": "DQAgent · wanghesong2019",
+      "url": "https://wanghesong2019.github.io/dataquality-agent/",
+      "section": "open-source",
+      "language": "zh",
+      "status": "active-project",
+      "tags": [
+        "data-quality",
+        "data-engineering",
+        "workflow",
+        "evidence",
+        "human-in-the-loop"
+      ],
+      "summary": "数据质量 Agent 先执行确定性检测，再组织异常证据做根因分析。v0.3.0 增加真实 PostgreSQL 适配器和 YAML 规则，支持空值、唯一性、值域及引用等断言。",
+      "date_evidence": "官方 v0.3.0 版本发布于 2026-11-21T09:04:38Z。",
+      "evidence_url": "https://github.com/wanghesong2019/dataquality-agent/releases/tag/v0.3.0",
+      "license": "Apache-2.0",
+      "license_url": "https://raw.githubusercontent.com/wanghesong2019/dataquality-agent/v0.3.0/LICENSE",
+      "technical_material_url": "https://github.com/wanghesong2019/dataquality-agent/blob/v0.3.0/README.md",
+      "component_type": "agent",
+      "use_case": "用内置 DuckDB 样例运行检测，核对规则输出如何形成归因证据，再复查修复审批。",
+      "caveat": "v0.3.0 可从固定源码安装，本轮未确认 PyPI 同名包。业务运行交付修复建议，高风险操作进入人工审批。",
+      "reading_path": [
+        {
+          "title": "官方快速开始",
+          "url": "https://wanghesong2019.github.io/dataquality-agent/docs/getting-started/quickstart",
+          "focus": "使用 Python 3.10+ 安装固定源码。dqagent init 生成样例，再按说明运行 detect 和 run。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "maxagent-sql-job-diagnosis-scheduled-inspection",
+      "date": "2026-11-18",
+      "date_basis": "published",
+      "title": "MaxAgent 实战课堂（二）：从单作业诊断到作业定时巡检",
+      "organization": "阿里云大数据AI技术",
+      "url": "https://xie.infoq.cn/article/ae9949cbcdc7dce37ebe012ba",
+      "section": "architecture",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "data-engineering",
+        "observability",
+        "workflow",
+        "evidence",
+        "sql"
+      ],
+      "summary": "从 MaxCompute 的 Instance ID 和 LogView 定位慢作业与失败作业，再配置定时巡检，把异常、证据及处置建议汇总到钉钉。",
+      "date_evidence": "阿里云大数据AI技术帐号的原文标注 2026-11-18。",
+      "use_case": "选择一条失败和一条慢 SQL，验证诊断报告引用的实例、资源与日志，再验证巡检触发和推送。",
+      "caveat": "教程范围是 MaxCompute SQL 作业，运行依赖 MaxAgent、额度和对应的项目权限。",
+      "related_materials": [
+        {
+          "title": "同一作者的实操稿",
+          "url": "https://blog.csdn.net/weixin_48534929/article/details/170985459"
+        }
+      ],
+      "evidence_url": "https://xie.infoq.cn/article/ae9949cbcdc7dce37ebe012ba",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "csvql-local-csv-mcp-query-evidence",
+      "date": "2026-11-16",
+      "date_basis": "released",
+      "title": "CSVQL",
+      "organization": "CSVQL · Melih Birim",
+      "url": "https://melihbirim.github.io/csvql/",
+      "section": "open-source",
+      "language": "en",
+      "status": "active-project",
+      "tags": [
+        "mcp",
+        "sql",
+        "governance",
+        "audit",
+        "cost-control"
+      ],
+      "summary": "查询本地 CSV 的命令行和 MCP 工具。可限定目录、排除列并设置输出上限；v3.1.0 加入 JOIN 行数上限、行宽校验和拒绝审计。",
+      "date_evidence": "官方 v3.1.0 发布页标注 2026-11-16T09:59:07Z。",
+      "evidence_url": "https://github.com/melihbirim/csvql/releases/tag/v3.1.0",
+      "license": "MIT",
+      "license_url": "https://raw.githubusercontent.com/melihbirim/csvql/v3.1.0/LICENSE.md",
+      "technical_material_url": "https://github.com/melihbirim/csvql/blob/v3.1.0/README.md#quick-start",
+      "component_type": "tool-server",
+      "use_case": "用两份本地 CSV 验证聚合查询、超限 JOIN 以及拒绝记录，再把同一服务接给支持 MCP 的 Agent。",
+      "caveat": "CLI 样例可单独运行；接入对话 Agent 时需要额外的 MCP 客户端和调用身份配置。",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "adswerve-bigquery-reporting-governed-agent",
+      "date": "2026-11-13",
+      "date_basis": "published",
+      "title": "How BigQuery agents replaced hours of reporting for two enterprises",
+      "organization": "Adswerve · Ruslan Bergenov / Arun Suresh",
+      "url": "https://adswerve.com/blog/how-bigquery-agents-replaced-hours-of-reporting-for-two-enterprises",
+      "section": "architecture",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "bigquery",
+        "analytics",
+        "governance",
+        "identity",
+        "cost-control"
+      ],
+      "summary": "实施方复盘定期报告和临时问数。用定时查询刷新为 Agent 准备的数据表，限制查询时间范围，并以访问者本人身份执行，保留权限与审计记录。",
+      "date_evidence": "Adswerve 团队文章标注 2026-11-13。",
+      "use_case": "固定报告窗口和数据表，用同一用户检查例行报告与临时追问的实际 SQL、权限和扫描量。",
+      "caveat": "作者披露的是两次实施，客户数据和收益数字依其使用条件。",
+      "evidence_url": "https://adswerve.com/blog/how-bigquery-agents-replaced-hours-of-reporting-for-two-enterprises",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "renyue-ontology-analytics-platform-demo",
+      "date": "2026-11-10",
+      "date_basis": "published",
+      "title": "本体驱动的一体化平台操作演示",
+      "organization": "人月聊IT · 腾讯云开发者社区",
+      "url": "https://developer.cloud.tencent.com/video/88586",
+      "section": "talk",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "ontology",
+        "analytics",
+        "text-to-sql",
+        "workflow",
+        "evidence"
+      ],
+      "summary": "录屏演示如何把表和关系映射到本体，再从订单收入下钻到商品贡献，查看指标与 SQL。随后配置 GMV 异常分析流程，结合数据质量和异常判断生成带依据的报告。",
+      "date_evidence": "作者的原创视频页标注 2026-11-10 08:43:24。",
+      "material_type": [
+        "video-page",
+        "machine-transcript"
+      ],
+      "material_review": {
+        "checked_on": "2026-11-30",
+        "status": "原创视频与带时间戳的机器转写",
+        "note": "核对了公开视频页及机器转写。约 24–29 分钟为本体到收入分析，30:14 起展示 GMV 工作流，完整播放待核验。"
+      },
+      "use_case": "对照两段演示核对数据库字段、指标定义、SQL 和报告引用是否能对应。",
+      "caveat": "转写由平台自动生成，术语与数值以视频画面为准。",
+      "evidence_url": "https://developer.cloud.tencent.com/video/88586",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "nao-paris-analytics-agent-case-replays",
+      "date": "2026-11-09",
+      "date_basis": "published",
+      "title": "Agentic Analytics Meetup Paris: Shark Tank edition",
+      "organization": "nao Labs · Claire Gouze",
+      "url": "https://getnao.io/blog/agentic-analytics-meetup-paris-shark-tank/",
+      "section": "talk",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "analytics",
+        "mcp",
+        "semantic-layer",
+        "evaluation",
+        "governance"
+      ],
+      "summary": "主办方记录五支团队的分析 Agent 实做，包含 Snowflake 自建工具、Databricks Genie、Cube、Cortex 与 nao。对照以 MCP 暴露有限工具、审核业务指标，以及分域上线后用评审反哺问答。",
+      "date_evidence": "主办方的会后复盘标注 2026-11-09，并列出完整录像和各队分段入口。",
+      "material_type": [
+        "talk-recap",
+        "video-page"
+      ],
+      "material_review": {
+        "checked_on": "2026-11-30",
+        "status": "主办方复盘、公开回放与分段导航",
+        "note": "主办方官网与 YouTube 回放都标注 11 月 9 日。章节可定位 GitGuardian（17:52）、Hostaway（45:17）、Data Culture（59:00）和 Getaround（1:15:15）。完整播放待核验。"
+      },
+      "use_case": "选 GitGuardian 与 Hostaway 两队，对照工具边界、指标维护和低置信度场景如何交给人。",
+      "caveat": "案例和数字来自参会团队，选型时对照各自的数据权限和数据建模条件。",
+      "related_materials": [
+        {
+          "title": "nao Labs 官方完整回放（含分段）",
+          "url": "https://www.youtube.com/watch?v=FR4SBJdAxkk"
+        },
+        {
+          "title": "11 月 4 日活动页",
+          "url": "https://luma.com/c9vvmfmk",
+          "date": "2026-11-04"
+        }
+      ],
+      "evidence_url": "https://getnao.io/blog/agentic-analytics-meetup-paris-shark-tank/",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "dataracity-fabric-data-agent-semantic-model-demo",
+      "date": "2026-11-03",
+      "date_basis": "published",
+      "title": "Microsoft Fabric Data Agent Tutorial: Semantic Model + Prep for AI Makes All the Difference",
+      "organization": "Dataracity · Boris Keckarovski",
+      "url": "https://www.youtube.com/watch?v=1oPGjC1dP-4",
+      "section": "talk",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "semantic-layer",
+        "analytics",
+        "dax",
+        "verification"
+      ],
+      "summary": "用 AdventureWorks 同一组问句对照基线与优化后的 Fabric 语义模型。精简模式、加入已验证答案和 Agent 指令，再测试部分期间、最近月份或按国家的度量。",
+      "date_evidence": "Dataracity 官方频道 RSS 中此视频的发布时间为 2026-11-03T13:30:25Z。官方视频页也标注 Nov 3, 2026。",
+      "evidence_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_EGWA6XBRTivElVSUA5fVA",
+      "material_type": [
+        "video-page"
+      ],
+      "material_review": {
+        "checked_on": "2026-11-30",
+        "status": "创作者公开教程视频",
+        "note": "核对了官方频道、首发时间和视频页章节。3:30 为基线，10:43 用相同问题复测，11:15 展示图表。完整播放待核验。"
+      },
+      "use_case": "固定一组期间和国家问题，对比语义模型优化前后的度量、筛选条件及结果。",
+      "caveat": "这是 AdventureWorks 样例演示，实际工作区接入需评估权限和已验证问句。",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-november-implementation-backfill",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-11-30",
+      "window_start": "2026-11-01",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "3d675e4b76553241d3eff0b4184e46a401fbe3eb",
+      "previous_total": 235,
+      "added_total": 11,
+      "updated_total": 0,
+      "added_ids": [
+        "openjiuwen-dataswarm-beta-data-analysis",
+        "netease-music-doris-omniproxy-summit",
+        "nvidia-auto-ontology-react-text-to-sql",
+        "mirrorpilot-seven-step-semantic-query",
+        "dqagent-quality-detection-and-diagnosis",
+        "maxagent-sql-job-diagnosis-scheduled-inspection",
+        "csvql-local-csv-mcp-query-evidence",
+        "adswerve-bigquery-reporting-governed-agent",
+        "renyue-ontology-analytics-platform-demo",
+        "nao-paris-analytics-agent-case-replays",
+        "dataracity-fabric-data-agent-semantic-model-demo"
+      ],
+      "updated_ids": [],
+      "review_note": "按 11 月 1–30 日回查，补录 11 条来自作者、项目或主办方的材料。条目沿用可核验的原始发布、场次或版本日期。项目核验范围为固定版本、许可证、公开启动文档与样例；回放和整理稿分别注明材料形态。"
+    },
     {
       "id": "2026-11-30-same-day-material-and-license-review",
       "kind": "targeted-review",

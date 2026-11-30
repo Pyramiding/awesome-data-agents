@@ -8,6 +8,17 @@
 
 **2026-11-06 定向复核：** WrenAI、DB-GPT、MCP Toolbox、Data Formulator、Jupyter AI 与 Vanna 六个既有条目补齐固定提交证据、版本和许可证范围。其余项目保持原核验日期；未部署运行这些项目。
 
+## 11 月专题补录的启动路线
+
+| 固定版本 | 启动与核对顺序 | 第一轮保留的证据 |
+|---|---|---|
+| DataSwarm v0.0.2.beta | [中文启动说明](https://github.com/openJiuwen-ai/DataSwarm/blob/v0.0.2.beta/README.zh.md) → [销售样例报告](https://github.com/openJiuwen-ai/DataSwarm/blob/v0.0.2.beta/examples/report/sales-analysis-report.md) | 选一个月份和区域，核对统计口径、查询记录和生成报告 |
+| NVIDIA Auto Ontology v1.3.0 | [Compose 与样例库](https://github.com/NVIDIA/auto-ontology/blob/v1.3.0/README.md#quickstart) → [架构](https://github.com/NVIDIA/auto-ontology/blob/v1.3.0/docs/architecture.md) | 同一个销售问题的本体定义、召回内容、实际 SQL 和结果 |
+| DQAgent v0.3.0 | [固定源码配置](https://github.com/wanghesong2019/dataquality-agent/blob/v0.3.0/pyproject.toml) → [初始化演示](https://wanghesong2019.github.io/dataquality-agent/docs/getting-started/quickstart) | 从源码安装后用内置样例记录断言、异常行、归因依据和人审 |
+| CSVQL v3.1.0 | [固定版本快速开始](https://github.com/melihbirim/csvql/blob/v3.1.0/README.md#quick-start) | 两份本地 CSV 的聚合结果、超限 JOIN 被拒的结果和对应审计记录 |
+
+上表依据固定版本、许可证、启动说明及公开样例整理，详见各项目原始链接。
+
 ## 本轮可跟做的实现
 
 | 项目 | 从哪里开始 | 做完后核对 |

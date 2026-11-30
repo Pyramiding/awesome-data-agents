@@ -4,6 +4,17 @@
 
 **资料截止：2026-11-30。** 按要解决的问题和已核验的可读材料选择入口。
 
+## 11 月工程分享补录
+
+| 日期与材料 | 可访问入口 | 工程阅读重点 |
+|---|---|---|
+| 2026-11-25 · 网易云音乐 · Doris Summit 查询治理 | [大会技术整理稿与架构图](https://www.selectdb.com/blog/netease-cloud-music-apache-doris-ai-query-governance) | 检查 Agent SQL 的执行前授权、执行中限流与审计。 |
+| 2026-11-10 · 本体建模与 GMV 异常 · 中文录屏 | [原创视频与带时间戳的机器转写](https://developer.cloud.tencent.com/video/88586) | 从 24 分钟看本体映射和收入下钻，从 30:14 看异常工作流。 |
+| 2026-11-09 · 巴黎 Meetup · 五个分析 Agent 回放 | [主办方复盘、公开回放与分段导航](https://getnao.io/blog/agentic-analytics-meetup-paris-shark-tank/) · [nao Labs 官方完整回放（含分段）](https://www.youtube.com/watch?v=FR4SBJdAxkk) · [11 月 4 日活动页](https://luma.com/c9vvmfmk) | 从 17:52 看 GitGuardian 的 MCP 工具范围，45:17 看 Hostaway 的指标层，59:00 看 Data Culture 的上线评测。 |
+| 2026-11-03 · Dataracity · Fabric 语义模型前后对照 | [创作者公开教程视频](https://www.youtube.com/watch?v=1oPGjC1dP-4) | 从 3:30 看 AdventureWorks 基线，10:43 用同一组问题对照模式精简和已验证答案。 |
+
+核验覆盖主办方整理稿、视频入口及公开可读的转写。腾讯云视频的字幕由机器生成，具体术语与数值以原视频为准。回放的完整播放待核验。
+
 ## 11 月 30 日补录的实录、回放与讲义
 
 | 原始日期 | 分享与材料 | 跟做时看什么 |
