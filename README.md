@@ -6,7 +6,7 @@
 
 A source-checked guide to AI data agents: architectures, implementations, semantic layers, benchmarks and production practices. Chinese notes, original-language sources.
 
-**273 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `44` 研究 · `35` 持续文档 · `25` 评测
+**283 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `54` 研究 · `35` 持续文档 · `25` 评测
 
 **资料截止：2026-11-30（Asia/Shanghai）** · [学术会议论文](#学术会议论文) · [论文与复现材料](#附代码与数据的论文) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
 
@@ -574,7 +574,28 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 
 ### 学术会议论文
 
-补录 **12 篇** 2026 年会议论文。日期依据见条目导读，其中 DRAMA 已在 2025 年出版，列入 2026 年 SIGMOD 研究议程。作者材料注明版本和复现条件。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library)
+#### KDD NeurIPS WWW 论文
+
+补录 **10 篇** 2026 年会议论文，按实验起点整理代码、数据和运行条件。NeurIPS 官网已列出相关海报，正文链接指向作者公开稿，最终论文集尚未核验。ReFuGe 的正式出版信息见 KAIST 记录，正文可从作者公开稿阅读。 [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library)
+
+| 会议与轨道 | 论文 | 工程阅读重点 | 代码、数据与复现说明 |
+|---|---|---|---|
+| KDD 2026 · AI for Sciences | [DataPRM](https://doi.org/10.1145/3770855.3819049) | 根据中间执行结果逐步评估分析轨迹，检查错误能否修正。 | [固定版本代码归档](https://zenodo.org/records/20746575) · [固定版评测说明](https://github.com/zjunlp/DataMind/blob/cbf5c76490f994b76faea9804d4ea8402d2cf6c2/dataprm/README.md) · [DABStep 过程标签](https://huggingface.co/datasets/zjunlp/DataPRM-DABStep) · [ScienceAgentBench 过程标签](https://huggingface.co/datasets/zjunlp/DataPRM-ScienceAgentBench) |
+| KDD 2026 · Research | [EvoDS](https://doi.org/10.1145/3770855.3818002) | 对照技能获取、复用与上下文压缩对长流程的影响。 | [作者源码、任务配置与运行说明](https://github.com/usail-hkust/EvoDS/blob/14635a4a71f81c980a8b984880214115e22b56b0/README.md) · [DA-Code 数据与访问条件](https://huggingface.co/datasets/Luo2003/DA-Code) · [ScienceAgentBench 任务数据](https://huggingface.co/datasets/osunlp/ScienceAgentBench) |
+| KDD 2026 · Research | [APEX-SQL](https://doi.org/10.1145/3770855.3818075) | 把数据库探索、SQL 生成与验证串起来，先复跑本地 SQLite。 | [作者 BIRD 代码与 SQLite 复现说明](https://github.com/Tencent/APEX-SQL-Project/blob/8611d3cda9e439a8af00da1153eda1017f5e3bae/BIRD/README.md) · [BIRD 官方数据入口](https://bird-bench.github.io/) · [Spider 2.0-Snow 复现文档](https://github.com/Tencent/APEX-SQL-Project/blob/8611d3cda9e439a8af00da1153eda1017f5e3bae/Spider2/README.md) |
+| KDD 2026 · AI for Sciences | [PaperRepro](https://doi.org/10.1145/3770855.3818943) | 逐步检查环境搭建、代码执行、图表恢复和证据评分。 | [作者源码与单工作区复现说明](https://github.com/luolin101/PaperRepro/blob/e410fa8f3a8999da5e5240b0372cc98e05b8b57d/README.md) · [REPRO-Bench 公开任务与报告](https://huggingface.co/datasets/chuxuan/REPRO-Bench) · [作者基准说明与评测脚本](https://github.com/luolin101/PaperRepro/blob/e410fa8f3a8999da5e5240b0372cc98e05b8b57d/benchmark/README.md) |
+| NeurIPS 2026 · 主会 · Poster | [BIRD-RL](https://arxiv.org/abs/2610.29426) · [NeurIPS 官方海报](https://neurips.cc/virtual/2026/poster/152242) | 检查多轮 SQL 调试时的状态隔离，并从公开模型和评测集开始复跑。 | [MIT 代码、环境与训练评测命令](https://github.com/bird-bench/BIRD-RL/blob/612ea5cdbf0f3c30867da8accfaf87dad211babd/README.md) · [SIX-GYM-SQLite 训练数据](https://huggingface.co/datasets/birdsql/six-gym-sqlite) · [BIRD-CRITIC-SQLite 评测数据](https://huggingface.co/datasets/birdsql/bird-critic-1.0-sqlite) |
+| NeurIPS 2026 · 主会 · Poster | [RelAgent](https://arxiv.org/abs/2605.07840) · [NeurIPS 官方海报](https://neurips.cc/virtual/2026/poster/151742) | 沿候选轨迹检查关系表特征搜索，再复核导出的确定性执行程序。 | [作者代码与快速运行说明](https://github.com/HxyScotthuang/RelAgent/blob/40ac51810f5a376287d9b4585946c93b3c55c882/README.md#usage) · [RelBench 公共数据与加载说明](https://relbench.stanford.edu/) · [4DBInfer 公开数据档案](https://huggingface.co/datasets/stanford-star/dbinfer) |
+| NeurIPS 2026 · Evaluations & Datasets · Poster | [SpreadsheetBench 2](https://arxiv.org/abs/2606.29955) · [NeurIPS 官方海报](https://neurips.cc/virtual/2026/poster/139155) | 用真实业务工作簿测试从跨表推理到模型、修复表格或图表的完整交付。 | [作者源码、Docker 与评测说明](https://github.com/RUCKBReasoning/SpreadsheetBench-2/blob/a7bdc2d358e052d35a94768e1f487c0d9e9c0011/README.md) · [公开任务、工作簿与评分材料](https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2) |
+| NeurIPS 2026 · Evaluations & Datasets · Poster | [MBABench 1.0](https://arxiv.org/abs/2605.22664) · [NeurIPS 官方海报](https://neurips.cc/virtual/2026/loc/sydney/poster/139577) | 评测从金融建模任务到 Excel 工作簿的交付，区分数据子集与执行界面。 | [1.0 作者实现与评分说明](https://github.com/namkoong-lab/MBABench-1.0/blob/0e6c9815a6046139f1226bf20d654f732f9ad2f9/README.md) · [公开 ModelOff 工作簿和任务](https://huggingface.co/datasets/namkoong-lab/mbabench-modeloff/tree/main) |
+| WWW 2026 · Short Paper | [ReFuGe](https://arxiv.org/abs/2601.17735) · [KAIST 正式出版记录](https://pure.kaist.ac.kr/en/publications/refuge-feature-generation-for-prediction-tasks-on-relational-data/) | 以关系库上的预测任务检查特征搜索、筛选与表格产物。 | [固定版源码与单任务运行说明](https://github.com/K-Kyungho/REFUGE/blob/16500a8516effe067ef4a3d196e7a0962519097d/README.md) · [RelBench F1 公开数据](https://huggingface.co/datasets/stanford-star/relbench-v1/tree/main/rel-f1) |
+| WWW 2026 · Research | [STaR](https://doi.org/10.1145/3774904.3792372) | 检查表格推理的中间路径，复用作者训练和评测配置。 | [固定版 MIT 代码与训练评测说明](https://github.com/ustc-table-mining/STaR/blob/5bcf1defdf932b92f9c719c71ec8d8a7b7b01759/readme.md) · [作者公开数据与文件切分](https://huggingface.co/datasets/zhjai/STaR-Datasets) |
+
+已有条目同步补证。FDABench 归入 KDD Datasets & Benchmarks。M4Bench 补齐 NeurIPS 海报与公开脱敏运行证据，源临床数据仍需单独授权。 [FDABench 正式论文](https://doi.org/10.1145/3770855.3817454) · [M4Bench 官方海报](https://neurips.cc/virtual/2026/poster/139625) · [M4Bench 脱敏证据](https://huggingface.co/datasets/hannesill/m4bench-evidence)
+
+#### ICML 等会议
+
+补录 **12 篇** 2026 年会议论文。日期依据见条目导读，其中 DRAMA 已在 2025 年出版，列入 2026 年 SIGMOD 研究议程。作者材料注明版本和复现条件。 [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/333876b053039d18dfab8a109ff4a2e359344101#学术会议论文)
 
 | 会议与轨道 | 论文 | 工程阅读重点 | 作者代码与数据 |
 |---|---|---|---|
@@ -604,7 +625,7 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 | 2026-10-15 · [Data World](https://arxiv.org/abs/2610.21656) | [生成器、审核与评测代码](https://github.com/Zhanli-Li/Data-World) | [DataWorld-Bench 数据卡与文件](https://huggingface.co/datasets/Zhanli-Li/DataWorld-Bench) | 先核对合成机制、可见数据与审计记录，再跑公开任务。 |
 | 2026-10 · [DSAgentBench](https://aclanthology.org/2026.emnlp-main.107/) | [固定版代码与 Docker 单题启动](https://github.com/vis-nlp/DSAgentBench/tree/6e7b47195db8297671fa2c5827bfb9603c721dc8) | [固定版任务、样例与数据源配置](https://github.com/vis-nlp/DSAgentBench/tree/6e7b47195db8297671fa2c5827bfb9603c721dc8/evaluation_examples/examples/data_science) | 从 ds001 单题验证桌面工具链、数据加载和最终产物。 |
 | 2026-10 · [LongDS-Bench](https://aclanthology.org/2026.emnlp-main.584/) | [固定源码与 Lite 单题测试](https://github.com/zjunlp/DataMind/tree/a814927159470ad1624602d233f57b7c0be5882e/longds) | [LongDS v1.1 Full / Lite 数据卡](https://huggingface.co/datasets/zjunlp/LongDS) | 先跑 Lite 单题，再检查长对话中的口径修改、回滚与产物一致性。 |
-| 2026-08-08 · [FDABench（KDD 正式版）](https://arxiv.org/abs/2509.02473) | [作者基线与 DAG 评测代码](https://github.com/fdabench/FDAbench) | [FDABench-Full 数据集](https://huggingface.co/datasets/FDAbench2026/FDAbench-Full) | 对照异构输入、基线执行与 DAG 评分。 |
+| 2026-08-08 · [FDABench（KDD 正式版）](https://doi.org/10.1145/3770855.3817454) | [作者基线与 DAG 评测代码](https://github.com/fdabench/FDAbench) | [FDABench-Full 数据集](https://huggingface.co/datasets/FDAbench2026/FDAbench-Full) | 对照异构输入、基线执行与 DAG 评分。 |
 | 2026-07-09 · [CausalDS](https://arxiv.org/abs/2607.08093) | [Apache-2.0 评测代码](https://github.com/andleb/causalds) | [CC0 公开数据与固定题集](https://huggingface.co/datasets/andleb/causalds) | 先预检查 100 题，再对照关联、干预和反事实任务。 |
 
 复现条件见各条目导读。GDP.xlsx 公开 3 道样例，论文评测使用 70 道题。DSAgentBench 和 LongDS-Bench 的部分原始输入由外部数据源按自身条款提供。
@@ -651,7 +672,7 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 - **2026-09-21 · [Learned Enterprise Data Comprehension](https://arxiv.org/abs/2609.25286)** 🧪 — 通过学习式压缩与路由处理 schema、关系、政策和业务角色；强结果尚待独立复现。
 - **2026-10-23 · [AdaPRA: Process Reward Agents with Adaptive Rubrics for Data Science](https://arxiv.org/abs/2610.33245)** — 持久工作区与跨尝试记忆，过程奖励 Agent 实际检查轨迹和代码，再按任务调整 rubric。收益属于论文给定模型、预算和 DSPredict 任务，不等于通用 BI 验收结果。
 - **2026-10-25 · [CaliMem: Search-Efficient Data Agent via Calibrated Memory](https://arxiv.org/abs/2610.34500)** — 数据整理策略执行前先预测结果，再以实测偏差校准记忆中的结论与适用条件，减少一次失败后过度概括；面向训练数据整理，不是企业问数框架。
-- **2026-10-27 · [M4Bench: Evaluating Procedural Specification for Clinical EHR Derivation Agents](https://arxiv.org/abs/2610.37459)** — 用 28 个 EHR 派生任务检验时间窗、缺失规则与输出粒度。**Skills 提升部分一致性奖励，不等于任务完全通过；严格全通过仍低，源数据有独立访问条件。**
+- **2026-10-27 · [M4Bench: Evaluating Procedural Specification for Clinical EHR Derivation Agents](https://arxiv.org/abs/2610.37459)** — 用 28 个 EHR 派生任务检验时间窗、缺失规则与输出粒度。**部分一致性奖励与严格通过率采用不同口径，源数据有独立访问条件。** [NeurIPS 海报](https://neurips.cc/virtual/2026/poster/139625) · [公开脱敏证据](https://huggingface.co/datasets/hannesill/m4bench-evidence)
 - **2026-11-03 · [VidUEU-Agent: A Data-Curation Agent for Multimodal Understanding, Editing, and Unified Tasks](https://arxiv.org/abs/2611.04418)** 🧪 — 视频过滤、信号挖掘、元数据构建与指令样本路由，再以训练反馈调整数据分布。**面向多模态训练数据整理，不是 BI 框架；规模与收益为论文自述，本轮仅核验论文。**
 
 ## 持续更新的产品与架构文档

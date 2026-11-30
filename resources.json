@@ -3139,7 +3139,7 @@
       "date": "2026-10-27",
       "date_basis": "published",
       "title": "M4Bench: Evaluating Procedural Specification for Clinical EHR Derivation Agents",
-      "organization": "Hannes Ill et al.",
+      "organization": "NeurIPS 2026 · Evaluations & Datasets · Poster",
       "url": "https://arxiv.org/abs/2610.37459",
       "section": "research",
       "language": "en",
@@ -3152,8 +3152,8 @@
         "sandbox"
       ],
       "summary": "用 MIMIC-IV/eICU 的二十八个数据派生任务检验 Agent 能否遵守编码、时间窗、缺失值规则与输出粒度；以操作规格、Skills、原始参考 SQL 和模式变体作对照，区分知识完整性与交付形式的影响。",
-      "notes": "公开预印本。reward 提升是与参考结果的部分一致性，不等于全任务完成：with-skill 仅 25/280 次 Codex 运行通过全部严格检查，no-skill 为 13/280。基准代码为 MIT；MIMIC-IV/eICU 原始数据、任务数据库与参考输出不随代码分发，完整复现仍需 PhysioNet 资质及相应数据使用协议。",
-      "date_evidence": "arXiv submission history: [v1] Tue, 27 Oct 2026 15:59:13 UTC；代码与复现说明链接由论文 Comments 明确提供。",
+      "notes": "作者公开稿与 NeurIPS 官方海报已核验。部分一致性奖励和严格任务通过率采用不同口径，with-skill 为 25/280 次严格通过，no-skill 为 13/280。基准代码为 MIT。公开脱敏包用于复查评分，复建完整任务数据库和参考输出仍需 PhysioNet 资质及独立数据协议。",
+      "date_evidence": "arXiv v1 于 2026-10-27 公开；NeurIPS 官网列为 Evaluations & Datasets 海报。",
       "evidence_url": "https://arxiv.org/abs/2610.37459",
       "technical_material_url": "https://github.com/hannesill/m4/tree/m4bench-neurips2026-camera-ready/benchmark",
       "supporting_urls": [
@@ -3161,7 +3161,29 @@
         "https://github.com/hannesill/m4/blob/main/LICENSE"
       ],
       "added_on": "2026-11-02",
-      "last_verified": "2026-11-02"
+      "last_verified": "2026-11-30",
+      "related_materials": [
+        {
+          "title": "NeurIPS 官方海报",
+          "url": "https://neurips.cc/virtual/2026/poster/139625"
+        },
+        {
+          "title": "OpenReview 论文与评审记录",
+          "url": "https://openreview.net/forum?id=EgGGRnoyTG"
+        }
+      ],
+      "reading_path": [
+        {
+          "title": "作者固定版复现说明",
+          "url": "https://github.com/hannesill/m4/blob/m4bench-neurips2026-camera-ready/benchmark/REPRODUCIBILITY.md",
+          "focus": "核对任务规格、评分和访问原始数据的先决条件。"
+        },
+        {
+          "title": "公开脱敏运行证据",
+          "url": "https://huggingface.co/datasets/hannesill/m4bench-evidence",
+          "focus": "查看 1,960 次运行的脱敏证据和公开范围。"
+        }
+      ]
     },
     {
       "id": "yunqi-dacon-knowledge-ontology-recap",
@@ -6703,10 +6725,10 @@
       "id": "fdabench-heterogeneous-analytics-reproduction",
       "date": "2026-08-08",
       "title": "FDABench: A Benchmark for Data Agents on Analytical Queries over Heterogeneous Data",
-      "organization": "FDABench 作者团队 · KDD 2026",
-      "url": "https://arxiv.org/abs/2509.02473",
+      "organization": "KDD 2026 · Datasets & Benchmarks",
+      "url": "https://doi.org/10.1145/3770855.3817454",
       "evidence_url": "https://api.crossref.org/works/10.1145/3770855.3817454",
-      "date_evidence": "Crossref 记录 ACM KDD 2026 正式版于 2026-08-08 在线出版，arXiv 预印本首版发表于 2025 年。",
+      "date_evidence": "Crossref 记录 KDD 2026 正式版（9985–9996 页）于 2026-08-08 在线出版。大会列为 Datasets & Benchmarks。作者预印本首版发表于 2025 年。",
       "tags": [
         "benchmark",
         "data-analysis",
@@ -6734,7 +6756,17 @@
         }
       ],
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "related_materials": [
+        {
+          "title": "KDD 官方论文名单",
+          "url": "https://kdd2026.kdd.org/papers/"
+        },
+        {
+          "title": "作者开放预印本",
+          "url": "https://arxiv.org/abs/2509.02473"
+        }
+      ]
     },
     {
       "id": "causalds-causal-reasoning-frozen-evaluation",
@@ -7216,9 +7248,549 @@
       "status": "published",
       "added_on": "2026-11-30",
       "last_verified": "2026-11-30"
+    },
+    {
+      "id": "kdd-dataprm-process-reward-data-analysis",
+      "date": "2026-08-08",
+      "title": "Rewarding the Scientific Process: Process-Level Reward Modeling for Agentic Data Analysis",
+      "organization": "KDD 2026 · AI for Sciences",
+      "url": "https://doi.org/10.1145/3770855.3819049",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3770855.3819049",
+      "date_evidence": "Crossref 记录 KDD 2026 正式论文集第 2 卷（11866–11877 页）于 2026-08-08 在线出版。 大会官方列为 AI for Sciences。",
+      "tags": [
+        "data-science",
+        "evaluation",
+        "training",
+        "verification",
+        "trace"
+      ],
+      "summary": "在 Agent 分析过程中主动调用工具核对数据和 Python 环境。评分将正确步骤、能补救的数据对齐问题、无法挽回的错误区分开，用于候选轨迹重排和强化学习。",
+      "use_case": "从作者评测说明中的预测样例开始，分别检查 DABStep 和 ScienceAgentBench 轨迹里每一步的评分，再观察候选答案重排如何变化。",
+      "caveat": "公开训练数据卡只代表当前发布版本。推理与评测按作者说明需配置模型，运行公开奖励模型需准备 CUDA/vLLM 环境。",
+      "reading_path": [
+        {
+          "title": "固定版本代码归档",
+          "url": "https://zenodo.org/records/20746575",
+          "focus": "下载含 dataprm/ 的 v0.1.0-alpha 代码包。"
+        },
+        {
+          "title": "固定版评测说明",
+          "url": "https://github.com/zjunlp/DataMind/blob/cbf5c76490f994b76faea9804d4ea8402d2cf6c2/dataprm/README.md",
+          "focus": "对照评测依赖、4B checkpoint、预测和打分样例。"
+        },
+        {
+          "title": "DABStep 过程标签",
+          "url": "https://huggingface.co/datasets/zjunlp/DataPRM-DABStep",
+          "focus": "查看 DABStep 轨迹及作者发布的评分标签。"
+        },
+        {
+          "title": "ScienceAgentBench 过程标签",
+          "url": "https://huggingface.co/datasets/zjunlp/DataPRM-ScienceAgentBench",
+          "focus": "对照科学分析任务的步骤级标签。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "4B DABStep 奖励模型权重",
+          "url": "https://huggingface.co/zjunlp/DataPRM-DABStep"
+        },
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2604.24198"
+        },
+        {
+          "title": "KDD 官方论文名单",
+          "url": "https://kdd2026.kdd.org/papers/"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "kdd-evods-self-evolving-data-science-agent",
+      "date": "2026-08-08",
+      "title": "EvoDS: Self-Evolving Autonomous Data Science Agent with Skill Learning and Context Management",
+      "organization": "KDD 2026 · Research",
+      "url": "https://doi.org/10.1145/3770855.3818002",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3770855.3818002",
+      "date_evidence": "Crossref 标注 KDD 2026 正式论文集第 2 卷（6128–6139 页）于 2026-08-08 在线出版。大会列为 Research。",
+      "tags": [
+        "data-science",
+        "skills",
+        "context",
+        "training",
+        "workflow"
+      ],
+      "summary": "让 Agent 生成、校验和复用可执行技能，并学习何时压缩长程上下文，减少多阶段分析中的重复尝试和上下文用尽。",
+      "use_case": "先选一个 DA-Code 或 ScienceAgentBench 任务复查评测链，再对照技能库开关与上下文配置。",
+      "caveat": "公开材料提供训练与评测配置。四项评测需要各自的数据版本。完整运行涉及模型与 vLLM 等依赖。",
+      "reading_path": [
+        {
+          "title": "作者源码、任务配置与运行说明",
+          "url": "https://github.com/usail-hkust/EvoDS/blob/14635a4a71f81c980a8b984880214115e22b56b0/README.md",
+          "focus": "查看 config/config.yaml、run.sh 和四个基准的数据准备。"
+        },
+        {
+          "title": "DA-Code 数据与访问条件",
+          "url": "https://huggingface.co/datasets/Luo2003/DA-Code",
+          "focus": "按数据卡同意访问条件后，准备 EvoDS 清单中的对应任务。"
+        },
+        {
+          "title": "ScienceAgentBench 任务数据",
+          "url": "https://huggingface.co/datasets/osunlp/ScienceAgentBench",
+          "focus": "选择与作者实验一致的切分，避免把不同数据版本的分数直接比较。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2606.03841"
+        },
+        {
+          "title": "KDD 官方论文名单",
+          "url": "https://kdd2026.kdd.org/papers/"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "kdd-apex-sql-agentic-database-exploration",
+      "date": "2026-08-08",
+      "title": "APEX-SQL: Talking to the data via Agentic Exploration for Text-to-SQL",
+      "organization": "KDD 2026 · Research",
+      "url": "https://doi.org/10.1145/3770855.3818075",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3770855.3818075",
+      "date_evidence": "Crossref 标注 KDD 2026 正式论文集第 2 卷（234–244 页）于 2026-08-08 在线出版。大会列为 Research。",
+      "tags": [
+        "text-to-sql",
+        "database",
+        "agents",
+        "execution",
+        "benchmark"
+      ],
+      "summary": "通过工具按需探索表结构和数据，再生成并验证 SQL。同一流程分别在 BIRD 和 Spider 2.0-Snow 上评测。",
+      "use_case": "先用 BIRD 的本地 SQLite 开发集运行，查看 Agent 实际读取了哪些数据。需要探索云仓差异时，再按作者文档配置 Snowflake。",
+      "caveat": "BIRD 运行需模型端点和相应数据下载。Spider 2.0-Snow 的在线执行需授权连接。",
+      "reading_path": [
+        {
+          "title": "作者 BIRD 代码与 SQLite 复现说明",
+          "url": "https://github.com/Tencent/APEX-SQL-Project/blob/8611d3cda9e439a8af00da1153eda1017f5e3bae/BIRD/README.md",
+          "focus": "按清单准备开发集，再运行生成与执行评分。"
+        },
+        {
+          "title": "BIRD 官方数据入口",
+          "url": "https://bird-bench.github.io/",
+          "focus": "从官方页获取评测数据与 SQLite 原库。"
+        },
+        {
+          "title": "Spider 2.0-Snow 复现文档",
+          "url": "https://github.com/Tencent/APEX-SQL-Project/blob/8611d3cda9e439a8af00da1153eda1017f5e3bae/Spider2/README.md",
+          "focus": "核对 Snowflake 配置和对应任务版本。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "Spider 2.0 官方数据",
+          "url": "https://spider2-sql.github.io/"
+        },
+        {
+          "title": "KDD 官方论文名单",
+          "url": "https://kdd2026.kdd.org/papers/"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "kdd-paperrepro-computational-reproduction-agent",
+      "date": "2026-08-08",
+      "title": "PaperRepro: Automated Computational Reproducibility Assessment for Social Science Papers",
+      "organization": "KDD 2026 · AI for Sciences",
+      "url": "https://doi.org/10.1145/3770855.3818943",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3770855.3818943",
+      "date_evidence": "Crossref 标注 KDD 2026 正式论文集第 2 卷（12880–12891 页）于 2026-08-08 在线出版。大会列为 AI for Sciences。",
+      "tags": [
+        "data-science",
+        "evaluation",
+        "reproducibility",
+        "workflow",
+        "trace"
+      ],
+      "summary": "让 Agent 整理论文复现包、运行分析代码，再单独检查输出图表与参考证据是否一致。",
+      "use_case": "选一项输入与依赖可获得的任务，从单工作区启动，检查执行过程、证据文件和图表评分。",
+      "caveat": "部分原始数据与脚本包需要从研究的原始入口获取。任务可能依赖 R、授权版 Stata 或模型 API。",
+      "reading_path": [
+        {
+          "title": "作者源码与单工作区复现说明",
+          "url": "https://github.com/luolin101/PaperRepro/blob/e410fa8f3a8999da5e5240b0372cc98e05b8b57d/README.md",
+          "focus": "按 examples/run_reproducibility_evaluation.py 的用法启动，查看生成的证据。"
+        },
+        {
+          "title": "REPRO-Bench 公开任务与报告",
+          "url": "https://huggingface.co/datasets/chuxuan/REPRO-Bench",
+          "focus": "用数据卡核对任务、论文来源与复现报告。"
+        },
+        {
+          "title": "作者基准说明与评测脚本",
+          "url": "https://github.com/luolin101/PaperRepro/blob/e410fa8f3a8999da5e5240b0372cc98e05b8b57d/benchmark/README.md",
+          "focus": "根据论文基准使用方式确认外部包和运行环境。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放论文",
+          "url": "https://arxiv.org/abs/2603.00058"
+        },
+        {
+          "title": "KDD 官方论文名单",
+          "url": "https://kdd2026.kdd.org/papers/"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "neurips-bird-rl-stateful-sql-agents",
+      "date": "2026-10-21",
+      "title": "BIRD-RL: Scaling Agentic Reinforcement Learning over Stateful Data-Centric Environments",
+      "organization": "NeurIPS 2026 · 主会 · Poster",
+      "url": "https://arxiv.org/abs/2610.29426",
+      "evidence_url": "https://arxiv.org/abs/2610.29426",
+      "date_evidence": "arXiv v1 于 2026-10-21 公开，作者注明 NeurIPS 2026 Main Track，NeurIPS 官网列为海报。",
+      "tags": [
+        "training",
+        "database",
+        "text-to-sql",
+        "benchmark",
+        "execution"
+      ],
+      "summary": "以轨迹为单位隔离有状态 SQL 执行，允许同一轨迹保留数据库变化，并用四阶段训练稳定调试和生成行为。",
+      "use_case": "先下载评测集，复查开源模型的单任务输入、工具执行和评分，再按训练文档对照 SQLite 沙箱的状态隔离。",
+      "caveat": "完整训练需 GPU。数据、模型和训练参数按作者文档对齐。",
+      "reading_path": [
+        {
+          "title": "MIT 代码、环境与训练评测命令",
+          "url": "https://github.com/bird-bench/BIRD-RL/blob/612ea5cdbf0f3c30867da8accfaf87dad211babd/README.md",
+          "focus": "按作者命令初始化环境，先运行一小批调试评测。"
+        },
+        {
+          "title": "SIX-GYM-SQLite 训练数据",
+          "url": "https://huggingface.co/datasets/birdsql/six-gym-sqlite",
+          "focus": "查看训练任务与发布文件。"
+        },
+        {
+          "title": "BIRD-CRITIC-SQLite 评测数据",
+          "url": "https://huggingface.co/datasets/birdsql/bird-critic-1.0-sqlite",
+          "focus": "用调试任务验证多轮执行。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "NeurIPS 官方海报",
+          "url": "https://neurips.cc/virtual/2026/poster/152242"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "neurips-relagent-relational-learning",
+      "date": "2026-05-08",
+      "title": "RelAgent: LLM Agents as Data Scientists for Relational Learning",
+      "organization": "NeurIPS 2026 · 主会 · Poster",
+      "url": "https://arxiv.org/abs/2605.07840",
+      "evidence_url": "https://arxiv.org/abs/2605.07840",
+      "date_evidence": "arXiv v1 于 2026-05-08（UTC）公开，v2 于 10 月 21 日修订。NeurIPS 官网列为主会海报，OpenReview 提供评审记录。",
+      "tags": [
+        "data-science",
+        "relational-data",
+        "data-engineering",
+        "workflow",
+        "benchmark"
+      ],
+      "summary": "在搜索阶段用 Agent 选择模型和生成 SQL 特征程序，再交给确定性的执行器完成评测。已经导出的程序可独立检查。",
+      "use_case": "下载 RelBench 数据，按作者的 rel-amazon / user-churn 示例运行，检查候选轨迹和最终特征程序。",
+      "caveat": "搜索阶段需配置 LiteLLM 或本地 vLLM。作者示例与保存的程序可单独检查，完整结果依赖任务切分和模型。",
+      "reading_path": [
+        {
+          "title": "作者代码与快速运行说明",
+          "url": "https://github.com/HxyScotthuang/RelAgent/blob/40ac51810f5a376287d9b4585946c93b3c55c882/README.md#usage",
+          "focus": "查看 DuckDB、模型设置、user-churn 示例和产物路径。"
+        },
+        {
+          "title": "RelBench 公共数据与加载说明",
+          "url": "https://relbench.stanford.edu/",
+          "focus": "准备对应关系数据库和预测任务。"
+        },
+        {
+          "title": "4DBInfer 公开数据档案",
+          "url": "https://huggingface.co/datasets/stanford-star/dbinfer",
+          "focus": "查看另一组实验数据及原始版本。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "NeurIPS 官方海报",
+          "url": "https://neurips.cc/virtual/2026/poster/151742"
+        },
+        {
+          "title": "OpenReview 论文与评审记录",
+          "url": "https://openreview.net/forum?id=YRrJHyYg9F"
+        },
+        {
+          "title": "作者发布的案例与保存程序",
+          "url": "https://github.com/HxyScotthuang/RelAgent/tree/main/case_study"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "neurips-spreadsheetbench-2-business-workflows",
+      "date": "2026-06-29",
+      "title": "SpreadsheetBench 2: Evaluating Agents on End-to-End Business Spreadsheet Workflows",
+      "organization": "NeurIPS 2026 · Evaluations & Datasets · Poster",
+      "url": "https://arxiv.org/abs/2606.29955",
+      "evidence_url": "https://arxiv.org/abs/2606.29955",
+      "date_evidence": "arXiv v1 于 2026-06-29 公开，v2 于 11 月 7 日修订。NeurIPS 2026 官网列为 Evaluations & Datasets 海报。",
+      "tags": [
+        "spreadsheet",
+        "benchmark",
+        "workflow",
+        "business",
+        "evaluation"
+      ],
+      "summary": "以 321 项业务工作簿任务评测建模、调试和可视化，覆盖跨工作表推理与最终交付件。",
+      "use_case": "先用一个公开工作簿验证 Docker 隔离、产物生成和程序评分，再查看涉及布局或图表的视觉评分。",
+      "caveat": "代码公开。Agent 推理需模型配置。工作簿重算使用 LibreOffice，部分视觉评分需 Windows Excel/WPS 与视觉模型。",
+      "reading_path": [
+        {
+          "title": "作者源码、Docker 与评测说明",
+          "url": "https://github.com/RUCKBReasoning/SpreadsheetBench-2/blob/a7bdc2d358e052d35a94768e1f487c0d9e9c0011/README.md",
+          "focus": "从隔离运行样例开始，查看工作簿重算、程序评分和视觉评估。"
+        },
+        {
+          "title": "公开任务、工作簿与评分材料",
+          "url": "https://huggingface.co/datasets/KAKA22/SpreadsheetBench-v2",
+          "focus": "下载任务配置及工作簿，按任务类型对照程序与视觉检查。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "NeurIPS 官方海报",
+          "url": "https://neurips.cc/virtual/2026/poster/139155"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "neurips-mbabench-finance-spreadsheet-tasks",
+      "date": "2026-05-21",
+      "title": "MBABench: Evaluating LLM Agents on End-to-End Spreadsheet Tasks in Finance",
+      "organization": "NeurIPS 2026 · Evaluations & Datasets · Poster",
+      "url": "https://arxiv.org/abs/2605.22664",
+      "evidence_url": "https://arxiv.org/abs/2605.22664",
+      "date_evidence": "arXiv v1 于 2026-05-21（UTC）公开。NeurIPS 2026 官方海报与作者仓库对应 MBABench 1.0。",
+      "tags": [
+        "spreadsheet",
+        "finance",
+        "benchmark",
+        "workflow",
+        "evaluation"
+      ],
+      "summary": "评测金融建模与分析工作簿的端到端交付，可比较命令行 Agent、表格插件和网页应用等执行方式。",
+      "use_case": "使用公开 ModelOff 子集运行命令行 Agent，再用评分示例检查结果文件中的数值、公式和布局。",
+      "caveat": "当前链接固定指向 1.0。部分赛题需要通过 FMWC 和 WSP 原始渠道获取。命令行路径依赖 LibreOffice 与模型配置。",
+      "reading_path": [
+        {
+          "title": "1.0 作者实现与评分说明",
+          "url": "https://github.com/namkoong-lab/MBABench-1.0/blob/0e6c9815a6046139f1226bf20d654f732f9ad2f9/README.md",
+          "focus": "安装 CLI 和 LibreOffice，按示例生成并评分工作簿。"
+        },
+        {
+          "title": "公开 ModelOff 工作簿和任务",
+          "url": "https://huggingface.co/datasets/namkoong-lab/mbabench-modeloff/tree/main",
+          "focus": "使用公开部分先复查输入、目标与评分。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "NeurIPS 官方海报",
+          "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/139577"
+        },
+        {
+          "title": "OpenReview 论文与评审记录",
+          "url": "https://openreview.net/forum?id=HI4PcfnlXQ"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "www-refuge-relational-feature-agent",
+      "date": "2026-04-12",
+      "title": "ReFuGe: Feature Generation for Prediction Tasks on Relational Databases with LLM Agents",
+      "organization": "WWW 2026 · Short Paper",
+      "url": "https://arxiv.org/abs/2601.17735",
+      "evidence_url": "https://pure.kaist.ac.kr/en/publications/refuge-feature-generation-for-prediction-tasks-on-relational-data/",
+      "date_evidence": "作者所属 KAIST 的出版记录标注 2026-04-12，论文列入 WWW 2026 Short Papers，会议改期至 6 月 29 日至 7 月 3 日。",
+      "tags": [
+        "data-science",
+        "data-engineering",
+        "relational-data",
+        "workflow",
+        "multi-agent"
+      ],
+      "summary": "把关系数据库的模式理解、特征提出和特征过滤交给分工的 Agent，输出可供下游预测使用的训练、验证与测试特征表。",
+      "use_case": "用 RelBench 的 f1-dnf 任务跑通作者示例，查看跨表派生特征经过筛选后怎样进入各数据切分。",
+      "caveat": "需下载 RelBench 数据并配置模型。上游已确认旧版 driver-dnf 任务存在时间泄漏，运行示例可验证流程，比较成绩时需固定数据与任务版本。",
+      "reading_path": [
+        {
+          "title": "固定版源码与单任务运行说明",
+          "url": "https://github.com/K-Kyungho/REFUGE/blob/16500a8516effe067ef4a3d196e7a0962519097d/README.md",
+          "focus": "按 f1-dnf 示例配置模型，查看生成的训练、验证与测试 CSV。"
+        },
+        {
+          "title": "RelBench F1 公开数据",
+          "url": "https://huggingface.co/datasets/stanford-star/relbench-v1/tree/main/rel-f1",
+          "focus": "按项目说明下载关系数据库和对应预测目标。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "WWW 官方 Short Papers",
+          "url": "https://www2026.thewebconf.org/accepted/short-papers.html"
+        },
+        {
+          "title": "KAIST 正式出版记录",
+          "url": "https://pure.kaist.ac.kr/en/publications/refuge-feature-generation-for-prediction-tasks-on-relational-data/"
+        },
+        {
+          "title": "RelBench 下载与加载文档",
+          "url": "https://relbench.stanford.edu/"
+        },
+        {
+          "title": "RelBench 维护者的 DNF 版本说明",
+          "url": "https://github.com/stanford-star/relbench/issues/402"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "www-star-structured-table-reasoning",
+      "date": "2026-04-12",
+      "title": "STaR: Towards Effective and Stable Table Reasoning via Slow-Thinking Large Language Models",
+      "organization": "WWW 2026 · Research",
+      "url": "https://doi.org/10.1145/3774904.3792372",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3774904.3792372",
+      "date_evidence": "Crossref 记录 WWW 2026 正式论文集（7189–7200 页）于 2026-04-12 在线出版，大会列为 Web Mining and Content Analysis 研究轨道。",
+      "tags": [
+        "tabular",
+        "reasoning",
+        "training",
+        "evaluation"
+      ],
+      "summary": "把表格推理拆成可检查的中间步骤，发布两阶段训练与轨迹评测材料，便于比较表格推理策略。",
+      "use_case": "查看数据切分和示例轨迹，按作者脚本分别检查步骤格式与最终结果。",
+      "caveat": "适合评估 Agent 的表格推理组件。完整训练按作者说明依赖 CUDA 和 verl 运行环境。",
+      "reading_path": [
+        {
+          "title": "固定版 MIT 代码与训练评测说明",
+          "url": "https://github.com/ustc-table-mining/STaR/blob/5bcf1defdf932b92f9c719c71ec8d8a7b7b01759/readme.md",
+          "focus": "查看两阶段训练命令、运行依赖与评测步骤。"
+        },
+        {
+          "title": "作者公开数据与文件切分",
+          "url": "https://huggingface.co/datasets/zhjai/STaR-Datasets",
+          "focus": "核对公开的训练与评估材料、轨迹字段和文件格式。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "WWW 官方 Research 录用名单",
+          "url": "https://www2026.thewebconf.org/accepted/research-tracks.html"
+        },
+        {
+          "title": "作者公开模型权重",
+          "url": "https://huggingface.co/zhjai/STaR-8B"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-kdd-neurips-www",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-11-30",
+      "window_start": "2026-01-01",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "333876b053039d18dfab8a109ff4a2e359344101",
+      "previous_total": 273,
+      "added_total": 10,
+      "updated_total": 2,
+      "added_ids": [
+        "kdd-dataprm-process-reward-data-analysis",
+        "kdd-evods-self-evolving-data-science-agent",
+        "kdd-apex-sql-agentic-database-exploration",
+        "kdd-paperrepro-computational-reproduction-agent",
+        "neurips-bird-rl-stateful-sql-agents",
+        "neurips-relagent-relational-learning",
+        "neurips-spreadsheetbench-2-business-workflows",
+        "neurips-mbabench-finance-spreadsheet-tasks",
+        "www-refuge-relational-feature-agent",
+        "www-star-structured-table-reasoning"
+      ],
+      "updated_ids": [
+        "fdabench-heterogeneous-analytics-reproduction",
+        "m4bench-paper"
+      ],
+      "review_note": "补录 KDD 4 篇、NeurIPS 4 篇、WWW 2 篇，核对官方论文集或海报，并附公开代码、数据入口与运行条件。FDABench 更新为正式 DOI，M4Bench 增补 NeurIPS 官方海报与脱敏证据，均保留原有条目。"
+    },
     {
       "id": "2026-11-30-academic-conference-papers",
       "kind": "thematic-enrichment",

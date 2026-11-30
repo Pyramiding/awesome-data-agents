@@ -4,9 +4,15 @@
 
 这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
 
+## KDD NeurIPS WWW 论文
+
+- 补录 **10 篇**，累计 **273 → 283 条**。KDD 4 篇、NeurIPS 4 篇、WWW 2 篇。另完善已有的 FDABench 和 M4Bench。 [README 论文表](README.md#kdd-neurips-www-论文) · [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/333876b053039d18dfab8a109ff4a2e359344101)
+- **出版状态** KDD 与 WWW 依据正式出版记录和大会轨道。NeurIPS 2026 依据官网海报与公开作者稿，最终论文集尚未核验。
+- **复现条件** 代码版本、公开任务和上游数据入口并列标注。MBABench 链接原论文对应的 1.0，公开 ModelOff 子集与需自行获取的赛题分开注明。M4Bench 的公开证据包已脱敏，原始临床数据仍需授权。核验覆盖论文和材料，未逐篇运行实验。
+
 ## 学术会议论文
 
-- 补录 **12 篇**，累计 **261 → 273 条**。覆盖 ICML、ICLR、ACL、EMNLP、SIGMOD 与 VLDB，并为 DAB、DataCross 补入正式论文集入口。 [README 论文表](README.md#学术会议论文) · [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/063e58637963be72f8df227573e9f08d935b5aa7)
+- 补录 **12 篇**，累计 **261 → 273 条**。覆盖 ICML、ICLR、ACL、EMNLP、SIGMOD 与 VLDB，并为 DAB、DataCross 补入正式论文集入口。 [README 论文表](README.md#学术会议论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/333876b053039d18dfab8a109ff4a2e359344101#学术会议论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/063e58637963be72f8df227573e9f08d935b5aa7)
 - **会议出处** 使用 PMLR、ACL Anthology、ICLR 论文集、PVLDB 与大会正式议程。记录主会、Findings、Industry 和 Demo 轨道，以及在线出版与会期差异。
 - **复现入口** 包括固定代码、公开数据或样例。作者需另行授权的数据和工具配置已在导读注明，结果按论文各自的实验设置理解。
 
