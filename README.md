@@ -6,9 +6,9 @@
 
 A source-checked guide to AI data agents: architectures, implementations, semantic layers, benchmarks and production practices. Chinese notes, original-language sources.
 
-**224 条资料** · `81` 架构与实践 · `32` 公开实现 · `35` 分享与议程 · `17` 研究 · `34` 持续文档 · `25` 评测
+**235 条资料** · `85` 架构与实践 · `36` 公开实现 · `37` 分享与议程 · `17` 研究 · `35` 持续文档 · `25` 评测
 
-**资料截止：2026-11-25（Asia/Shanghai）** · [本轮新增](#2026-11-25增量更新) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
+**资料截止：2026-11-30（Asia/Shanghai）** · [本轮新增](#2026-11-30可跟做的工程分享与开源实现) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
 
 ## 从这里开始 · Start here
 
@@ -52,9 +52,36 @@ A source-checked, 2026-focused field guide to Data Agent architectures, producti
 
 </details>
 
+## 2026-11-30：可跟做的工程分享与开源实现
+
+新增 **11 条**，其中 7 条来自 11 月 26–30 日，4 条是较早的优质补录。另更新 **2 个已有项目**。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library) · [实录与讲义](TALKS.md#11-月-30-日补录的实录回放与讲义) · [项目启动路线](PROJECT_GUIDE.md#本轮可跟做的实现)
+
+### 近期发布与版本
+
+| 日期 | 材料 | 可跟做的实现 |
+|---|---|---|
+| 11-30 · 发布 | [DataWorks × EMR Serverless Spark](https://developer.aliyun.com/article/1791753) · 工程教程 | 逐节点对照 OSS 增量识别、向量索引和样例验收。 |
+| 11-30 · 版本 | [AgentSQL v4.22.0](https://agentsql.cn/) · 开源实现 | 按项目步骤配置工作空间、本地问数、撤权和审计。 |
+| 11-28 · 版本 | [OpenDataAgent v0.3.0](https://github.com/opendata-lab/opendataagent) · 开源实现 | 从 Compose 启动追到 Pi 工具沙箱、SSE 和报表持久化。 |
+| 11-27 · 发布 | [淘天直播 · Semantic + DSL2SQL](https://www.woshipm.com/ai/6501539.html) · 工程分享 | 看长尾问题怎样匹配口径、编译成 SQL，以及错答怎样回流治理。 |
+| 11-27 · 发布 | [Sandscale · 隔离副本上的 SQL Agent](https://sandscale.dev/blog/use-case-text-to-sql-agent-on-a-sandboxed-copy) · 工程教程 | 对照脱敏导出、只读 SQL、超时与临时磁盘清理。 |
+| 11-27 · 版本 | [Motley SLayer 2.1.0](https://docs.motley.ai/slayer/) · 开源语义层 | 从 MCP 启动，对照语义定义、编译 SQL 与时区边界测试。 |
+| 11-26 · 文档 | [Microsoft · Fabric 语义模型问数](https://learn.microsoft.com/en-us/power-platform/architecture/key-concepts/copilot-studio-fabric/copilot-studio-fabric-analytics-agent) · 参考实现 | 对照 DAX Skill、连接器执行、查询纠错与结果核查。 |
+
+已有项目方面，Datus Agent v0.4.6 可用配置和插件定义子 Agent；nao v0.4.8 增加个人 Skill 与实际 SQL 回传，v0.4.9 补充修复。 [Datus 子 Agent](https://docs.datus.ai/dev/subagent/configurable_subagent/) · [nao 能力说明](https://docs.getnao.io/nao-agent/chat/capabilities/tools-mcps-skills)
+
+### 早期材料补录
+
+| 日期 | 材料 | 可跟做的实现 |
+|---|---|---|
+| 11-24 · 版本 | [Datasette Agent 0.7a1](https://agent.datasette.io/) · 开源实现 | 用 SQLite 样例验证 SQL 工具，再核对 Datasette 权限及插件扩展。 |
+| 11-24 · 发布 | [高德 Data Agent 工程实践](https://xie.infoq.cn/article/dfe92bf4f44cceed343cbf593) · 工程分享 | 沿业务澄清、可信取数和结论验证读完上下篇。 |
+| 10-01 · 场次 | [MotherDuck · 60 分钟搭建数据 Agent](https://motherduck.com/videos/build-a-data-agent-workshop/) · 实录与回放 | 跟着实录看只读连接、MCP 白名单和一套后端接入网页与 Slack。 |
+| 09-11 · 场次 | [Manychat · 可证的分析 Agent](https://pretalx.com/pydata-amsterdam2026/talk/BANDQK/) · 回放与架构文章 | 看 SQL、业务语境与元数据如何一同进入证据及 CI。 |
+
 ## 2026-11-25：增量更新
 
-新增 **8 条**，覆盖 11 月 22 日至 25 日（上海时间），并回查上次截止日。 [网页版本轮补录](https://pyramiding.github.io/awesome-data-agents/?latest=1#library)
+新增 **8 条**，覆盖 11 月 22 日至 25 日（上海时间），并回查上次截止日。 [当日快照](https://github.com/Pyramiding/awesome-data-agents/tree/f3f7e1e09a3805d9f7458513e964f2cc1931b312#2026-11-25增量更新)
 
 这组材料适合对照三类验收。**工作流**看审批、依赖和增量刷新。**分析结果**看指标粒度、时间窗口和样例对账。**Agent 执行**看失败后能否在调用上限内完成修正，以及每个问题实际触发多少查询。
 
@@ -491,7 +518,7 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 ### ♻️ 2026 重要更新 / 持续活跃
 
 - **spring-ai-alibaba/[DataAgent](https://github.com/spring-ai-alibaba/DataAgent)** — Spring AI Alibaba Graph 上的企业数据分析 Agent，覆盖 Text-to-SQL、Python 深度分析、报告、MCP 与 RAG。Apache-2.0。
-- **getnao/[nao](https://github.com/getnao/nao)** — context-as-code、评测、自托管 UI 与 MCP；11 月 3 日 v0.3.32–33 加入实验性 codemode、移除旧 Python interpreter，补充语义查询刷新和 GitHub Enterprise Server 接入。**根 Apache-2.0 + Enterprise 文件商业条款，仍属混合许可。**
+- **getnao/[nao](https://github.com/getnao/nao)** — context-as-code、评测、自托管 UI 与 MCP；11 月 26 日 v0.4.8 增加聊天创建个人 Skill、查询 SQL 回传和看板实际查询，v0.4.9 提供后续修复。**根 Apache-2.0 + Enterprise 文件商业条款，仍属混合许可。**
 - **JetBrains/[databao-agent](https://github.com/JetBrains/databao-agent)** — Context engine/语义层驱动的本地 Python Data Agent，连接 SQL、dbt 与 Vega-Lite。**EAP，不建议生产使用。**
 - **Canner/[WrenAI](https://github.com/Canner/WrenAI)** — 开放上下文层/语义模型驱动问数；wren 0.17 新增 Ossie/OpenMetadata 互操作，10 月 30 日 0.17.1 修复兼容性。**版本与多许可证均按组件核对。**
 - **eosphoros-ai/[DB-GPT](https://github.com/eosphoros-ai/DB-GPT)** — 通用 Agentic AI 数据助手/应用平台；2026-08 发布 v0.8.2。MIT。
@@ -503,7 +530,7 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 
 | 项目 | 类型 | 核心机制 / 用途 | 许可证与状态 |
 |---|---|---|---|
-| [Datus Agent](https://github.com/Datus-ai/Datus-agent) | 完整 Agent | v0.4.4 接入 OntologyAnalyst 与数据源映射，补充执行适配器及工具隔离。 | [Apache-2.0](https://github.com/Datus-ai/Datus-agent/blob/main/LICENSE)；2026-10-28 release |
+| [Datus Agent](https://github.com/Datus-ai/Datus-agent) | 完整 Agent | v0.4.6 通过项目配置或插件定义子 Agent，按任务选择提示词、工具、Skills 和 MCP。 | [Apache-2.0](https://github.com/Datus-ai/Datus-agent/blob/v0.4.6/LICENSE)；2026-11-27 release |
 | [dbt MCP Server](https://github.com/dbt-labs/dbt-mcp) | 工具服务 | v2.10.1 调整 job/run 的 Owner 目标与共享列举策略；授权宿主需处理相应 listing 策略。 | [Apache-2.0](https://github.com/dbt-labs/dbt-mcp/blob/main/LICENSE)；2026-11-03 release |
 | [dbt Agent Skills](https://github.com/dbt-labs/dbt-agent-skills) | 技能包 | 可安装的 dbt 流程知识：先检查真实数据、迭代建模、再测试验证；包含指标建模与技能 A/B 评估材料。 | [Apache-2.0](https://github.com/dbt-labs/dbt-agent-skills/blob/main/LICENSE)；2026 有重要更新 |
 | [ADE-bench](https://github.com/dbt-labs/ade-bench) | 评测环境 | 用真实 dbt 项目、数据库、隔离容器与结果测试评测数据工作；可比较模型、MCP、技能包带来的效果与成本。 | [Apache-2.0](https://github.com/dbt-labs/ade-bench/blob/main/LICENSE)；2026 有重要更新 |

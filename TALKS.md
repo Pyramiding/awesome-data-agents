@@ -2,7 +2,17 @@
 
 [返回总览](README.md) · [项目资料路线](PROJECT_GUIDE.md) · [机器索引](resources.json) · [更新记录](UPDATES.md)
 
-**资料截止：2026-11-21。** 按要解决的问题和已核验的可读材料选择入口。
+**资料截止：2026-11-30。** 按要解决的问题和已核验的可读材料选择入口。
+
+## 11 月 30 日补录的实录、回放与讲义
+
+| 原始日期 | 分享与材料 | 跟做时看什么 |
+|---|---|---|
+| 2026-11-27 · 讲义公开 | [DynUG 会场讲义（挪威语，30 页）](https://www.dynug.no/wp-content/uploads/2026/11/1-Dynug-hostkonferanse-2026-Claude-som-analyseverktoy-i-Fabric.pdf) | 11 月 25 日场次。第 20–24 页展示如何用 Modeling MCP 补语义模型元数据，把数值查询交给预算指标、原因追问交给预算提案原文。 |
+| 2026-10-01 · 场次 | [MotherDuck · 带时间戳实录与回放入口](https://motherduck.com/videos/build-a-data-agent-workshop/) · [官方视频](https://www.youtube.com/watch?v=Z7zt59iJz9g) | 对照 Data Chat Mini 的 MCP 工具白名单、只读连接及图表输出，再看同一后端怎样接入 Slack。 |
+| 2026-09-11 · 场次 | [Manychat · PyData 场次](https://pretalx.com/pydata-amsterdam2026/talk/BANDQK/) · [官方回放](https://www.youtube.com/watch?v=IXmZU7GHFy4) · [团队架构文章](https://medium.com/manychat-engineering/answers-you-can-question-how-we-built-an-analytics-agent-you-can-verify-f34c1bbd6fd4) | 把问答所用口径、SQL 和数据来源连起来看，再看 CI 如何检查过期元数据。 |
+
+已核对讲义全文、文字实录及回放入口。DynUG 讲义也作为 Microsoft 参考实现的配套资料收录。 [讲义发布时间](https://www.dynug.no/wp-json/wp/v2/media/7196)
 
 ## 海外工程分享
 
@@ -27,7 +37,7 @@
 | 日期依据 | 分享 | 可访问材料 | 阅读重点 |
 |---|---|---|---|
 | 2026-11-20 · 视频发布（上海时间） | OpenAI · Data Agent 系列 | [插件概览](https://www.youtube.com/watch?v=KrlfehIapEA) · [团队数据接入](https://www.youtube.com/watch?v=oJIuz3AFfEQ) · [业务问数](https://www.youtube.com/watch?v=JEgTn37Sk50) | 先看管理员控制接入，再看分析人员如何追问和核查来源。工作区接入细节见[官方说明](https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex)。 |
-| 2026-11-20 · 议程公布 | AskTable、阿里云、枢行数据、中国人民大学 · 成都场 | [主办方议程](https://www.asktable.com/zh-CN/blog/2026-11-20/chengdu-enterprise-data-agent-event-2026) | 计划 11 月 27 日举行。按场次查企业级数据分析智能体、AIDBS 与本体协作，目前可读材料为议程。 |
+| 2026-11-20 · 议程公布 | AskTable、阿里云、枢行数据、中国人民大学 · 成都场 | [主办方议程](https://www.asktable.com/zh-CN/blog/2026-11-20/chengdu-enterprise-data-agent-event-2026) | 议程安排在 11 月 27 日。按场次查企业级数据分析智能体、AIDBS 与本体协作，11 月 30 日复查可读材料为议程。 |
 
 三集视频的标题、发布者与日期已通过 OpenAI 官方频道核对，完整播放待核验。
 

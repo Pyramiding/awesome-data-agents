@@ -8,6 +8,15 @@
 
 **2026-11-06 定向复核：** WrenAI、DB-GPT、MCP Toolbox、Data Formulator、Jupyter AI 与 Vanna 六个既有条目补齐固定提交证据、版本和许可证范围。其余项目保持原核验日期；未部署运行这些项目。
 
+## 本轮可跟做的实现
+
+| 项目 | 从哪里开始 | 做完后核对 |
+|---|---|---|
+| AgentSQL v4.22.0 | [固定版本安装](https://github.com/cuipengdba/agentsql/blob/v4.22.0/README.md) → [隔离与撤权设计](https://github.com/cuipengdba/agentsql/blob/v4.22.0/docs/v4.22.0-design.md) | 两个工作空间的授权查询、目录恢复、撤权后的拒绝响应和审计记录 |
+| OpenDataAgent v0.3.0 | [Compose 部署](https://github.com/opendata-lab/opendataagent/blob/v0.3.0/deploy/README.md) → [运行架构](https://github.com/opendata-lab/opendataagent/blob/v0.3.0/docs/handbook/architecture.md) | 单独配置 MySQL 后，用样例工具核对会话事件、沙箱清理和报表附件 |
+| SLayer 2.1.0 | [MCP 接入](https://docs.motley.ai/slayer/getting-started/mcp/) → [时间分组与窗口](https://docs.motley.ai/slayer/concepts/time/) | 同一指标在不同时区的生成 SQL、查询结果与粒度 |
+| Datasette Agent 0.7a1 | [固定版本启动](https://github.com/datasette/datasette-agent/blob/0.7a1/README.md) → [作者演示](https://datasette.io/blog/2026/datasette-agent) | 用 SQLite 样例检查实际查询、访问者权限和图表扩展；该版本为 alpha |
+
 ## 海外项目文档阅读路线
 
 | 要验证的能力 | 阅读顺序 | 建议保留的证据 |
@@ -111,12 +120,12 @@
 
 ### Datus Agent · 完整 Agent
 
-[实现](https://github.com/Datus-ai/Datus-agent) · [OntologyAnalyst 技术资料](https://docs.datus.ai/dev/subagent/ontology_analyst/) · [v0.4.4 更新证据](https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.4) · [许可证 Apache-2.0](https://github.com/Datus-ai/Datus-agent/blob/main/LICENSE)
+[实现](https://github.com/Datus-ai/Datus-agent) · [OntologyAnalyst 技术资料](https://docs.datus.ai/dev/subagent/ontology_analyst/) · [v0.4.6 更新证据](https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6) · [许可证 Apache-2.0](https://github.com/Datus-ai/Datus-agent/blob/v0.4.6/LICENSE)
 
 - **机制：** 按业务域组织 schema、参考 SQL、指标和业务知识，检索后调用数据库/语义工具；修正反馈回流上下文；提供 CLI、Web、API 和 MCP。
 - **适合：** 研究数据工程 Agent 的上下文资产化、领域子 Agent 和指标优先查询。
 - **使用前了解：** 部署时需按所用数据库安装适配器；v0.4.3 移除了旧 gen_metrics/gen_semantic_model 工作流，阅读旧教程时需核对版本。
-- **近期变化（10 月 28 日）：** v0.4.4 补充 OntologyAnalyst 与数据源映射、执行适配器及工具隔离。Agent 等待超时不保证远端查询已经终止，不应据此直接重试写入；dev 技术文档可能领先稳定版本。
+- **近期变化（11 月 27 日）。** v0.4.6 支持配置式子 Agent。先按 finance_review 样例定义工具和数据范围，再分别验收 CLI 调用与父 Agent 调度。dev 文档需与安装版本对照。 [配置说明](https://docs.datus.ai/dev/subagent/configurable_subagent/)
 
 ### dbt MCP Server · 工具服务
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "as_of": "2026-11-25",
+  "as_of": "2026-11-30",
   "timezone": "Asia/Shanghai",
   "scope": "2026-focused Data Agent architectures, public implementations, evaluations, papers, talks, and living documentation",
   "resources": [
@@ -1136,7 +1136,7 @@
     },
     {
       "id": "nao",
-      "date": "2026-11-03",
+      "date": "2026-11-26",
       "date_basis": "released",
       "title": "nao",
       "organization": "getnao",
@@ -1150,14 +1150,14 @@
         "self-hosted",
         "mixed-license"
       ],
-      "summary": "v0.3.32–33 引入实验性 codemode 并移除旧 Python interpreter；语义查询在刷新时重编译并可在图表编辑器修改，补充指标元数据同步、画像分区过滤与 GitHub Enterprise Server 接入，适合跟踪上下文到分析工作区的执行链。",
-      "date_evidence": "GitHub v0.3.32 published_at 为 2026-11-03T08:54:14Z；v0.3.33 为 2026-11-03T11:55:58Z。前者含实验 codemode、移除 Python interpreter 与语义查询刷新，后者含 GitHub Enterprise Server 支持。",
-      "evidence_url": "https://github.com/getnao/nao/releases/tag/v0.3.33",
+      "summary": "v0.4.8 支持从聊天经项目 MCP 创建个人 Skill，ask_nao 返回执行过的 SQL，仪表板可查看实际查询。v0.4.9 提供后续修复。",
+      "date_evidence": "官方 v0.4.8 和 v0.4.9 分别发布于 2026-11-26T09:20:18Z 和 2026-11-26T14:46:56Z。",
+      "evidence_url": "https://github.com/getnao/nao/releases/tag/v0.4.9",
       "license": "Apache-2.0 + commercial (Enterprise-marked files)",
-      "license_url": "https://github.com/getnao/nao/blob/main/LICENSE",
-      "license_note": "2026-11-05 核对根 LICENSE 为 Apache-2.0；LICENSE-ENTERPRISE 仍限制标记 @license Enterprise 的文件，不能将整个仓库概括为纯 Apache-2.0。GitHub API 识别为 NOASSERTION，正文及文件范围优先；archived=false。",
-      "notes": "codemode 明确为 experimental；旧 Python interpreter 已移除，旧执行示例需核对版本。先前 subagents beta 针对 nao cloud，不表示所有自托管安装默认具备；新 release 不改变混合许可边界。",
-      "last_verified": "2026-11-05",
+      "license_url": "https://github.com/getnao/nao/blob/v0.4.8/LICENSE",
+      "license_note": "v0.4.8 固定版本根许可证为 Apache-2.0，Enterprise 标记文件适用另附商业许可。",
+      "notes": "早期 v0.3.x 版本的 codemode 为 experimental，旧 Python interpreter 已移除；按所用版本选择执行示例。",
+      "last_verified": "2026-11-30",
       "release_updates": [
         {
           "version": "v0.3.29",
@@ -1183,6 +1183,32 @@
           "version": "v0.3.33",
           "published_at": "2026-11-03T11:55:58Z",
           "url": "https://github.com/getnao/nao/releases/tag/v0.3.33"
+        },
+        {
+          "version": "v0.4.8",
+          "published_at": "2026-11-26T09:20:18Z",
+          "url": "https://github.com/getnao/nao/releases/tag/v0.4.8"
+        },
+        {
+          "version": "v0.4.9",
+          "published_at": "2026-11-26T14:46:56Z",
+          "url": "https://github.com/getnao/nao/releases/tag/v0.4.9"
+        }
+      ],
+      "technical_material_url": "https://docs.getnao.io/nao-agent/chat/capabilities/tools-mcps-skills",
+      "use_case": "在个人空间从聊天创建 Skill，再比对 ask_nao 回传的 SQL 与看板实际查询。",
+      "caveat": "部署时核对个人 Skill 的作用域、调用者权限和 Enterprise 文件范围。",
+      "reading_path": [
+        {
+          "title": "nao Quickstart",
+          "url": "https://docs.getnao.io/nao-agent/quickstart",
+          "focus": "初始化项目并保留一次可复核的 SQL 轨迹。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "Enterprise 商业许可范围",
+          "url": "https://github.com/getnao/nao/blob/v0.4.8/LICENSE-ENTERPRISE"
         }
       ]
     },
@@ -2470,7 +2496,7 @@
     },
     {
       "id": "datus-agent",
-      "date": "2026-10-28",
+      "date": "2026-11-27",
       "date_basis": "released",
       "title": "Datus Agent",
       "organization": "Datus AI",
@@ -2485,23 +2511,40 @@
         "lineage",
         "mcp"
       ],
-      "summary": "v0.4.4 将本体问答、语义模型和数据源映射接入 OntologyAnalyst，补充 Athena/HANA 等执行适配器；同时改进长目录初始化、指标解释、同步 MCP 工具隔离和数据库超时，适合研究语义与执行边界。",
-      "date_evidence": "GitHub Release v0.4.4 published_at 2026-10-28T14:22:18Z。发布说明列出 OntologyAnalyst、Athena/HANA 适配器、长目录初始化与 bounded executor 等实质变更。",
-      "evidence_url": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.4",
+      "summary": "v0.4.6 允许项目配置或插件定义可运行的子 Agent，按任务组合提示词、工具、Skills 和 MCP，并为每个子 Agent 指定数据及文件访问范围。",
+      "date_evidence": "官方 v0.4.6 发布页标注 2026-11-27T09:51:56Z，示例 finance_review 展示配置、CLI 调用和父 Agent 调度。",
+      "evidence_url": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6",
       "license": "Apache-2.0",
-      "license_url": "https://github.com/Datus-ai/Datus-agent/blob/main/LICENSE",
+      "license_url": "https://github.com/Datus-ai/Datus-agent/blob/v0.4.6/LICENSE",
       "mechanism": "按业务域组织 schema、参考 SQL、指标和业务知识，检索后调用数据库/语义工具；修正反馈回流上下文；提供 CLI、Web、API 和 MCP。",
-      "use_case": "适合研究数据工程 Agent 的上下文资产化、领域子 Agent 和指标优先查询。",
-      "caveat": "数据库能力依赖所安装适配器与 Dosi build；Agent 的 300 秒等待上限不证明远端查询已经终止，不能据此自动安全重试写入。v0.4.3 移除的旧语义工作流仍需与旧教程区分。",
-      "technical_material_url": "https://docs.datus.ai/dev/subagent/ontology_analyst/",
-      "license_note": "2026-11-02 已核对 LICENSE 正文为 Apache License Version 2.0；GitHub API 仍识别为 NOASSERTION；archived=false。",
+      "use_case": "照 finance_review 定义一组 SQL 与 schema 工具，分别验收命令行调用、父 Agent 调度和数据范围。",
+      "caveat": "按安装包及数据库适配器核对可用工具；dev 文档可能先于已安装版本。执行超时后应确认远端查询状态，再决定是否重试。",
+      "technical_material_url": "https://docs.datus.ai/dev/subagent/configurable_subagent/",
+      "license_note": "已在 v0.4.6 固定版本核对 Apache License 2.0 正文。",
       "component_type": "agent",
-      "last_verified": "2026-11-02",
+      "last_verified": "2026-11-30",
       "release_updates": [
         {
           "version": "v0.4.4",
           "published_at": "2026-10-28T14:22:18Z",
           "url": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.4"
+        },
+        {
+          "version": "v0.4.6",
+          "published_at": "2026-11-27T09:51:56Z",
+          "url": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6"
+        }
+      ],
+      "reading_path": [
+        {
+          "title": "Datus Quickstart",
+          "url": "https://docs.datus.ai/latest/getting_started/Quickstart/",
+          "focus": "启动 CLI 并接入样例库。"
+        },
+        {
+          "title": "OntologyAnalyst",
+          "url": "https://docs.datus.ai/dev/subagent/ontology_analyst/",
+          "focus": "对照指标上下文与本体问答配置。"
         }
       ]
     },
@@ -4275,13 +4318,13 @@
         "agenda"
       ],
       "material_review": {
-        "checked_on": "2026-11-21",
+        "checked_on": "2026-11-30",
         "status": "官方议程",
-        "note": "已核对主办单位、场次与讲者。活动尚待举行，当前可读材料为议程。"
+        "note": "核对了 11 月 27 日成都场的主办方场次及讲者。当前可读材料为议程。"
       },
       "evidence_url": "https://www.asktable.com/zh-CN/blog/2026-11-20/chengdu-enterprise-data-agent-event-2026",
       "added_on": "2026-11-21",
-      "last_verified": "2026-11-21"
+      "last_verified": "2026-11-30"
     },
     {
       "id": "openai-data-agent-in-chatgpt-video-series",
@@ -5485,9 +5528,410 @@
       "evidence_url": "https://arxiv.org/abs/2611.29009",
       "added_on": "2026-11-25",
       "last_verified": "2026-11-25"
+    },
+    {
+      "id": "dataworks-emr-spark-paimon-image-search",
+      "date": "2026-11-30",
+      "date_basis": "published",
+      "title": "DataWorks Data Agent实践：构建 EMR Serverless Spark 智驾图片理解工作流",
+      "organization": "向翠 · 阿里云开发者社区",
+      "url": "https://developer.aliyun.com/article/1791753",
+      "section": "architecture",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "workflow",
+        "data-engineering",
+        "multimodal",
+        "human-in-the-loop",
+        "verification"
+      ],
+      "summary": "用十个 Spark SQL 节点串起 OSS 图片探查、Embedding、Paimon 建索引与检索。以路径、大小和修改时间识别变更，借助 B-tree、Lumina 和 vector_search 验证点查与向量检索。",
+      "date_evidence": "阿里云开发者社区原文标注 2026-11-30。",
+      "use_case": "按作者的五张样例图重走方案确认、任务部署与结果验收，再更换一个文件检查增量重算。",
+      "caveat": "作者给出教程环境中的样例结果。接入实际数据前应核对引擎版本、OSS 权限、模型可用性与刷新行为。",
+      "evidence_url": "https://developer.aliyun.com/article/1791753",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "agentsql-governed-data-agent",
+      "date": "2026-11-30",
+      "date_basis": "released",
+      "title": "AgentSQL",
+      "organization": "AgentSQL · cuipengdba",
+      "url": "https://agentsql.cn/",
+      "section": "open-source",
+      "language": "zh",
+      "status": "active-project",
+      "tags": [
+        "sql",
+        "governance",
+        "mcp",
+        "identity",
+        "audit"
+      ],
+      "summary": "独立问数 Agent 与 MCP 网关共用身份、查询约束、脱敏和审计。v4.22.0 分隔各工作空间目录，并给出本地 Qwen 与 PostgreSQL 的授权问数、目录中断恢复及撤权验收。",
+      "date_evidence": "官方 v4.22.0 发布页标注 2026-11-30T05:57:13Z（上海时间 13:57）。",
+      "evidence_url": "https://github.com/cuipengdba/agentsql/releases/tag/v4.22.0",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/cuipengdba/agentsql/blob/v4.22.0/LICENSE",
+      "technical_material_url": "https://github.com/cuipengdba/agentsql/blob/v4.22.0/docs/v4.22.0-design.md",
+      "component_type": "agent",
+      "use_case": "用样例库设置两个工作空间与不同用户，跑一次已授权查询，再撤权核对拒绝与审计。",
+      "caveat": "验收结果来自发布者，公网演示使用合成数据。官网快速开始目前展示 v4.21.0，部署时以固定版本文档为准。",
+      "reading_path": [
+        {
+          "title": "v4.22.0 安装说明",
+          "url": "https://github.com/cuipengdba/agentsql/blob/v4.22.0/README.md",
+          "focus": "对齐安装包版本，再设置访问范围、脱敏和审计。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "opendataagent-pi-sandbox-implementation",
+      "date": "2026-11-28",
+      "date_basis": "released",
+      "title": "OpenDataAgent",
+      "organization": "opendata-lab",
+      "url": "https://github.com/opendata-lab/opendataagent",
+      "section": "open-source",
+      "language": "zh",
+      "status": "active-project",
+      "tags": [
+        "sandbox",
+        "mcp",
+        "workflow",
+        "trace",
+        "visualization"
+      ],
+      "summary": "FastAPI 协调 Pi Agent 按执行段运行，把状态和事件持久化并用 SSE 回传。工具运行在隔离沙箱，报表与附件留在工作空间，可接数据工具和嵌入式聊天入口。",
+      "date_evidence": "官方 v0.3.0 发布页标注 2026-11-28T03:06:09Z（上海时间 11:06）。",
+      "evidence_url": "https://github.com/opendata-lab/opendataagent/releases/tag/v0.3.0",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/opendata-lab/opendataagent/blob/v0.3.0/LICENSE",
+      "technical_material_url": "https://github.com/opendata-lab/opendataagent/blob/v0.3.0/docs/handbook/architecture.md",
+      "component_type": "agent",
+      "use_case": "按 Compose 文档接一个样例数据工具，对照会话暂停恢复、SSE 事件与分析产物落盘。",
+      "caveat": "部署需要另备 MySQL，并配置模型与数据服务。MCP 请求的身份头用于审计，数据权限由实际服务和凭据约束。",
+      "reading_path": [
+        {
+          "title": "v0.3.0 Compose 部署",
+          "url": "https://github.com/opendata-lab/opendataagent/blob/v0.3.0/deploy/README.md",
+          "focus": "准备独立 MySQL，再配置后端、模型和样例数据工具。"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "taobao-live-superdata-semantic-dsl",
+      "date": "2026-11-27",
+      "date_basis": "published",
+      "title": "AI 时代的数据研发：Semantic（语义层）带来的工业革命",
+      "organization": "淘天直播技术团队 · 盈科",
+      "url": "https://www.woshipm.com/ai/6501539.html",
+      "section": "architecture",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "semantic-layer",
+        "text-to-sql",
+        "governance",
+        "retrieval",
+        "data-engineering"
+      ],
+      "summary": "淘天直播把口径匹配交给语义资产，将指标维度与过滤条件转为 DSL，再由 DSL2SQL 和只读执行器完成取数。数据资产、语义资产和查询各有专门 Agent，业务域工作区承接不同用户的查询。",
+      "date_evidence": "授权发布页标注 2026-11-27，正文署名盈科，来源为大淘宝技术。",
+      "use_case": "挑一个跨直播业务域的长尾问题，检查路由、指标与维度绑定、生成 SQL，以及无命中反馈能否回到资产治理。",
+      "caveat": "正文给出架构和迭代实践。低分与零命中检索仍需治理，团队数据与部署口径需结合其场景理解。",
+      "evidence_url": "https://www.woshipm.com/ai/6501539.html",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sandscale-sandboxed-sql-data-agent",
+      "date": "2026-11-27",
+      "date_basis": "published",
+      "title": "Use case: a text-to-SQL agent that queries a read-only copy in a sandbox",
+      "organization": "Sandscale",
+      "url": "https://sandscale.dev/blog/use-case-text-to-sql-agent-on-a-sandboxed-copy",
+      "section": "architecture",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "text-to-sql",
+        "sandbox",
+        "execution",
+        "governance",
+        "cost-control"
+      ],
+      "summary": "TypeScript 示例先筛选并脱敏数据，再把 SQLite 副本放入短生命周期沙箱。Agent 在无网络的环境里查询，只读连接、时间上限和行数限制约束执行。",
+      "date_evidence": "Sandscale 原文标注 2026-11-27。",
+      "use_case": "以同一问数样本检查导出字段、只读约束、结果上限和沙箱销毁后的数据留存。",
+      "caveat": "作者说明了类型检查和 SQLite 执行器的测试范围。完整接入依赖实际沙箱服务及模型，按环境验收。",
+      "evidence_url": "https://sandscale.dev/blog/use-case-text-to-sql-agent-on-a-sandboxed-copy",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "motley-slayer-governed-query-compiler",
+      "date": "2026-11-27",
+      "date_basis": "released",
+      "title": "SLayer",
+      "organization": "Motley",
+      "url": "https://docs.motley.ai/slayer/",
+      "section": "open-source",
+      "language": "en",
+      "status": "active-project",
+      "tags": [
+        "semantic-layer",
+        "mcp",
+        "sql",
+        "metrics",
+        "governance"
+      ],
+      "summary": "把指标、维度与过滤条件编译成数据仓库 SQL，向 Agent 提供稳定的语义查询接口。v2.1.0 补充时区、日内时间、标准时间窗口及本体元数据。",
+      "date_evidence": "项目 v2.1.0 发布页标注 2026-11-27，同日有对应 PyPI 包。",
+      "evidence_url": "https://github.com/MotleyAI/slayer/releases/tag/v2.1.0",
+      "license": "MIT",
+      "license_url": "https://github.com/MotleyAI/slayer/blob/v2.1.0/LICENSE",
+      "technical_material_url": "https://docs.motley.ai/slayer/getting-started/mcp/",
+      "component_type": "semantic-layer",
+      "use_case": "用固定样例比较同一指标在两个时区和两个窗口里的 SQL 及结果，再核对数据集校验。",
+      "caveat": "SLayer 提供语义查询和 MCP 接口。模型的规划、工具授权与结果校验需要接入方配置。",
+      "related_materials": [
+        {
+          "title": "时间分组与窗口",
+          "url": "https://docs.motley.ai/slayer/concepts/time/"
+        },
+        {
+          "title": "固定版本发布包",
+          "url": "https://pypi.org/project/motley-slayer/2.1.0/"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "microsoft-fabric-copilot-dax-agent-reference",
+      "date": "2026-11-26",
+      "date_basis": "updated",
+      "title": "Copilot Studio analytics agent over a Microsoft Fabric semantic model",
+      "organization": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/power-platform/architecture/key-concepts/copilot-studio-fabric/copilot-studio-fabric-analytics-agent",
+      "section": "living-doc",
+      "language": "en",
+      "status": "living-doc",
+      "tags": [
+        "semantic-layer",
+        "dax",
+        "governance",
+        "workflow",
+        "verification"
+      ],
+      "summary": "用 Fabric 语义模型的度量、表结构和参考 DAX 构造查询 Skill，经 Power BI 连接器运行查询。执行错误回到 Agent 修正，示例另外校验查询和结果。",
+      "date_evidence": "Microsoft Learn 源页 ms.date 为 2026-11-26，更新记录为 2026-11-26T19:05:00Z。保留官方文档日期。",
+      "use_case": "取一条已知度量和一条失败 DAX，核查技能读到的模式、连接身份、修正前后查询及结果。",
+      "caveat": "方案依赖实际 Fabric 工作区、Power BI 权限和 Copilot Studio 环境。以部署时的身份和语义模型测试。",
+      "related_materials": [
+        {
+          "title": "DynUG 公开预算分析讲义（挪威语，30 页）",
+          "url": "https://www.dynug.no/wp-content/uploads/2026/11/1-Dynug-hostkonferanse-2026-Claude-som-analyseverktoy-i-Fabric.pdf",
+          "date": "2026-11-27"
+        }
+      ],
+      "evidence_url": "https://learn.microsoft.com/en-us/power-platform/architecture/key-concepts/copilot-studio-fabric/copilot-studio-fabric-analytics-agent",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "datasette-agent-sqlite-plugin",
+      "date": "2026-11-24",
+      "date_basis": "released",
+      "title": "Datasette Agent",
+      "organization": "Datasette",
+      "url": "https://agent.datasette.io/",
+      "section": "open-source",
+      "language": "en",
+      "status": "early",
+      "tags": [
+        "sqlite",
+        "sql",
+        "plugins",
+        "analytics",
+        "visualization"
+      ],
+      "summary": "在 Datasette 里用对话探索 SQLite 数据库，模型通过 SQL 工具检索表和回答问题。Datasette 插件可扩展工具及图表，查询保存等能力走 Datasette 权限和确认流程。",
+      "date_evidence": "维护者发布日志与 PyPI 均记录 0.7a1 于 2026-11-24 发布。",
+      "evidence_url": "https://simonwillison.net/2026/Nov/24/datasette-agent/",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/datasette/datasette-agent/blob/0.7a1/LICENSE",
+      "technical_material_url": "https://github.com/datasette/datasette-agent/blob/0.7a1/README.md",
+      "component_type": "agent",
+      "use_case": "在空白 SQLite 样本库中检查数据库访问、SQL 问答以及给插件加入图表工具后的路由。",
+      "caveat": "0.7a1 是 alpha 版本。启用保存或写入工具时，应针对实际角色核对权限与批准流程。",
+      "related_materials": [
+        {
+          "title": "Datasette 团队的安装与演示",
+          "url": "https://datasette.io/blog/2026/datasette-agent"
+        }
+      ],
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "amap-data-agent-trustworthy-decisions",
+      "date": "2026-11-24",
+      "date_basis": "published",
+      "title": "高德 Data Agent 实践：从业务问题到可信数据（上篇）",
+      "organization": "高德 · 阿里技术",
+      "url": "https://xie.infoq.cn/article/dfe92bf4f44cceed343cbf593",
+      "section": "architecture",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "analytics",
+        "context",
+        "verification",
+        "evidence",
+        "governance"
+      ],
+      "summary": "郭人豪分两篇讲解如何澄清业务问题、校验查询，再做异动识别和因子贡献拆解。解读阶段借助外部事件补证据，证据不足时保留待核对假设。",
+      "date_evidence": "阿里技术帐号发表的上下篇均标注 2026-11-24。",
+      "use_case": "拿一条业务问题画出澄清、取数、校验、解释和人审的顺序，标出每一步可以留存的证据。",
+      "caveat": "文章是团队实践复盘，按案例理解其规则及校验结果。",
+      "related_materials": [
+        {
+          "title": "下篇 · 从数字到业务决策",
+          "url": "https://xie.infoq.cn/article/222ab4d72dea41c8942704bac",
+          "date": "2026-11-24"
+        }
+      ],
+      "evidence_url": "https://xie.infoq.cn/article/dfe92bf4f44cceed343cbf593",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "motherduck-data-agent-60-minute-workshop",
+      "date": "2026-10-01",
+      "date_basis": "event",
+      "title": "Virtual Workshop: Build a Data Agent in 60 Minutes",
+      "organization": "MotherDuck · Jacob Matson",
+      "url": "https://motherduck.com/videos/build-a-data-agent-workshop/",
+      "section": "talk",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "mcp",
+        "sql",
+        "sandbox",
+        "visualization",
+        "trace"
+      ],
+      "summary": "逐步拆解 Data Chat Mini 的 MCP 工具白名单、只读连接、调用轮次上限和图表 JSON 约束。用 NBA 数据演示网页问数，最后把同一后端接入 Slack。",
+      "date_evidence": "MotherDuck 官方视频页标注 Oct 1, 2026，包含约 52 分钟的带时间戳实录。",
+      "material_type": [
+        "transcript",
+        "video-page",
+        "code"
+      ],
+      "material_review": {
+        "checked_on": "2026-11-30",
+        "status": "完整文字实录与官方回放入口",
+        "note": "核对了官方页索引中的带时间戳文字实录、配套代码和官方视频元数据。实录页直连一度返回 502，可使用独立视频入口。"
+      },
+      "use_case": "复用同一套数据工具，分别在网页和消息端验证工具白名单、查询与图表输出。",
+      "caveat": "演示默认关闭查询日志。要以它为起点上线，需打开审计并核对每个使用者的访问范围。",
+      "technical_material_url": "https://github.com/motherduckdb/labs/tree/main/projects/data-chat-mini",
+      "evidence_url": "https://motherduck.com/videos/build-a-data-agent-workshop/",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "related_materials": [
+        {
+          "title": "MotherDuck 官方视频",
+          "url": "https://www.youtube.com/watch?v=Z7zt59iJz9g"
+        }
+      ]
+    },
+    {
+      "id": "pydata-manychat-verifiable-analytics-agent",
+      "date": "2026-09-11",
+      "date_basis": "event",
+      "title": "Answers you can question: building a verifiable AI analytics agent",
+      "organization": "Manychat / PyData Amsterdam · Alex Litvinov",
+      "url": "https://pretalx.com/pydata-amsterdam2026/talk/BANDQK/",
+      "section": "talk",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "semantic-layer",
+        "snowflake",
+        "evidence",
+        "context-as-code",
+        "verification"
+      ],
+      "summary": "Manychat 用 Claude Code 命令组织澄清、路由和查询，将受控 Snowflake 视图、业务说明及自动生成的 YAML 元数据接进流程。CI 核对 SQL 指纹，避免陈旧元数据悄悄进到回答。",
+      "date_evidence": "PyData Amsterdam 官方日程标注 2026-09-11 14:55（阿姆斯特丹当地时间）。",
+      "material_type": [
+        "video-page"
+      ],
+      "material_review": {
+        "checked_on": "2026-11-30",
+        "status": "官方场次、视频入口与配套架构文章",
+        "note": "核对了 PyData 场次与官方频道视频元数据，配套架构文章可读，完整播放待核验。"
+      },
+      "use_case": "用同一个口径问题核对查询证据，再修改底层视图，观察元数据更新怎样进入代码审查。",
+      "related_materials": [
+        {
+          "title": "PyData 官方回放",
+          "url": "https://www.youtube.com/watch?v=IXmZU7GHFy4"
+        },
+        {
+          "title": "Manychat 的配套工程文章",
+          "url": "https://medium.com/manychat-engineering/answers-you-can-question-how-we-built-an-analytics-agent-you-can-verify-f34c1bbd6fd4"
+        }
+      ],
+      "evidence_url": "https://pretalx.com/pydata-amsterdam2026/talk/BANDQK/",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-implementation-and-hands-on",
+      "kind": "incremental",
+      "as_of": "2026-11-30",
+      "window_start": "2026-11-25",
+      "previous_as_of": "2026-11-25",
+      "base_commit": "f3f7e1e09a3805d9f7458513e964f2cc1931b312",
+      "previous_total": 224,
+      "added_total": 11,
+      "updated_total": 2,
+      "added_ids": [
+        "dataworks-emr-spark-paimon-image-search",
+        "agentsql-governed-data-agent",
+        "opendataagent-pi-sandbox-implementation",
+        "taobao-live-superdata-semantic-dsl",
+        "sandscale-sandboxed-sql-data-agent",
+        "motley-slayer-governed-query-compiler",
+        "microsoft-fabric-copilot-dax-agent-reference",
+        "datasette-agent-sqlite-plugin",
+        "amap-data-agent-trustworthy-decisions",
+        "motherduck-data-agent-60-minute-workshop",
+        "pydata-manychat-verifiable-analytics-agent"
+      ],
+      "updated_ids": [
+        "datus-agent",
+        "nao"
+      ],
+      "agenda_reviewed_ids": [
+        "asktable-chengdu-enterprise-data-agent-agenda"
+      ],
+      "review_note": "接续 11 月 25 日资料快照，新增 7 条窗口内发布的资料，补录 4 条较早的工程分享、实录和项目。更新 Datus Agent、nao 两张项目卡，复查成都活动议程。挪威语讲义附于 Microsoft 条目，随配套资料收录。"
+    },
     {
       "id": "2026-11-25-engineering-and-project-docs",
       "kind": "incremental",
