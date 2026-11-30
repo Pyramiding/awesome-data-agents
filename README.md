@@ -6,7 +6,7 @@
 
 A source-checked guide to AI data agents: architectures, implementations, semantic layers, benchmarks and production practices. Chinese notes, original-language sources.
 
-**326 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `97` 研究 · `35` 持续文档 · `25` 评测
+**337 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `108` 研究 · `35` 持续文档 · `25` 评测
 
 **资料截止：2026-11-30（Asia/Shanghai）** · [学术会议论文](#学术会议论文) · [论文与复现材料](#附代码与数据的论文) · [海外工程案例与项目文档](#海外工程案例与项目文档) · [国内专题](#国内工程案例与项目文档) · [增量更新记录](UPDATES.md)
 
@@ -574,9 +574,31 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 
 ### 学术会议论文
 
+#### CIDR EDBT DASFAA 论文
+
+补录 **11 篇**，含 CIDR 2026 4 篇、EDBT 2026 5 篇、DASFAA 2026 与 2025 各 1 篇。可从评测集标注、数据发现与整合、候选 SQL 验证三个环节读起。 [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library)
+
+| 会议与轨道 | 论文 | 工程阅读重点 | 代码、数据与复现说明 |
+|---|---|---|---|
+| CIDR 2026 · 会议论文 | [Text-to-SQL Benchmarks are Broken](https://vldb.org/cidrdb/papers/2026/p5-jin.pdf) | 用执行证据区分 SQL 生成错误、金标错误和问题歧义。 | [扩展版作者代码与运行说明](https://github.com/uiuc-kang-lab/text_to_sql_benchmarks/blob/fe766045c55b6875a43b30e9ac7683df5582f8cf/README.md) · [扩展版改标数据](https://github.com/uiuc-kang-lab/text_to_sql_benchmarks/tree/fe766045c55b6875a43b30e9ac7683df5582f8cf/data) · [公开 SQL 预测包](https://drive.google.com/file/d/1lhWvaI15UnAa7Mjs1dtKiBEfLRzJJpEz/view?usp=sharing) |
+| CIDR 2026 · 会议论文 | [BenchPress](https://www.vldb.org/cidrdb/papers/2026/p16-wenz.pdf) | 搭建从已有查询采样到人工确认的评测集生产流程。 | [作者代码与启动说明](https://github.com/fabian-wenz/enterprise-txt2sql/blob/59c935389aee53ab37ca9d842312755046458358/README.md) · [FIBEN 样例数据](https://github.com/fabian-wenz/enterprise-txt2sql/tree/59c935389aee53ab37ca9d842312755046458358/data/fiben) · [随附查询样例](https://github.com/fabian-wenz/enterprise-txt2sql/tree/59c935389aee53ab37ca9d842312755046458358/website/data) |
+| CIDR 2026 · 会议论文 | [The Pneuma Project](https://www.vldb.org/cidrdb/papers/2026/p31-balaka.pdf) | 把目标表结构当作数据发现和整合的约束，并核查每一步的证据。 | [作者实现与 Docker Compose](https://github.com/TheDataStation/pneuma-seeker/tree/c9cb2cd9120745c709dd1b7d8e16c94100214289) · [运行笔记本](https://github.com/TheDataStation/pneuma-seeker/blob/c9cb2cd9120745c709dd1b7d8e16c94100214289/quick_start.ipynb) · [KramaBench 数据](https://huggingface.co/datasets/eugenie-y/KramaBench) |
+| CIDR 2026 · 会议论文 | [BridgeScope](https://www.cidrdb.org/cidr2026/papers/p4-weng.pdf) | 看数据库工具接口如何复用计划、检查权限和优化数据访问。 | [作者代码与运行说明](https://github.com/duoyw/bridgescope/blob/5846550dd2e8ee8cfe2789f017e0926f538828de/README.md#-run-the-code) · [数据库实验备份](https://github.com/duoyw/bridgescope/releases/download/db/backup_db.zip) · [测试脚本与基准目录](https://github.com/duoyw/bridgescope/tree/5846550dd2e8ee8cfe2789f017e0926f538828de/benchmark) |
+| EDBT 2026 · Short Paper | [Reliable End-to-End Text-to-SQL Generation](https://www.openproceedings.org/2026/conf/edbt/paper-177.pdf) | 将候选 SQL 按结果分组，用执行熵估计查询可靠性。 | [作者代码与运行笔记本](https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/run.ipynb) · [BIRD 开发集](https://huggingface.co/datasets/birdsql/bird_sql_dev_20251106) · [Spider 数据](https://yale-lily.github.io/spider) |
+| EDBT 2026 · Research | [Diverse Unionable Tuple Search](https://www.openproceedings.org/2026/conf/edbt/paper-50.pdf) | 从数据湖召回可纵向合并的元组，优先保留能补充新信息的行。 | [作者代码与复现实验](https://github.com/northeastern-datalab/dust/blob/6bab789a9e61518d45bdd10d8ee1886e240e7ee8/README.md#reproducibility) · [SANTOS 数据](https://zenodo.org/records/7758091) · [UGEN-V1 数据入口](https://github.com/northeastern-datalab/gen/tree/bbac21bb307221039450d9af56727ed3bd8b6b34) |
+| EDBT 2026 · Short Paper | [Fuzzy Integration of Data Lake Tables](https://www.openproceedings.org/2026/conf/edbt/paper-48.pdf) | 让多表整合保留缩写、别名和近似值对应的记录。 | [作者代码与复现实验](https://github.com/northeastern-datalab/fuzzy_fd/blob/8f60a0cb31046df17b519b9c092f3942e858e82c/README.md#reproducibility) · [Auto-Join 公开基准](https://github.com/Yeye-He/Auto-Join) · [下游实体匹配笔记本](https://github.com/northeastern-datalab/fuzzy_fd/blob/8f60a0cb31046df17b519b9c092f3942e858e82c/entity_matching/entity_matching.ipynb) |
+| EDBT 2026 · Industrial & Applications | [Automating Efficient Data Collection](https://www.openproceedings.org/2026/conf/edbt/paper-285.pdf) | 从自然语言要求起草结构化数据集，再补齐缺失字段并保留日志。 | [作者插件与安装说明](https://github.com/guy-dar/sent2model/blob/ce7d5e1d4e2f3adfaad2044ad19c8d85a20ddb4d/README.md#local-installation) · [Wikidata 数据入口](https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/Wikidata_Query_Help) |
+| EDBT 2026 · Experiments & Analyses | [Benchmarking LLMs for Knowledge Graph Validation](https://openproceedings.org/2026/conf/edbt/paper-187.pdf) | 用有标签的知识图谱断言测试 Agent 的证据检索和核验步骤。 | [作者代码与 Quick Start](https://github.com/FactCheck-AI/FactCheck/blob/b2139420ebc1ab112dacb14ee0fbaa4468152737/README.md#-quick-start) · [论文评测数据](https://github.com/FactCheck-AI/FactCheck/tree/b2139420ebc1ab112dacb14ee0fbaa4468152737/dataset) · [作者的 RAG 数据入口](https://github.com/FactCheck-AI/FactCheck/tree/b2139420ebc1ab112dacb14ee0fbaa4468152737/rag_dataset) |
+| DASFAA 2026 · Research | [HIPPO](https://link.springer.com/chapter/10.1007/978-981-92-0372-7_13) · [作者开放稿](https://arxiv.org/abs/2502.17315) | 比较同一张表用文本和图片输入时，问答与事实核验的差异。 | [固定代码、权重与运行说明](https://github.com/NEUIR/HIPPO/blob/9081ca8e9f9057d3c8ee83c7577999bdcd3b804e/README.md#reproduce) · [MMTab 数据](https://huggingface.co/datasets/SpursgoZmy/MMTab) · [作者发布的 DPO 偏好数据](https://huggingface.co/datasets/HaolanWang/HIPPO) |
+| DASFAA 2025 | [PET-SQL](https://link.springer.com/chapter/10.1007/978-981-95-3830-0_13) · [作者开放稿与工件入口](https://bonaldli.github.io/publication/petsql/) | 拆解两轮生成、模式缩减和跨模型一致性，并用 Spider 执行评测。 | [作者代码与 Docker 说明](https://github.com/zhshLii/PETSQL/blob/3d73b36ab42525e593c4d70edb74987eac741744/readme.md#run) · [Spider 数据](https://yale-lily.github.io/spider) |
+
+**复现范围** BenchPress 提供查询样例，完整 Beaver 企业数据未公开。标注纠错的公开工件对应后续 VLDB 扩展版，Spider 2.0-Snow 需要访问 Snowflake。Sentence-to-Model 提供可试跑的数据采集流程，精确重跑论文的主动学习对比仍需重建数据快照。
+
+EDBT 的两篇论文沿用首期卷期日期 2025-06-26，PET-SQL 归属 DASFAA 2025，正式论文于 2026-01-02 上线。
+
 #### NAACL EACL COLING 论文
 
-补录 **15 篇**，覆盖 EACL 2026，以及 NAACL 和 COLING 最近已公开的 2025 届。各条沿用 ACL Anthology 的发表月份，作者文档另列代码版本、数据与运行条件。 [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library)
+补录 **15 篇**，覆盖 EACL 2026，以及 NAACL 和 COLING 最近已公开的 2025 届。各条沿用 ACL Anthology 的发表月份，作者文档另列代码版本、数据与运行条件。 [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/009b595d942370c0ac0649860fc4607b7e513d76#naacl-eacl-coling-论文)
 
 | 会议与轨道 | 论文 | 工程阅读重点 | 代码、数据与复现说明 |
 |---|---|---|---|

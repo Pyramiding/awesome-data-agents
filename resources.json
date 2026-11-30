@@ -9641,9 +9641,524 @@
       "status": "published",
       "added_on": "2026-11-30",
       "last_verified": "2026-11-30"
+    },
+    {
+      "id": "cidr-2026-text-to-sql-annotation-errors",
+      "title": "Text-to-SQL Benchmarks are Broken: An In-Depth Analysis of Annotation Errors",
+      "organization": "CIDR 2026 · 会议论文",
+      "url": "https://vldb.org/cidrdb/papers/2026/p5-jin.pdf",
+      "tags": [
+        "text-to-sql",
+        "benchmark",
+        "evaluation",
+        "sql"
+      ],
+      "summary": "论文分析 BIRD Mini-Dev 和 Spider 2.0-Snow 的标注问题，并探讨怎样用可执行查询和人工复核检查基准。",
+      "use_case": "排查 SQL Agent 在执行准确率上掉分的样例，判断该修生成逻辑还是先复核金标。",
+      "caveat": "作者维护的公开工件对应后续 VLDB 扩展版。重跑 SAR-Agent 需要模型 API，执行 Spider 2.0-Snow 还需 Snowflake 访问权限。",
+      "reading_path": [
+        {
+          "title": "扩展版作者代码与运行说明",
+          "url": "https://github.com/uiuc-kang-lab/text_to_sql_benchmarks/blob/fe766045c55b6875a43b30e9ac7683df5582f8cf/README.md",
+          "focus": "先看数据准备和 SAR-Agent 的运行命令，再区分代码是核验标注还是重新评测预测结果。"
+        },
+        {
+          "title": "扩展版改标数据",
+          "url": "https://github.com/uiuc-kang-lab/text_to_sql_benchmarks/tree/fe766045c55b6875a43b30e9ac7683df5582f8cf/data",
+          "focus": "对照原始与修正标注，阅读扩展版数据的不同口径。"
+        },
+        {
+          "title": "公开 SQL 预测包",
+          "url": "https://drive.google.com/file/d/1lhWvaI15UnAa7Mjs1dtKiBEfLRzJJpEz/view?usp=sharing",
+          "focus": "将已生成的 SQL 与相应金标交给作者评测脚本，核查调整前后的执行分数。"
+        }
+      ],
+      "date": "2026-01-19",
+      "date_basis": "event",
+      "evidence_url": "https://www.cidrdb.org/cidr2026/program.html",
+      "date_evidence": "CIDR 2026 官方日程列出本场报告，会议报告日期为 2026-01-19。",
+      "related_materials": [
+        {
+          "title": "官方报告讲稿（扩展版题名）",
+          "url": "https://www.cidrdb.org/cidr2026/slides/Kang-16.pdf"
+        }
+      ],
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "cidr-2026-benchpress",
+      "title": "BenchPress: A Human-in-the-Loop Annotation System for Rapid Text-to-SQL Benchmark Curation",
+      "organization": "CIDR 2026 · 会议论文",
+      "url": "https://www.vldb.org/cidrdb/papers/2026/p16-wenz.pdf",
+      "tags": [
+        "text-to-sql",
+        "benchmark",
+        "annotation",
+        "human-in-the-loop"
+      ],
+      "summary": "把 SQL 查询转成待审的问题和参考答案，通过人工审核保留业务含义、纠正歧义，并形成可用于评测的问答对。",
+      "use_case": "为内部数据 Agent 的真实业务查询建立可审核、可维护的评测集。",
+      "caveat": "代码和查询样例公开。完整 Beaver 企业基准与表数据未公开，运行标注服务需要兼容的模型 API。",
+      "reading_path": [
+        {
+          "title": "作者代码与启动说明",
+          "url": "https://github.com/fabian-wenz/enterprise-txt2sql/blob/59c935389aee53ab37ca9d842312755046458358/README.md",
+          "focus": "安装依赖后运行 python website/app.py，打开标注界面并设置模型。"
+        },
+        {
+          "title": "FIBEN 样例数据",
+          "url": "https://github.com/fabian-wenz/enterprise-txt2sql/tree/59c935389aee53ab37ca9d842312755046458358/data/fiben",
+          "focus": "使用仓库随附的样例检查表结构、SQL 输入和审核流程。"
+        },
+        {
+          "title": "随附查询样例",
+          "url": "https://github.com/fabian-wenz/enterprise-txt2sql/tree/59c935389aee53ab37ca9d842312755046458358/website/data",
+          "focus": "查看随标注界面提供的查询样例。"
+        }
+      ],
+      "date": "2026-01-19",
+      "date_basis": "event",
+      "evidence_url": "https://www.cidrdb.org/cidr2026/program.html",
+      "date_evidence": "CIDR 2026 官方日程列出本场报告，会议报告日期为 2026-01-19。",
+      "related_materials": [
+        {
+          "title": "官方报告讲稿",
+          "url": "https://www.cidrdb.org/cidr2026/slides/Wenz-65.pdf"
+        }
+      ],
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "cidr-2026-pneuma-project",
+      "title": "The Pneuma Project: Reifying Information Needs as Relational Schemas to Automate Discovery, Guide Preparation, and Align Data with Intent",
+      "organization": "CIDR 2026 · 会议论文",
+      "url": "https://www.vldb.org/cidrdb/papers/2026/p31-balaka.pdf",
+      "tags": [
+        "data-discovery",
+        "data-preparation",
+        "data-integration",
+        "evaluation"
+      ],
+      "summary": "先把用户的信息需求表示为关系模式，再由 Conductor 根据现有证据调度数据发现、整合和核验工具。",
+      "use_case": "让分析 Agent 从分散文件中找到可用于同一个问题的表，识别缺少的列和待确认的连接。",
+      "caveat": "当前 Quick Start 演示作者维护的系统。复核 CIDR 论文结果需按第 6 节选 KramaBench 两个领域并关闭网页搜索。",
+      "reading_path": [
+        {
+          "title": "作者实现与 Docker Compose",
+          "url": "https://github.com/TheDataStation/pneuma-seeker/tree/c9cb2cd9120745c709dd1b7d8e16c94100214289",
+          "focus": "根据 README 启动服务，再配置模型和检索工具。"
+        },
+        {
+          "title": "运行笔记本",
+          "url": "https://github.com/TheDataStation/pneuma-seeker/blob/c9cb2cd9120745c709dd1b7d8e16c94100214289/quick_start.ipynb",
+          "focus": "用样例检查工具流程。复核论文时按文中设置控制候选表范围。"
+        },
+        {
+          "title": "KramaBench 数据",
+          "url": "https://huggingface.co/datasets/eugenie-y/KramaBench",
+          "focus": "选 archaeology 和 environment，分别检查发现、中间整合与最终产物。"
+        }
+      ],
+      "date": "2026-01-20",
+      "date_basis": "event",
+      "evidence_url": "https://www.cidrdb.org/cidr2026/program.html",
+      "date_evidence": "CIDR 2026 官方日程列出本场报告，会议报告日期为 2026-01-20。",
+      "related_materials": [
+        {
+          "title": "官方报告讲稿",
+          "url": "https://www.cidrdb.org/cidr2026/slides/CastroFernandez-106.pdf"
+        }
+      ],
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "cidr-2026-bridgescope",
+      "title": "BridgeScope: A Universal Toolkit for Bridging Large Language Models and Databases",
+      "organization": "CIDR 2026 · 会议论文",
+      "url": "https://www.cidrdb.org/cidr2026/papers/p4-weng.pdf",
+      "tags": [
+        "database",
+        "tool-use",
+        "data-governance",
+        "data-analysis"
+      ],
+      "summary": "把关系数据库能力以工具形式暴露给模型，用可复用的计划和数据库侧优化支撑结构化数据操作。",
+      "use_case": "设计 Agent 的数据库访问层，拆出工具权限检查和数据访问路径，便于分别评估。",
+      "caveat": "作者实验说明使用 PostgreSQL 13.12、Python 3.10 与模型 API。",
+      "reading_path": [
+        {
+          "title": "作者代码与运行说明",
+          "url": "https://github.com/duoyw/bridgescope/blob/5846550dd2e8ee8cfe2789f017e0926f538828de/README.md#-run-the-code",
+          "focus": "按 README 准备 PostgreSQL 和模型，再看 evaluate_privilege.py 与 evaluate_proxy.py。"
+        },
+        {
+          "title": "数据库实验备份",
+          "url": "https://github.com/duoyw/bridgescope/releases/download/db/backup_db.zip",
+          "focus": "恢复测试数据库，按文档检查数据表、数据库角色和访问条件。"
+        },
+        {
+          "title": "测试脚本与基准目录",
+          "url": "https://github.com/duoyw/bridgescope/tree/5846550dd2e8ee8cfe2789f017e0926f538828de/benchmark",
+          "focus": "通过作者随附脚本定位权限和代理两类实验。"
+        }
+      ],
+      "date": "2026-01-19",
+      "date_basis": "event",
+      "evidence_url": "https://www.cidrdb.org/cidr2026/program.html",
+      "date_evidence": "CIDR 2026 官方日程列出本场报告，会议报告日期为 2026-01-19。",
+      "related_materials": [
+        {
+          "title": "官方报告讲稿",
+          "url": "https://www.cidrdb.org/cidr2026/slides/Zhu-13.pdf"
+        }
+      ],
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "edbt-2026-rts-sql",
+      "title": "Reliable End-to-End Text-to-SQL Generation",
+      "organization": "EDBT 2026 · Short Paper",
+      "url": "https://www.openproceedings.org/2026/conf/edbt/paper-177.pdf",
+      "date": "2026-03-16",
+      "date_evidence": "OpenProceedings 将该短论文列在 EDBT 2026 第 3 期 Research Track，卷期日期为 2026-03-16。",
+      "tags": [
+        "text-to-sql",
+        "evaluation",
+        "sql-validation",
+        "benchmark"
+      ],
+      "summary": "让模型生成多条候选 SQL，按实际执行结果计算执行熵，并用保形预测决定何时交给人审。",
+      "use_case": "在 SQL Agent 交付答案前决定直接返回、追问，还是交给人工复核。",
+      "caveat": "公开笔记本面向 BIRD，需配置模型和本地 SQLite。人类反馈和结果表的完整复核还需按论文重建相应设置。",
+      "reading_path": [
+        {
+          "title": "作者代码与运行笔记本",
+          "url": "https://github.com/kckevinchen/RTS-SQL/blob/7ac4146872dd242497b68cd7756f9b12985f608a/run.ipynb",
+          "focus": "配置模型与本地 SQLite，生成候选后核查执行熵和校准结果。"
+        },
+        {
+          "title": "BIRD 开发集",
+          "url": "https://huggingface.co/datasets/birdsql/bird_sql_dev_20251106",
+          "focus": "公开笔记本加载的开发集版本。运行时按笔记本准备 SQLite 数据库。"
+        },
+        {
+          "title": "Spider 数据",
+          "url": "https://yale-lily.github.io/spider",
+          "focus": "论文使用的另一组公开评测数据，需单独配置实验。"
+        }
+      ],
+      "evidence_url": "https://www.openproceedings.org/html/pages/2026_edbt.html",
+      "date_basis": "published",
+      "related_materials": [
+        {
+          "title": "BIRD 官方数据库下载入口",
+          "url": "https://bird-bench.github.io/"
+        }
+      ],
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "edbt-2026-dust",
+      "title": "Diverse Unionable Tuple Search: Novelty-Driven Discovery in Data Lakes",
+      "organization": "EDBT 2026 · Research",
+      "url": "https://www.openproceedings.org/2026/conf/edbt/paper-50.pdf",
+      "date": "2025-06-26",
+      "date_evidence": "OpenProceedings 将该研究论文列在 EDBT 2026 第 1 期，卷期日期为 2025-06-26。大会在 2026 年 3 月举行。",
+      "tags": [
+        "data-discovery",
+        "data-lake",
+        "retrieval",
+        "evaluation"
+      ],
+      "summary": "用元组嵌入查找可以追加到输入表的记录，再按与已有记录的差异度重排，减少重复表和近重复行。",
+      "use_case": "为数据发现 Agent 增加去重与多样化步骤，并对照召回质量与计算开销。",
+      "caveat": "部分目录是占位。完整对比需要按 README 补齐数据和微调模型权重。",
+      "reading_path": [
+        {
+          "title": "作者代码与复现实验",
+          "url": "https://github.com/northeastern-datalab/dust/blob/6bab789a9e61518d45bdd10d8ee1886e240e7ee8/README.md#reproducibility",
+          "focus": "按作者步骤检查列对齐、模型微调与多样化算法。"
+        },
+        {
+          "title": "SANTOS 数据",
+          "url": "https://zenodo.org/records/7758091",
+          "focus": "下载可合并表评测材料，核查查询表和金标。"
+        },
+        {
+          "title": "UGEN-V1 数据入口",
+          "url": "https://github.com/northeastern-datalab/gen/tree/bbac21bb307221039450d9af56727ed3bd8b6b34",
+          "focus": "作者数据生成项目说明 UGEN-V1；DUST 的 data/ugen_benchmark 同时提供原始与修正后的真值。"
+        }
+      ],
+      "evidence_url": "https://www.openproceedings.org/html/pages/2026_edbt.html",
+      "date_basis": "published",
+      "related_materials": [
+        {
+          "title": "作者微调权重",
+          "url": "https://drive.google.com/drive/folders/15xrVhCN68nfurz2nLeyRNJAGh4ABeckh?usp=sharing"
+        }
+      ],
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "edbt-2026-fuzzy-integration",
+      "title": "Fuzzy Integration of Data Lake Tables",
+      "organization": "EDBT 2026 · Short Paper",
+      "url": "https://www.openproceedings.org/2026/conf/edbt/paper-48.pdf",
+      "date": "2025-06-26",
+      "date_evidence": "OpenProceedings 将该短论文列在 EDBT 2026 第 1 期 Research Track，卷期日期为 2025-06-26。大会在 2026 年 3 月举行。",
+      "tags": [
+        "data-integration",
+        "data-lake",
+        "data-preparation",
+        "evaluation"
+      ],
+      "summary": "扩展 Full Disjunction 在多表整合中的匹配条件，用模糊值匹配连接表中不完全相同的记录。",
+      "use_case": "在 Agent 自动整合开放表格时，构建可量化检查的模糊连接步骤。",
+      "caveat": "全面对照需要自行补齐外部基准和嵌入，作者仓库的 benchmark 目录主要是占位。",
+      "reading_path": [
+        {
+          "title": "作者代码与复现实验",
+          "url": "https://github.com/northeastern-datalab/fuzzy_fd/blob/8f60a0cb31046df17b519b9c092f3942e858e82c/README.md#reproducibility",
+          "focus": "分别查看匹配效果、实体解析和效率评测。"
+        },
+        {
+          "title": "Auto-Join 公开基准",
+          "url": "https://github.com/Yeye-He/Auto-Join",
+          "focus": "论文用于数值不完全一致时的匹配效果对比。"
+        },
+        {
+          "title": "下游实体匹配笔记本",
+          "url": "https://github.com/northeastern-datalab/fuzzy_fd/blob/8f60a0cb31046df17b519b9c092f3942e858e82c/entity_matching/entity_matching.ipynb",
+          "focus": "查看随代码公开的实体匹配输入、金标和 notebook，可独立检查下游步骤。"
+        }
+      ],
+      "evidence_url": "https://www.openproceedings.org/html/pages/2026_edbt.html",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "edbt-2026-sentence-to-model",
+      "title": "Automating Efficient Data Collection through the Synergy of Agentic AI and Active Learning",
+      "organization": "EDBT 2026 · Industrial & Applications",
+      "url": "https://www.openproceedings.org/2026/conf/edbt/paper-285.pdf",
+      "date": "2026-03-16",
+      "date_evidence": "OpenProceedings 将该论文列在 EDBT 2026 第 3 期 Industrial & Applications Track，卷期日期为 2026-03-16。",
+      "tags": [
+        "data-collection",
+        "data-preparation",
+        "active-learning",
+        "tool-use"
+      ],
+      "summary": "让 Agent 从 Wikidata 建立初始表，再用网页采集补齐缺失值。论文还用主动学习在数据采集和模型改进之间分配预算。",
+      "use_case": "跑通从实体描述到 CSV 和采集日志的流程，检查哪些字段来自知识库，哪些由网页补齐。",
+      "caveat": "公开插件提供诺贝尔物理学奖得主示例。论文中的 NBA、电影和濒危动物案例暂无冻结数据快照，完整主动学习实验需另行重建。",
+      "reading_path": [
+        {
+          "title": "作者插件与安装说明",
+          "url": "https://github.com/guy-dar/sent2model/blob/ce7d5e1d4e2f3adfaad2044ad19c8d85a20ddb4d/README.md#local-installation",
+          "focus": "用 Claude Code 或 Cursor 运行作者的示例，查看初始表、补齐后的 CSV 和日志。"
+        },
+        {
+          "title": "Wikidata 数据入口",
+          "url": "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/Wikidata_Query_Help",
+          "focus": "运行 SPARQL 查询，核查初始实体和字段。"
+        }
+      ],
+      "evidence_url": "https://www.openproceedings.org/html/pages/2026_edbt.html",
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "edbt-2026-factcheck-knowledge-graph-validation",
+      "title": "Benchmarking Large Language Models for Knowledge Graph Validation",
+      "organization": "EDBT 2026 · Experiments & Analyses",
+      "url": "https://openproceedings.org/2026/conf/edbt/paper-187.pdf",
+      "date": "2026-03-16",
+      "date_basis": "published",
+      "evidence_url": "https://www.openproceedings.org/html/pages/2026_edbt.html",
+      "date_evidence": "OpenProceedings 将论文列在 EDBT 2026 第 3 期 Experiments & Analyses Track，卷期日期为 2026-03-16。",
+      "tags": [
+        "data-quality",
+        "knowledge-graph",
+        "evaluation",
+        "retrieval"
+      ],
+      "summary": "对知识图谱三元组做事实核验，比较直接调用语言模型、加入检索证据和采用多模型共识时的质量与成本。",
+      "use_case": "搭一条可记录证据来源的结构化知识核验流程，再定位检索失败与判断失败。",
+      "caveat": "需要单独配置模型与检索数据。公开 RAG 语料与待核验的三元组标签用途不同。",
+      "reading_path": [
+        {
+          "title": "作者代码与 Quick Start",
+          "url": "https://github.com/FactCheck-AI/FactCheck/blob/b2139420ebc1ab112dacb14ee0fbaa4468152737/README.md#-quick-start",
+          "focus": "从 main.py 和 config.yml 跑通核验，按 README 对照单模型与共识评估。"
+        },
+        {
+          "title": "论文评测数据",
+          "url": "https://github.com/FactCheck-AI/FactCheck/tree/b2139420ebc1ab112dacb14ee0fbaa4468152737/dataset",
+          "focus": "从作者随代码提供的三元组和标签开始，分开检查检索证据与判定结果。"
+        },
+        {
+          "title": "作者的 RAG 数据入口",
+          "url": "https://github.com/FactCheck-AI/FactCheck/tree/b2139420ebc1ab112dacb14ee0fbaa4468152737/rag_dataset",
+          "focus": "按作者说明补充检索证据，区分 RAG 语料和带真值的三元组。"
+        }
+      ],
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "dasfaa-2026-hippo",
+      "title": "HIPPO: Enhancing the Table Understanding Capability of LLMs Through Hybrid-Modal Preference Optimization",
+      "organization": "DASFAA 2026 · Research",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-92-0372-7_13",
+      "date": "2026-05-10",
+      "date_basis": "published",
+      "evidence_url": "https://link.springer.com/chapter/10.1007/978-981-92-0372-7_13",
+      "date_evidence": "Springer 收录于 DASFAA 2026 第 IV 卷，首次在线发表日期为 2026-05-10。",
+      "tags": [
+        "table-reasoning",
+        "multimodal",
+        "data-analysis",
+        "evaluation"
+      ],
+      "summary": "用文本和表格截图构造偏好样本，通过 DPO 改进模型对表格结构的理解，并在表格问答与事实核验上评估。",
+      "use_case": "在接入截图、报表和 CSV 的 Agent 中，用同题不同表示检查模型的数据理解。",
+      "caveat": "可用作者权重试跑推理和评测。README 所列 train.bash 未随固定版本提供，完整重训需另行准备训练入口。",
+      "reading_path": [
+        {
+          "title": "固定代码、权重与运行说明",
+          "url": "https://github.com/NEUIR/HIPPO/blob/9081ca8e9f9057d3c8ee83c7577999bdcd3b804e/README.md#reproduce",
+          "focus": "准备表格图片和权重，用 scripts/inference.sh 推理，再用 MMTab_evaluation.ipynb 评测。"
+        },
+        {
+          "title": "MMTab 数据",
+          "url": "https://huggingface.co/datasets/SpursgoZmy/MMTab",
+          "focus": "取训练或评测所需的表格图片与标注，区分问答和事实核验任务。"
+        },
+        {
+          "title": "作者发布的 DPO 偏好数据",
+          "url": "https://huggingface.co/datasets/HaolanWang/HIPPO",
+          "focus": "查看作者构造的偏好样本，结合仓库的 construct_dpo_data.bash 检查数据处理。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放稿",
+          "url": "https://arxiv.org/abs/2502.17315"
+        }
+      ],
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "dasfaa-2025-pet-sql",
+      "title": "PET-SQL: A Prompt-Enhanced Two-Round Refinement of Text-to-SQL with Cross-Consistency",
+      "organization": "DASFAA 2025",
+      "url": "https://link.springer.com/chapter/10.1007/978-981-95-3830-0_13",
+      "date": "2026-01-02",
+      "date_basis": "published",
+      "evidence_url": "https://link.springer.com/chapter/10.1007/978-981-95-3830-0_13",
+      "date_evidence": "Springer 列为 DASFAA 2025 会议章节，First Online 为 2026-01-02。",
+      "tags": [
+        "text-to-sql",
+        "schema-linking",
+        "evaluation",
+        "benchmark"
+      ],
+      "summary": "先生成初轮 SQL 以定位有关的表和列，再用精简的模式生成最终 SQL，通过不同模型输出的一致性做后处理。",
+      "use_case": "构建可检查两轮生成差异的 SQL Agent 基线，记录模型分歧与失败原因。",
+      "caveat": "作者公开实现沿用早期标题。复核论文结果时需按 Docker 说明准备数据库、模型设置及对应版本。",
+      "reading_path": [
+        {
+          "title": "作者代码与 Docker 说明",
+          "url": "https://github.com/zhshLii/PETSQL/blob/3d73b36ab42525e593c4d70edb74987eac741744/readme.md#run",
+          "focus": "按说明准备数据卷与执行环境，查看 run_all.sh 的调用顺序。"
+        },
+        {
+          "title": "Spider 数据",
+          "url": "https://yale-lily.github.io/spider",
+          "focus": "获取问题、标注 SQL、数据库和标准评测入口。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放稿与工件入口",
+          "url": "https://bonaldli.github.io/publication/petsql/"
+        }
+      ],
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-cidr-edbt-dasfaa",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-11-30",
+      "window_start": "2025-06-26",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "009b595d942370c0ac0649860fc4607b7e513d76",
+      "previous_total": 326,
+      "added_total": 11,
+      "updated_total": 0,
+      "added_ids": [
+        "cidr-2026-text-to-sql-annotation-errors",
+        "cidr-2026-benchpress",
+        "cidr-2026-pneuma-project",
+        "cidr-2026-bridgescope",
+        "edbt-2026-rts-sql",
+        "edbt-2026-dust",
+        "edbt-2026-fuzzy-integration",
+        "edbt-2026-sentence-to-model",
+        "edbt-2026-factcheck-knowledge-graph-validation",
+        "dasfaa-2026-hippo",
+        "dasfaa-2025-pet-sql"
+      ],
+      "updated_ids": [],
+      "review_note": "Reviewed CIDR 2026, EDBT 2026, and DASFAA 2026 proceedings, plus PET-SQL from the DASFAA 2025 edition published in 2026. Checked author code, benchmark and sample access, and the scope of documented reproduction. EDBT volume dates are retained as published, including the first issue dated 2025-06-26."
+    },
     {
       "id": "2026-11-30-naacl-eacl-coling",
       "kind": "thematic-enrichment",

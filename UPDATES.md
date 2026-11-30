@@ -4,9 +4,15 @@
 
 这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
 
+## CIDR EDBT DASFAA 论文
+
+- 补录 **11 篇**，累计 **326 → 337 条**。CIDR 2026 4 篇、EDBT 2026 5 篇、DASFAA 2026 与 2025 各 1 篇。 [README 论文表](README.md#cidr-edbt-dasfaa-论文) · [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/009b595d942370c0ac0649860fc4607b7e513d76)
+- **出版状态** CIDR 采用官方报告日期，EDBT 采用论文集卷期日期，DASFAA 采用 Springer 首次在线出版日期。EDBT 2026 第 1 期于 2025-06-26 出版，DASFAA 2025 的 PET-SQL 于 2026-01-02 上线。
+- **复现条件** 逐项给出作者代码、数据和运行入口。CIDR 的标注纠错工件对应后续扩展版，Sentence-to-Model 公开插件对应可运行的工作流，相关条目已注明覆盖范围。
+
 ## NAACL EACL COLING 论文
 
-- 补录 **15 篇**，累计 **311 → 326 条**。NAACL 2025 4 篇、EACL 2026 6 篇、COLING 2025 5 篇。 [README 论文表](README.md#naacl-eacl-coling-论文) · [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/aa6337b807d45b1aae03e49f3cfc86548b8cecd6)
+- 补录 **15 篇**，累计 **311 → 326 条**。NAACL 2025 4 篇、EACL 2026 6 篇、COLING 2025 5 篇。 [README 论文表](README.md#naacl-eacl-coling-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/009b595d942370c0ac0649860fc4607b7e513d76#naacl-eacl-coling-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/aa6337b807d45b1aae03e49f3cfc86548b8cecd6)
 - **出版状态** NAACL 和 COLING 回查最近已正式出版的 2025 届。EACL 回查 2026 届。发表月份和轨道使用正式论文集。 [NAACL 2025](https://aclanthology.org/events/naacl-2025/) · [EACL 2026](https://aclanthology.org/events/eacl-2026/) · [COLING 2025](https://aclanthology.org/events/coling-2025/)
 - **复现条件** PRACTIQ 附从公开 Spider 数据重建样例的流程。MiMoTable 公开工作簿与提示构建脚本，完整模型调用和批量评分须自行接入。ClinSQL 的任务和评测代码可访问，临床原库需独立授权。已核对材料，未逐篇运行实验。
 
