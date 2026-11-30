@@ -53,6 +53,20 @@ test('search combines terms and recognizes Chinese topic labels', () => {
   assert.equal(selectResources(prepared, state({ q: 'Team B', lang: 'en' })).length, 0);
 });
 
+test('paper metadata supports authors, DOIs and shareable intersecting filters', () => {
+  const data = JSON.parse(fs.readFileSync(new URL('../resources.json', import.meta.url), 'utf8'));
+  const entries = prepareResources(data.resources);
+  const find = query => selectResources(entries, state({ q: query })).map(r => r.id);
+  assert(find('Aecio Santos').includes('sigmod-2026-autoddg'));
+  assert.deepEqual(find('https://doi.org/10.1145/3786626'), ['sigmod-2026-autoddg']);
+  const routed = readState('?type=research&venue=vldb&edition=2026&dataset=public&runtime=local');
+  assert.deepEqual(readState(stateSearch(routed)), routed);
+  const subset = entries.filter(r => ['vldb-2026-prepbench', 'vldb-2026-quwarts', 'vldb-2026-elt-bench', 'sigmod-2026-autoddg', 'sigmod-drama-open-domain-analytics'].includes(r.id));
+  assert.deepEqual(selectResources(subset, routed).map(r => r.id).sort(), ['vldb-2026-prepbench', 'vldb-2026-quwarts']);
+  assert.equal(readState('?type=talk&venue=SIGMOD').venue, '');
+  assert.equal(readState('?verification=__proto__').verification, '');
+});
+
 test('status and category filters keep agenda distinct from published material', () => {
   assert.deepEqual(selectResources(prepared, state({ status: 'agenda' })).map(r => r.id), ['agenda']);
   assert.deepEqual(selectResources(prepared, state({ status: 'published' })).map(r => r.id), ['context']);

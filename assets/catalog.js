@@ -20,6 +20,26 @@ export const DATE_LABELS = {
   published: '发布', updated: '更新', event: '场次', released: '版本', repo_created: '创建'
 };
 
+export const PAPER_DATA = {
+  public: '公开实验数据', sample: '公开样例或部分数据', restricted: '部分数据需授权'
+};
+export const PAPER_RUNTIME = {
+  local: '可本地试跑', 'local-or-api': '本地或模型 API', api: '需配置模型 API',
+  service: '需额外服务或授权', unverified: '前置条件待核实'
+};
+export const PAPER_VERIFICATION = {
+  materials: '已核对材料', 'sample-run': '本仓已实跑样例', 'partial-run': '本仓已实跑部分步骤'
+};
+export const PAPER_FILTERS = [
+  { key: 'venue', label: '会议', empty: '全部会议' },
+  { key: 'edition', label: '届次', empty: '全部届次' },
+  { key: 'dataset', label: '数据开放范围', empty: '全部数据条件', options: PAPER_DATA },
+  { key: 'runtime', label: '运行条件', empty: '全部运行条件',
+    options: { local: PAPER_RUNTIME.local, api: PAPER_RUNTIME.api, service: PAPER_RUNTIME.service, unverified: PAPER_RUNTIME.unverified } },
+  { key: 'verification', label: '复现核验', empty: '全部复现状态', options: PAPER_VERIFICATION }
+];
+export const EMPTY_PAPER_FILTERS = Object.freeze(Object.fromEntries(PAPER_FILTERS.map(({ key }) => [key, ''])));
+
 export const TAG_LABELS = {
   context: '上下文', 'context-graph': '上下文图谱', 'semantic-layer': '语义层', ontology: '本体',
   mcp: 'MCP', a2a: 'A2A', 'multi-agent': '多智能体', sandbox: '沙箱', governance: '治理',
@@ -44,7 +64,8 @@ export const TOPICS = [
 ];
 
 export const DEFAULT_STATE = Object.freeze({
-  q: '', section: '', topic: '', lang: '', status: '', tag: '', sort: 'smart', saved: false, latest: false, recent: false, resource: ''
+  q: '', section: '', topic: '', lang: '', status: '', tag: '', sort: 'smart',
+  saved: false, latest: false, recent: false, resource: '', ...EMPTY_PAPER_FILTERS
 });
 const sorts = new Set(['smart', 'date', 'added', 'name']);
 const collator = new Intl.Collator('zh-Hans-CN', { sensitivity: 'base', numeric: true });
@@ -59,11 +80,22 @@ export function safeUrl(value) {
 
 export function readState(search = '') {
   const p = new URLSearchParams(search);
-  const section = p.get('type') || '';
+  const requestedSection = p.get('type') || '';
+  const section = SECTIONS.some(s => s.id === requestedSection) ? requestedSection : '';
   const status = p.get('status') || '';
+  const venue = (p.get('venue') || '').toUpperCase();
+  const edition = p.get('edition') || '';
+  const paperFilters = { ...EMPTY_PAPER_FILTERS };
+  if (!section || section === 'research') {
+    if (/^[A-Z][A-Z0-9-]{0,23}$/.test(venue)) paperFilters.venue = venue;
+    if (/^\d{4}$/.test(edition)) paperFilters.edition = edition;
+    for (const { key, options } of PAPER_FILTERS.filter(facet => facet.options)) {
+      if (Object.hasOwn(options, p.get(key))) paperFilters[key] = p.get(key);
+    }
+  }
   return {
     q: (p.get('q') || '').slice(0, 256).trim(),
-    section: SECTIONS.some(s => s.id === section) ? section : '',
+    section,
     topic: TOPICS.some(t => t.id === p.get('topic')) ? p.get('topic') : '',
     lang: ['zh', 'en'].includes(p.get('lang')) ? p.get('lang') : '',
     status: Object.hasOwn(STATUSES, status) ? status : '',
@@ -71,7 +103,8 @@ export function readState(search = '') {
     sort: sorts.has(p.get('sort')) ? p.get('sort') : 'smart',
     saved: p.get('saved') === '1', latest: p.get('latest') === '1',
     recent: p.get('recent') === '1',
-    resource: (p.get('resource') || '').slice(0, 160)
+    resource: (p.get('resource') || '').slice(0, 160),
+    ...paperFilters
   };
 }
 
@@ -88,6 +121,7 @@ export function stateSearch(state) {
   if (state.latest) p.set('latest', '1');
   if (state.recent) p.set('recent', '1');
   if (state.resource) p.set('resource', state.resource);
+  for (const { key } of PAPER_FILTERS) if (state[key]) p.set(key, state[key]);
   return p.size ? '?' + p.toString() : '';
 }
 
@@ -131,24 +165,35 @@ export function prepareResources(resources, markdown = '') {
     r.display_summary = r.summary || notes.get(r.url) || r.mechanism || '';
     r.summary_source = r.summary ? 'index' : notes.has(r.url) ? 'readme' : r.mechanism ? 'index' : '';
     r.topics = TOPICS.filter(topic => topic.tags.some(tag => (r.tags || []).includes(tag))).map(topic => topic.id);
-    r.search_text = [r.title, r.organization, r.display_summary, r.mechanism, r.use_case, r.caveat,
+    const paper = r.paper;
+    r.search_text = normalizeSearch([r.title, r.organization, r.display_summary, r.mechanism, r.use_case, r.caveat,
       r.license, r.date, SECTIONS.find(s => s.id === r.section)?.label,
+      ...(paper ? [paper.venue, paper.edition, paper.track, ...(paper.authors || []), 'https://doi.org/' + paper.doi,
+        PAPER_DATA[paper.dataset], PAPER_RUNTIME[paper.runtime], PAPER_VERIFICATION[paper.verification]] : []),
       ...(r.tags || []).flatMap(tag => [tag, TAG_LABELS[tag] || '']),
       ...(r.reading_path || []).flatMap(p => [p.title, p.focus])
-    ].filter(Boolean).join(' ').toLocaleLowerCase();
+    ].filter(Boolean).join(' '));
     return r;
   });
 }
 
+function normalizeSearch(text) {
+  return String(text || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
 export function searchScore(resource, query) {
-  const text = String(query || '').trim().toLocaleLowerCase();
+  const text = normalizeSearch(query).trim();
   if (!text) return 0;
-  const title = resource.title.toLocaleLowerCase();
-  const organization = (resource.organization || '').toLocaleLowerCase();
-  const tags = (resource.tags || []).flatMap(tag => [tag, TAG_LABELS[tag] || '']).join(' ').toLocaleLowerCase();
+  const title = normalizeSearch(resource.title);
+  const organization = normalizeSearch(resource.organization);
+  const authors = normalizeSearch(resource.paper?.authors?.join(' '));
+  const doi = normalizeSearch(resource.paper?.doi);
+  const tags = normalizeSearch((resource.tags || []).flatMap(tag => [tag, TAG_LABELS[tag] || '']).join(' '));
   let score = title === text ? 120 : title.includes(text) ? 40 : 0;
+  if (doi && (text === doi || text === 'https://doi.org/' + doi)) score += 120;
   for (const word of text.split(/\s+/)) {
     if (title.includes(word)) score += 20;
+    if (authors.includes(word)) score += 16;
     if (organization.includes(word)) score += 12;
     if (tags.includes(word)) score += 8;
   }
@@ -156,7 +201,7 @@ export function searchScore(resource, query) {
 }
 
 export function selectResources(resources, state, { saved = new Set(), latest = new Set(), recent = [] } = {}) {
-  const words = String(state.q || '').toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const words = normalizeSearch(state.q).split(/\s+/).filter(Boolean);
   const recency = new Map(recent.map((id, index) => [id, index]));
   const selected = resources.filter(r =>
     (!state.section || r.section === state.section) &&
@@ -167,6 +212,8 @@ export function selectResources(resources, state, { saved = new Set(), latest = 
     (!state.saved || saved.has(r.id)) &&
     (!state.latest || latest.has(r.id)) &&
     (!state.recent || recency.has(r.id)) &&
+    PAPER_FILTERS.every(({ key }) => !state[key] || r.paper?.[key] === state[key] ||
+      (key === 'runtime' && state.runtime === 'local' && r.paper?.runtime === 'local-or-api')) &&
     words.every(word => (r.search_text || '').includes(word))
   );
   return selected.sort((a, b) => {

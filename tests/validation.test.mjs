@@ -49,6 +49,16 @@ test('refresh history rejects unknown IDs, duplicate IDs and invented totals', (
   invalid(d => { d.refresh_history[0].base_commit = 'main'; }, /full Git SHA/);
   invalid(d => { d.refresh_history[0].added_ids = 'wrong'; }, /added_ids must be an array/);
 });
+test('paper metadata rejects duplicate DOI and unsupported or unsubstantiated run labels', () => {
+  const firstPaper = d => d.resources.find(r => r.paper).paper;
+  invalid(d => { firstPaper(d).authors = []; }, /paper.authors/);
+  invalid(d => { firstPaper(d).verification = 'sample-run'; }, /an observed result needs a report and scope/);
+  invalid(d => {
+    const [, second] = d.resources.filter(r => r.paper);
+    second.paper.doi = firstPaper(d).doi;
+  }, /duplicate DOI/);
+});
+
 test('README totals, section counts, cutoff and source coverage are checked', () => {
   const broken = docs.readme.replace(/\*\*\d+ 条资料\*\*/, '**999 条资料**').replace(/`\d+` 公开实现/, '`999` 公开实现').replace('**资料截止：', '**历史截止：');
   const errors = validateCatalog(catalog, { ...docs, readme: broken });

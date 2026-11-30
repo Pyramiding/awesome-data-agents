@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://pyramiding.github.io/awesome-data-agents/data-agent-system-map-v2.png">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-data-agents/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <script src="./assets/theme.js?v=4"></script>
-  <link rel="stylesheet" href="./assets/styles.css?v=4">
+  <script src="./assets/theme.js?v=5"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=5">
   <title>Awesome Data Agents · 工程资料地图</title>
 </head>
 <body>
@@ -89,11 +89,18 @@
         <div class="library-main">
           <nav class="collection-tabs" aria-label="资料视图"><button type="button" data-collection="all" aria-pressed="true">全部资料</button><button id="latest-toggle" type="button" data-collection="latest" aria-pressed="false">本轮补录 <span id="latest-count">—</span></button><button type="button" data-collection="saved" aria-pressed="false">我的收藏 <span class="collection-count"></span></button><button id="recent-view" type="button" data-collection="recent" aria-pressed="false">最近浏览 <span id="recent-count">0</span></button></nav>
           <div class="catalog-controls">
-            <div class="search-box"><svg class="icon"><use href="#i-search"/></svg><label class="sr-only" for="search">搜索资料、项目、作者或技术关键词</label><input id="search" type="search" placeholder="在当前范围内搜索项目、作者或技术关键词…" maxlength="256" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
+            <div class="search-box"><svg class="icon"><use href="#i-search"/></svg><label class="sr-only" for="search">搜索资料、作者、DOI 或关键词</label><input id="search" type="search" placeholder="搜索资料、作者、DOI 或关键词…" maxlength="256" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
             <div class="filter-toolbar desktop-filters"><div class="filter-selects"><label><span class="sr-only">资料语言</span><select id="language"><option value="">全部语言</option><option value="zh">中文资料</option><option value="en">English</option></select></label><label><span class="sr-only">公开状态</span><select id="status"><option value="">全部公开状态</option></select></label><label><span class="sr-only">技术标签</span><select id="tag-filter"><option value="">全部技术标签</option></select></label></div><label><span class="sr-only">排序方式</span><select id="sort"><option value="smart">智能排序</option><option value="date">原始日期 · 最新</option><option value="added">最近收录</option><option value="name">名称 A–Z</option></select></label></div>
             <div class="mobile-filter-bar"><span id="mobile-context">全部资料 · 智能排序</span><button id="filters-open" type="button" aria-haspopup="dialog"><svg class="icon small"><use href="#i-filter"/></svg>筛选 <span id="filter-count" hidden>0</span></button></div>
           </div>
           <div class="topic-row desktop-filters"><span>工程主题</span><button id="all-topics" type="button" aria-pressed="true">全部</button><div id="topics" class="topic-strip" aria-label="工程主题"></div></div>
+          <details id="paper-filters" class="paper-filters desktop-filters" hidden>
+            <summary>论文筛选</summary>
+            <fieldset id="paper-fields">
+              <legend class="sr-only">论文筛选</legend>
+              <div class="paper-filter-grid"></div>
+            </fieldset>
+          </details>
           <div class="collection-intro sr-only"><div><h3 id="collection-title">全部资料</h3><p id="collection-description">从机制、实现到验证，沿原始资料建立工程判断。</p></div></div>
           <div id="active-filters" class="active-filters"></div>
           <div class="results-toolbar"><h3 id="results-heading" tabindex="-1">正在读取资料…</h3><div class="results-actions"><button id="clear-filters" type="button" hidden>重置筛选</button><span id="shown-count"></span><div class="view-toggle" role="group" aria-label="资料显示方式"><button type="button" data-view="grid" aria-label="卡片视图" aria-pressed="true" title="卡片视图"><svg class="icon"><use href="#i-grid"/></svg></button><button type="button" data-view="list" aria-label="列表视图" aria-pressed="false" title="列表视图"><svg class="icon"><use href="#i-list"/></svg></button></div></div></div>
@@ -124,7 +131,7 @@
   </footer>
   <dialog id="command-dialog" class="command-dialog" aria-labelledby="command-title">
     <div class="command-heading"><h2 id="command-title">全站搜索</h2><span>⌘ / Ctrl K</span><button id="command-close" class="icon-button" type="button" aria-label="关闭全站搜索"><svg class="icon small"><use href="#i-close"/></svg></button></div>
-    <div class="command-input-row"><svg class="icon"><use href="#i-search"/></svg><label class="sr-only" for="command-search">搜索全部资料</label><input id="command-search" type="search" placeholder="输入项目、机构或技术关键词…" maxlength="256" autocomplete="off" spellcheck="false" role="combobox" aria-controls="command-results" aria-expanded="true" aria-autocomplete="list" aria-describedby="command-hint"></div>
+    <div class="command-input-row"><svg class="icon"><use href="#i-search"/></svg><label class="sr-only" for="command-search">搜索全部资料</label><input id="command-search" type="search" placeholder="搜索项目、作者、DOI 或关键词…" maxlength="256" autocomplete="off" spellcheck="false" role="combobox" aria-controls="command-results" aria-expanded="true" aria-autocomplete="list" aria-describedby="command-hint"></div>
     <p id="command-status" class="command-status" role="status" aria-live="polite"></p><ul id="command-results" role="listbox" aria-label="全站搜索结果"></ul>
     <div id="command-empty" class="command-empty" hidden><p>没有找到匹配的资料</p><span>试试项目名称、机构或更短的技术关键词。</span></div>
     <button id="command-all" class="command-show-all" type="button" hidden>在资料库查看全部匹配结果 <svg class="icon small"><use href="#i-arrow"/></svg></button>
@@ -132,7 +139,18 @@
   </dialog>
   <dialog id="filter-dialog" class="filter-dialog" aria-labelledby="filter-title">
     <div class="filter-dialog-heading"><div><span>REFINE YOUR VIEW</span><h2 id="filter-title">筛选资料</h2></div><button id="filters-close" class="icon-button" type="button" aria-label="关闭筛选"><svg class="icon"><use href="#i-close"/></svg></button></div>
-    <div class="filter-fields"><label for="mobile-section">资料类型</label><select id="mobile-section"><option value="">全部资料类型</option></select><label for="mobile-topic">工程主题</label><select id="mobile-topic"><option value="">全部工程主题</option></select><label for="mobile-language">资料语言</label><select id="mobile-language"><option value="">全部语言</option><option value="zh">中文资料</option><option value="en">English</option></select><label for="mobile-status">公开状态</label><select id="mobile-status"><option value="">全部公开状态</option></select><label for="mobile-tag">技术标签</label><select id="mobile-tag"><option value="">全部技术标签</option></select><label for="mobile-sort">排序方式</label><select id="mobile-sort"><option value="smart">智能排序</option><option value="date">原始日期 · 最新</option><option value="added">最近收录</option><option value="name">名称 A–Z</option></select><p>资料类型与工程主题可以交叉筛选；保留当前关键词和资料视图。</p></div>
+    <div class="filter-fields">
+      <label for="mobile-section">资料类型</label><select id="mobile-section"><option value="">全部资料类型</option></select>
+      <label for="mobile-topic">工程主题</label><select id="mobile-topic"><option value="">全部工程主题</option></select>
+      <label for="mobile-language">资料语言</label><select id="mobile-language"><option value="">全部语言</option><option value="zh">中文资料</option><option value="en">English</option></select>
+      <label for="mobile-status">公开状态</label><select id="mobile-status"><option value="">全部公开状态</option></select>
+      <label for="mobile-tag">技术标签</label><select id="mobile-tag"><option value="">全部技术标签</option></select>
+      <label for="mobile-sort">排序方式</label><select id="mobile-sort"><option value="smart">智能排序</option><option value="date">原始日期 · 最新</option><option value="added">最近收录</option><option value="name">名称 A–Z</option></select>
+      <fieldset id="mobile-paper-fields" hidden>
+        <legend>论文筛选</legend>
+        <div class="paper-filter-grid"></div>
+      </fieldset>
+    </div>
     <div class="filter-dialog-actions"><button id="filters-reset" class="text-link" type="button">清空条件</button><button id="filters-apply" class="button primary" type="button">查看资料</button></div>
   </dialog>
   <dialog id="resource-dialog" aria-labelledby="detail-title">
@@ -143,6 +161,6 @@
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <noscript><div class="noscript-note">请启用 JavaScript 使用搜索与筛选，也可以直接阅读 <a href="https://github.com/Pyramiding/awesome-data-agents">GitHub 资料总览</a>。</div></noscript>
-  <script type="module" src="./assets/app.js?v=4"></script>
+  <script type="module" src="./assets/app.js?v=5"></script>
 </body>
 </html>

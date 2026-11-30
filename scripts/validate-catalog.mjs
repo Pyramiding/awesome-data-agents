@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { SECTIONS, STATUSES, DATE_LABELS } from '../assets/catalog.js';
+import { SECTIONS, STATUSES, DATE_LABELS, PAPER_DATA, PAPER_RUNTIME, PAPER_VERIFICATION } from '../assets/catalog.js';
 
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isText = value => typeof value === 'string' && value.trim().length > 0;
@@ -39,6 +39,7 @@ export function validateCatalog(data, { readme, methodology, today = new Date().
   require(isText(data.scope), 'scope is required');
   if (!Array.isArray(data.resources) || !data.resources.length) return [...errors, 'resources must be a nonempty array'];
   const ids = new Set(), urls = new Set();
+  const paperDois = new Set();
   const counts = Object.fromEntries(SECTIONS.map(s => [s.id, 0]));
   const requiredText = ['id', 'title', 'organization', 'url', 'date', 'date_basis', 'section', 'language', 'status'];
   const optionalText = ['summary', 'date_evidence', 'license', 'license_note', 'component_type', 'mechanism', 'use_case', 'caveat', 'notes', 'material_access', 'verification_scope'];
@@ -91,6 +92,31 @@ export function validateCatalog(data, { readme, methodology, today = new Date().
         if (key === 'reading_path') require(isText(item?.focus), `${at}.${key}[${j}] needs reading focus`);
         if (item?.date) require(validDate(item.date, { partial: true, range: true }), `${at}.${key}[${j}].date is invalid`);
       });
+    }
+    if ('paper' in r) {
+      const paper = r.paper;
+      const where = at + '.paper';
+      require(r.section === 'research' && isObject(paper), where + ' requires a research record and an object');
+      if (isObject(paper)) {
+        require(isText(paper.venue) && /^[A-Z][A-Z0-9-]{0,23}$/.test(paper.venue), where + '.venue must be a conference abbreviation');
+        require(isText(paper.edition) && /^\d{4}$/.test(paper.edition), where + '.edition must be a four-digit year');
+        require(isText(paper.track), where + '.track is required');
+        require(Array.isArray(paper.authors) && paper.authors.length > 0 && paper.authors.every(isText), where + '.authors must be a nonempty list');
+        require(isText(paper.doi) && /^10\.\d{4,9}\/[a-z0-9][a-z0-9.()/:;_-]*$/i.test(paper.doi), where + '.doi is invalid');
+        if (isText(paper.doi)) {
+          const doi = paper.doi.toLowerCase();
+          require(!paperDois.has(doi), where + ': duplicate DOI');
+          paperDois.add(doi);
+        }
+        require(Object.hasOwn(PAPER_DATA, paper.dataset), where + '.dataset is invalid');
+        require(Object.hasOwn(PAPER_RUNTIME, paper.runtime), where + '.runtime is invalid');
+        require(Object.hasOwn(PAPER_VERIFICATION, paper.verification), where + '.verification is invalid');
+        if (paper.verification === 'materials') {
+          require(!('report_url' in paper) && !('report_summary' in paper), where + ': a run report requires an observed result');
+        } else {
+          require(isUrl(paper.report_url) && isText(paper.report_summary), where + ': an observed result needs a report and scope');
+        }
+      }
     }
     if ('release_updates' in r) {
       require(Array.isArray(r.release_updates) && r.release_updates.length > 0, `${at}.release_updates must be a nonempty array`);

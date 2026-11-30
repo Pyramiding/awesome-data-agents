@@ -4,6 +4,11 @@
 
 这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
 
+## 论文筛选与本仓实跑
+
+- 为 SIGMOD 和 VLDB 的 **17 篇**补齐会议、届次、作者、DOI、数据开放范围和运行条件。新版目录按这些字段检索，复现核验条件随网址分享。 [网页版论文筛选](https://pyramiding.github.io/awesome-data-agents/?type=research&edition=2026#library)
+- 实跑 PrepBench 的两个评测输入、AutoDDG 的本地描述生成和 QuWARTS 的文档抽取与查询。记录保留固定版本、环境、命令、实际输出和错误样例。 [README 实跑记录](README.md#论文筛选与本仓实跑)
+
 ## SIGMOD VLDB 论文
 
 - 补录 **17 篇**，累计 **337 → 354 条**。SIGMOD 2026 8 篇、VLDB 2026 9 篇，含 1 篇演示论文。 [README 论文表](README.md#sigmod-vldb-论文) · [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/8cb1865fb1d754edc8f3ac6d1abc6b306d4cb70b)

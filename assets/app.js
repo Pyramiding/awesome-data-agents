@@ -1,7 +1,8 @@
 import { SECTIONS, TOPICS, STATUSES, DATE_LABELS, TAG_LABELS, DEFAULT_STATE,
+  PAPER_DATA, PAPER_RUNTIME, PAPER_VERIFICATION, PAPER_FILTERS, EMPTY_PAPER_FILTERS,
   safeUrl, readState, stateSearch, displayDate, prepareResources, selectResources, sectionCounts,
   topicCounts, highlightSegments, readingContext, recentHistory, relatedResources
-} from './catalog.js?v=4';
+} from './catalog.js?v=5';
 
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
@@ -120,6 +121,7 @@ function writeUrl(push = false) {
 function change(patch, { focusResults = false } = {}) {
   clearTimeout(searchTimer); searchTimer = null;
   state = { ...state, q: $('search').value.slice(0, 256), ...patch };
+  if (patch.section && patch.section !== 'research') Object.assign(state, EMPTY_PAPER_FILTERS);
   visibleCount = PAGE_SIZE;
   writeUrl(); render();
   if (focusResults) $('results-heading').focus({ preventScroll: true });
@@ -157,6 +159,33 @@ function makeCategories() {
   }
 }
 
+function buildPaperFilters() {
+  const fields = [$('paper-fields'), $('mobile-paper-fields')];
+  for (const { key, label, empty, options } of PAPER_FILTERS) {
+    const values = [...new Set(resources.map(r => r.paper?.[key]).filter(Boolean))].sort();
+    if (key === 'edition') values.reverse();
+    const choices = options ? Object.entries(options).filter(([value]) =>
+      values.includes(value) || (key === 'runtime' && value === 'local' && values.includes('local-or-api'))
+    ) : values.map(value => [value, value]);
+    for (const group of fields) {
+      const row = element('div', 'paper-filter-field');
+      const select = element('select');
+      select.id = group.id + '-' + key;
+      const caption = element('label', '', label);
+      caption.htmlFor = select.id;
+      for (const [value, text] of [['', empty], ...choices]) {
+        const option = element('option', '', text);
+        option.value = value;
+        select.append(option);
+      }
+      select.addEventListener('change', () => change({ [key]: select.value }));
+      row.append(caption, select);
+      group.querySelector('.paper-filter-grid').append(row);
+    }
+  }
+  $('paper-filters').open = PAPER_FILTERS.some(({ key }) => state[key]);
+}
+
 function syncControls() {
   if (!isComposing && $('search').value !== state.q) $('search').value = state.q;
   $('language').value = state.lang; $('status').value = state.status; $('sort').value = state.sort;
@@ -167,6 +196,21 @@ function syncControls() {
     $(id).value = state.tag;
   }
   for (const [id, key] of Object.entries({ 'mobile-section': 'section', 'mobile-topic': 'topic', 'mobile-language': 'lang', 'mobile-status': 'status', 'mobile-sort': 'sort' })) $(id).value = state[key];
+  const showPaperFilters = resources.some(r => r.paper) && (!state.section || state.section === 'research');
+  $('paper-filters').hidden = !showPaperFilters;
+  $('mobile-paper-fields').hidden = !showPaperFilters;
+  for (const { key, options } of PAPER_FILTERS) {
+    for (const prefix of ['paper-fields-', 'mobile-paper-fields-']) {
+      const select = $(prefix + key);
+      if (!select) continue;
+      if (state[key] && ![...select.options].some(option => option.value === state[key])) {
+        const option = element('option', '', options?.[state[key]] || state[key]);
+        option.value = state[key];
+        select.append(option);
+      }
+      select.value = state[key];
+    }
+  }
   $('saved-count').textContent = saved.size;
   $('saved-view').setAttribute('aria-pressed', String(state.saved));
   $('saved-view').setAttribute('aria-label', state.saved ? '退出收藏视图' : '查看我的收藏（' + saved.size + '）');
@@ -181,11 +225,16 @@ function syncControls() {
   for (const button of document.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === view));
   const context = selectResources(resources, { ...state, section: '' }, { saved, latest, recent });
   const counts = sectionCounts(context);
+  const generalCounts = PAPER_FILTERS.some(({ key }) => state[key])
+    ? sectionCounts(selectResources(resources, { ...state, ...EMPTY_PAPER_FILTERS, section: '' }, { saved, latest, recent }))
+    : counts;
   for (const button of $('categories').querySelectorAll('[data-section]')) {
-    const selected = button.dataset.section === state.section;
+    const category = button.dataset.section;
+    const selected = category === state.section;
     button.classList.toggle('selected', selected);
     button.setAttribute('aria-pressed', String(selected));
-    button.querySelector('.category-count').textContent = button.dataset.section ? counts[button.dataset.section] : context.length;
+    button.querySelector('.category-count').textContent = !category ? context.length :
+      category === 'research' ? counts[category] : generalCounts[category];
   }
   const topicContext = selectResources(resources, { ...state, topic: '' }, { saved, latest, recent });
   const topics = topicCounts(topicContext);
@@ -198,7 +247,7 @@ function syncControls() {
   const topic = TOPICS.find(t => t.id === state.topic);
   $('collection-title').textContent = [state.saved ? '我的收藏' : state.recent ? '最近浏览' : '', topic?.label, section?.label].filter(Boolean).join(' / ') || '全部资料';
   $('collection-description').textContent = topic?.description || section?.description || '从机制、实现到验证，沿原始资料建立工程判断。';
-  const facetCount = ['section', 'topic', 'lang', 'status', 'tag'].filter(key => state[key]).length;
+  const facetCount = ['section', 'topic', 'lang', 'status', 'tag', ...Object.keys(EMPTY_PAPER_FILTERS)].filter(key => state[key]).length;
   $('filter-count').textContent = facetCount; $('filter-count').hidden = facetCount === 0;
   $('filters-open').setAttribute('aria-label', '筛选资料，当前 ' + facetCount + ' 项条件');
   $('mobile-context').textContent = (section?.label || topic?.label || '全部资料') + ' · ' + $('sort').selectedOptions[0].textContent;
@@ -213,6 +262,9 @@ function renderFilterChips() {
   if (state.lang) chips.push(['lang', state.lang === 'zh' ? '中文' : 'English']);
   if (state.status) chips.push(['status', STATUSES[state.status].label]);
   if (state.tag) chips.push(['tag', TAG_LABELS[state.tag] || state.tag]);
+  for (const { key, label, options } of PAPER_FILTERS) {
+    if (state[key]) chips.push([key, options?.[state[key]] || label + ' ' + state[key]]);
+  }
   if (state.saved) chips.push(['saved', '我的收藏']);
   if (state.latest) chips.push(['latest', '本轮补录']);
   if (state.recent) chips.push(['recent', '最近浏览']);
@@ -259,6 +311,7 @@ function makeCard(resource) {
   source.title = org;
   source.append(element('span', 'source-monogram', org.slice(0, 1).toUpperCase()), element('span', '', org));
   body.append(source);
+  if (resource.paper?.report_url) body.append(element('span', 'paper-run-badge', PAPER_VERIFICATION[resource.paper.verification]));
   const summary = resource.display_summary || SECTIONS.find(s => s.id === resource.section).description + '。打开原文或条目详情继续阅读。';
   body.append(highlighted(element('p', 'card-summary'), summary)); card.append(body);
   const tags = element('div', 'card-tags');
@@ -335,6 +388,30 @@ function appendLinkSection(container, label, entries) {
   section.append(ul); container.append(section);
 }
 
+function appendPaperDetails(container, paper) {
+  const section = element('section', 'detail-section');
+  section.append(element('h3', '', '论文与复现'));
+  const details = element('dl', 'paper-details');
+  for (const [label, value] of [
+    ['会议与轨道', [paper.venue, paper.edition, paper.track].join(' · ')],
+    ['作者', paper.authors.join('、')],
+    ['DOI', externalLink(paper.doi, 'https://doi.org/' + paper.doi)],
+    ['数据开放范围', PAPER_DATA[paper.dataset]],
+    ['运行条件', PAPER_RUNTIME[paper.runtime]],
+    ['复现核验', PAPER_VERIFICATION[paper.verification]]
+  ]) {
+    const description = element('dd');
+    description.append(value);
+    details.append(element('dt', '', label), description);
+  }
+  section.append(details);
+  if (paper.report_url) {
+    section.append(element('p', '', paper.report_summary));
+    section.append(externalLink('查看本仓实跑记录', paper.report_url));
+  }
+  container.append(section);
+}
+
 function showResource(resource) {
   const section = SECTIONS.find(s => s.id === resource.section);
   $('detail-category').textContent = section.en.toUpperCase() + ' / ' + section.label;
@@ -349,6 +426,7 @@ function showResource(resource) {
     const overview = appendTextSection(body, '导读摘要', resource.display_summary, 'detail-overview');
     if (resource.summary_source === 'readme') overview.append(element('p', 'detail-small', '本仓导读 · 摘自 README'));
   }
+  if (resource.paper) appendPaperDetails(body, resource.paper);
   appendTextSection(body, '实现机制', resource.mechanism);
   appendTextSection(body, '适合研究什么', resource.use_case);
   const caveats = [resource.caveat, resource.status === 'agenda' ? STATUSES.agenda.help : '', resource.material_review?.note].filter(Boolean);
@@ -571,7 +649,7 @@ for (const [id, key] of Object.entries({ 'mobile-section': 'section', 'mobile-to
 $('filters-open').addEventListener('click', () => { filterDialog.showModal(); modalLock(); });
 $('filters-close').addEventListener('click', () => filterDialog.close());
 $('filters-apply').addEventListener('click', () => { filterDialog.close(); $('results-heading').focus({ preventScroll: true }); });
-$('filters-reset').addEventListener('click', () => change({ section: '', topic: '', lang: '', status: '', tag: '', sort: 'smart' }));
+$('filters-reset').addEventListener('click', () => change({ section: '', topic: '', lang: '', status: '', tag: '', sort: 'smart', ...EMPTY_PAPER_FILTERS }));
 filterDialog.addEventListener('close', modalLock); closeOnBackdrop(filterDialog);
 matchMedia('(max-width: 960px)').addEventListener('change', event => { if (!event.matches && filterDialog.open) filterDialog.close(); });
 $('clear-filters').addEventListener('click', resetFilters);
@@ -653,6 +731,7 @@ try {
   const validIds = new Set(resources.map(r => r.id));
   saved = new Set([...saved].filter(id => validIds.has(id)));
   recent = recentHistory(recent, validIds); buildTagOptions();
+  buildPaperFilters();
   // An evidence-only refresh should not erase the latest batch of additions.
   latest = new Set((data.refresh_history?.find(review => review.added_ids?.length)?.added_ids || []).filter(id => validIds.has(id)));
   const counts = sectionCounts(resources);

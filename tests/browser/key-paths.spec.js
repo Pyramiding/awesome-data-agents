@@ -29,6 +29,42 @@ test.beforeEach(async ({ page }) => {
   page.on('pageerror', error => { throw error; });
 });
 
+test('paper filters share desktop and mobile state and author and DOI resolve in search', async ({ page }) => {
+  await load(page, '?type=research&venue=VLDB&edition=2026&dataset=public&runtime=local');
+  const result = id => page.locator('.resource-card[data-id="' + id + '"]');
+  await expect(result('vldb-2026-prepbench')).toBeVisible();
+  await expect(result('vldb-2026-quwarts')).toBeVisible();
+  await expect(result('vldb-2026-elt-bench')).toHaveCount(0);
+  const mobile = await page.locator('#filters-open').isVisible();
+  if (mobile) await page.locator('#filters-open').click();
+  const fields = page.locator(mobile ? '#mobile-paper-fields' : '#paper-fields');
+  await expect(fields.getByLabel('会议', { exact: true })).toHaveValue('VLDB');
+  await fields.getByLabel('会议', { exact: true }).selectOption('SIGMOD');
+  await fields.getByLabel('数据开放范围').selectOption('sample');
+  if (mobile) await page.locator('#filters-apply').click();
+  await expect(result('sigmod-2026-autoddg')).toBeVisible();
+  await expect(result('vldb-2026-quwarts')).toHaveCount(0);
+  await page.reload();
+  await expect.poll(() => new URL(page.url()).searchParams.get('dataset')).toBe('sample');
+  await result('sigmod-2026-autoddg').locator('.resource-title').click();
+  await expect(page.locator('#detail-body')).toContainText('Haoxiang Zhang');
+  await expect(page.locator('#detail-body').getByRole('link', { name: '10.1145/3786626', exact: true })).toHaveAttribute('href', 'https://doi.org/10.1145/3786626');
+  await page.locator('#close-dialog').click();
+  await page.locator('#clear-filters').click();
+  for (const query of ['Haoxiang Zhang', '10.1145/3786626']) {
+    await page.locator('#search').fill(query);
+    await expect.poll(() => new URL(page.url()).searchParams.get('q')).toBe(query);
+    await expect(result('sigmod-2026-autoddg')).toBeVisible();
+  }
+  await load(page, '?type=research&verification=sample-run');
+  await expect(result('vldb-2026-elt-bench')).toHaveCount(0);
+  const prepBench = result('vldb-2026-prepbench');
+  await expect(prepBench).toContainText('本仓已实跑样例');
+  await prepBench.locator('.resource-title').click();
+  await expect(page.locator('#detail-body').getByRole('link', { name: '查看本仓实跑记录' }))
+    .toHaveAttribute('href', /\/reproductions\/prepbench\.md$/);
+});
+
 test('catalog loads, pagination repeats safely and source links remain usable', async ({ page }) => {
   await load(page);
   await expect(page.locator('#results-heading strong')).toHaveText(String(total));

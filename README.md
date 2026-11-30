@@ -17,7 +17,7 @@ A source-checked guide to AI data agents: architectures, implementations, semant
 | 建立全景认识 / Get oriented | [先看结论](#先看结论) → [2026 十个起点](#2026-十个起点) |
 | 选项目、组件或接入方案 / Choose an implementation | [项目资料路线](PROJECT_GUIDE.md) → [实现选型快表](#选型快表) |
 | 设计自己的 Data Agent / Design a system | [参考架构](#一眼看懂-data-agent) → [工程模式与反模式](#工程模式与反模式) |
-| 评估质量与上线条件 / Evaluate readiness | [Benchmark 选择指南](#benchmark-选择指南) → [设计评审模板](DESIGN_REVIEW.md) |
+| 评估质量与上线条件 / Evaluate readiness | [Benchmark 选择指南](#benchmark-选择指南) · [本仓实跑记录](#论文筛选与本仓实跑) · [设计评审模板](DESIGN_REVIEW.md) |
 | 看公开分享或讲义 / Explore talks and slides | [公开分享导航](TALKS.md) → 按问题选择实录、幻灯片与官方培训入口 |
 | 查新增资料或参与维护 / Follow changes or contribute | [更新记录](UPDATES.md) → [推荐资料 / 提交勘误](https://github.com/Pyramiding/awesome-data-agents/issues/new/choose) |
 
@@ -571,6 +571,16 @@ QCon 上海 **2026-10-22–24** 与 DACon 北京 **10 月 23–24 日**均已举
 | [SQLBot](https://github.com/dataease/SQLBot) | ChatBI 应用 / MCP 提供方 | 术语与 SQL 示例辅助问数，支持工作空间和嵌入式接入；v1.10.3 增加动态检索策略等。 | [FIT2CLOUD modified GPLv3](https://github.com/dataease/SQLBot/blob/main/LICENSE)，含附加条件；2026-10-29 release |
 
 ## 论文与评测
+
+### 论文筛选与本仓实跑
+
+SIGMOD 和 VLDB 最近一批的 **17 篇**支持按作者或 DOI 检索。网页版可叠加会议、届次、数据开放范围、运行条件和复现核验。旧论文仍可在全部论文中浏览。 [打开论文筛选](https://pyramiding.github.io/awesome-data-agents/?type=research&edition=2026#library) · [查看已实跑样例](https://pyramiding.github.io/awesome-data-agents/?type=research&verification=sample-run#library)
+
+| 项目 | 本次运行覆盖 | 记录 |
+|---|---|---|
+| PrepBench | 本地评测器接受参考 CSV，空提交返回 `NOT_FOUND`。 | [环境、命令与实际输出](reproductions/prepbench.md) |
+| AutoDDG | 在 CPU 上为 12 行 × 3 列的公开样例做画像，离线生成 384 字符的描述。 | [环境、命令与实际输出](reproductions/autoddg.md) |
+| QuWARTS | 从两篇原文重复抽取，每次生成 3 条有出处的 SQLite 记录。两次都把同一人的卒日填成了生日。 | [环境、命令与实际输出](reproductions/quwarts.md) |
 
 ### 学术会议论文
 

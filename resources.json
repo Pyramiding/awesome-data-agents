@@ -10190,7 +10190,24 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "SIGMOD",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Congcong Ge",
+          "Yachuan Liu",
+          "Yixuan Tang",
+          "Yifan Zhu",
+          "Yaofeng Tu",
+          "Yunjun Gao"
+        ],
+        "doi": "10.1145/3802020",
+        "dataset": "public",
+        "runtime": "api",
+        "verification": "materials"
+      }
     },
     {
       "id": "sigmod-2026-autoddg",
@@ -10237,7 +10254,25 @@
           "title": "作者开放稿",
           "url": "https://arxiv.org/abs/2502.01050"
         }
-      ]
+      ],
+      "paper": {
+        "venue": "SIGMOD",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Haoxiang Zhang",
+          "Yurong Liu",
+          "Aécio Santos",
+          "Wei-Lun (Allen) Hung",
+          "Juliana Freire"
+        ],
+        "doi": "10.1145/3786626",
+        "dataset": "sample",
+        "runtime": "local-or-api",
+        "verification": "sample-run",
+        "report_url": "https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/autoddg.md",
+        "report_summary": "在 CPU 上读取 12 行 × 3 列的公开样例，完成画像并离线生成 384 字符的描述。"
+      }
     },
     {
       "id": "sigmod-2026-multivis-agent",
@@ -10284,7 +10319,22 @@
           "title": "作者开放稿",
           "url": "https://arxiv.org/abs/2601.18320"
         }
-      ]
+      ],
+      "paper": {
+        "venue": "SIGMOD",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Jinwei Lu",
+          "Yuanfeng Song",
+          "Chen Zhang",
+          "Raymond Chi-Wing Wong"
+        ],
+        "doi": "10.1145/3786670",
+        "dataset": "public",
+        "runtime": "api",
+        "verification": "materials"
+      }
     },
     {
       "id": "sigmod-2026-scaledoc",
@@ -10336,7 +10386,22 @@
           "title": "作者开放稿",
           "url": "https://arxiv.org/abs/2509.12610"
         }
-      ]
+      ],
+      "paper": {
+        "venue": "SIGMOD",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Hengrui Zhang",
+          "Yulong Hui",
+          "Yihao Liu",
+          "Huanchen Zhang"
+        ],
+        "doi": "10.1145/3802106",
+        "dataset": "sample",
+        "runtime": "api",
+        "verification": "materials"
+      }
     },
     {
       "id": "sigmod-2026-deepeye-sql",
@@ -10388,7 +10453,23 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "SIGMOD",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Boyan Li",
+          "Chong Chen",
+          "Zhujun Xue",
+          "Yinan Mei",
+          "Yuyu Luo"
+        ],
+        "doi": "10.1145/3802035",
+        "dataset": "public",
+        "runtime": "api",
+        "verification": "materials"
+      }
     },
     {
       "id": "sigmod-2026-diver",
@@ -10430,7 +10511,26 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "SIGMOD",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Yafeng Nan",
+          "Haifeng Sun",
+          "Zirui Zhuang",
+          "Qi Qi",
+          "Guojun Chu",
+          "Jianxin Liao",
+          "Dan Pei",
+          "Jingyu Wang"
+        ],
+        "doi": "10.1145/3786640",
+        "dataset": "public",
+        "runtime": "api",
+        "verification": "materials"
+      }
     },
     {
       "id": "sigmod-2026-value-linking-analysis",
@@ -10477,7 +10577,21 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "SIGMOD",
+        "edition": "2026",
+        "track": "Experiments & Analysis",
+        "authors": [
+          "Apostolos Koukouvinis",
+          "George Katsogiannis-Meimarakis",
+          "Georgia Koutrika"
+        ],
+        "doi": "10.1145/3802029",
+        "dataset": "public",
+        "runtime": "local-or-api",
+        "verification": "materials"
+      }
     },
     {
       "id": "sigmod-2026-agenttune",
@@ -10524,7 +10638,28 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "SIGMOD",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Yiyan Li",
+          "Haoyang Li",
+          "Jing Zhang",
+          "Renata Borovica-Gajic",
+          "Shuai Wang",
+          "Tieying Zhang",
+          "Jianjun Chen",
+          "Rui Shi",
+          "Cuiping Li",
+          "Hong Chen"
+        ],
+        "doi": "10.1145/3769758",
+        "dataset": "sample",
+        "runtime": "api",
+        "verification": "materials"
+      }
     },
     {
       "id": "vldb-2026-elt-bench",
@@ -10570,7 +10705,21 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "VLDB",
+        "edition": "2026",
+        "track": "Experiments, Analysis & Benchmarks",
+        "authors": [
+          "Tengjun Jin",
+          "Yuxuan Zhu",
+          "Daniel Kang"
+        ],
+        "doi": "10.14778/3773749.3773750",
+        "dataset": "public",
+        "runtime": "service",
+        "verification": "materials"
+      }
     },
     {
       "id": "vldb-2026-prepbench",
@@ -10606,7 +10755,24 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "VLDB",
+        "edition": "2026",
+        "track": "Experiments, Analysis & Benchmarks",
+        "authors": [
+          "Jingzhe Xu",
+          "Rui Wang",
+          "Jiannan Wang",
+          "Guoliang Li"
+        ],
+        "doi": "10.14778/3828612.3828638",
+        "dataset": "public",
+        "runtime": "local-or-api",
+        "verification": "sample-run",
+        "report_url": "https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/prepbench.md",
+        "report_summary": "本地评测器接受参考 CSV（退出码 0），拒绝空提交（NOT_FOUND，退出码 1）。本次覆盖评分环节。"
+      }
     },
     {
       "id": "vldb-2026-deepprep",
@@ -10642,7 +10808,28 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "VLDB",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Meihao Fan",
+          "Ju Fan",
+          "Yuxin Zhang",
+          "Shaolei Zhang",
+          "Xiaoyong Du",
+          "Jie Song",
+          "Peng Li",
+          "Fuxin Jiang",
+          "Tieying Zhang",
+          "Jianjun Chen"
+        ],
+        "doi": "10.14778/3836663.3836695",
+        "dataset": "public",
+        "runtime": "api",
+        "verification": "materials"
+      }
     },
     {
       "id": "vldb-2026-sembench",
@@ -10683,7 +10870,33 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "VLDB",
+        "edition": "2026",
+        "track": "Experiments, Analysis & Benchmarks",
+        "authors": [
+          "Jiale Lao",
+          "Andreas Zimmerer",
+          "Olga Ovcharenko",
+          "Tianji Cong",
+          "Matthew Russo",
+          "Gerardo Vitagliano",
+          "Michael Cochez",
+          "Fatma Özcan",
+          "Gautam Gupta",
+          "Thibaud Hottelier",
+          "H. V. Jagadish",
+          "Kris Kissel",
+          "Sebastian Schelter",
+          "Andreas Kipf",
+          "Immanuel Trummer"
+        ],
+        "doi": "10.14778/3811243.3811249",
+        "dataset": "public",
+        "runtime": "api",
+        "verification": "materials"
+      }
     },
     {
       "id": "vldb-2026-abacus",
@@ -10724,7 +10937,25 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "VLDB",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Matthew Russo",
+          "Chunwei Liu",
+          "Sivaprasad Sudhir",
+          "Gerardo Vitagliano",
+          "Michael Cafarella",
+          "Tim Kraska",
+          "Samuel Madden"
+        ],
+        "doi": "10.14778/3796195.3796215",
+        "dataset": "public",
+        "runtime": "api",
+        "verification": "materials"
+      }
     },
     {
       "id": "vldb-2026-quwarts",
@@ -10765,7 +10996,23 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "VLDB",
+        "edition": "2026",
+        "track": "Demo",
+        "authors": [
+          "Aritra Mazumder",
+          "Whanhee Cho",
+          "Anna Fariha"
+        ],
+        "doi": "10.14778/3827998.3828058",
+        "dataset": "public",
+        "runtime": "local",
+        "verification": "sample-run",
+        "report_url": "https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/quwarts.md",
+        "report_summary": "以本地 Qwen2.5 0.5B 两次抽取两篇原文，每次得到 3 条可追溯的 SQLite 记录。两次均误把同一人的卒日填入生日字段，重跑还出现一个缺失日期。"
+      }
     },
     {
       "id": "vldb-2026-opensql",
@@ -10806,7 +11053,23 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "VLDB",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Ruilin Hu",
+          "Yuyu Luo",
+          "Guoliang Li",
+          "Shuangqiao Wu",
+          "Yun Luo"
+        ],
+        "doi": "10.14778/3801059.3801074",
+        "dataset": "public",
+        "runtime": "unverified",
+        "verification": "materials"
+      }
     },
     {
       "id": "vldb-2026-nl2sqlbench",
@@ -10842,7 +11105,24 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "VLDB",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Shizheng Hou",
+          "Wenqi Pei",
+          "Nuo Chen",
+          "Quang-Trung Ta",
+          "Peng Lu",
+          "Beng Chin Ooi"
+        ],
+        "doi": "10.14778/3796195.3796211",
+        "dataset": "public",
+        "runtime": "api",
+        "verification": "materials"
+      }
     },
     {
       "id": "vldb-2026-llm-autodp",
@@ -10883,10 +11163,58 @@
       "language": "en",
       "status": "published",
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "paper": {
+        "venue": "VLDB",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Wei Huang",
+          "Anda Cheng",
+          "Yinggui Wang",
+          "Lei Wang",
+          "Tao Wei"
+        ],
+        "doi": "10.14778/3796195.3796196",
+        "dataset": "sample",
+        "runtime": "local",
+        "verification": "materials"
+      }
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-sigmod-vldb-paper-reproduction",
+      "kind": "evidence-refresh",
+      "as_of": "2026-11-30",
+      "window_start": "2026-11-30",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "97e1e0e0d026c01be055ec501aa75522d579c855",
+      "previous_total": 354,
+      "added_total": 0,
+      "updated_total": 17,
+      "added_ids": [],
+      "updated_ids": [
+        "sigmod-2026-bat",
+        "sigmod-2026-autoddg",
+        "sigmod-2026-multivis-agent",
+        "sigmod-2026-scaledoc",
+        "sigmod-2026-deepeye-sql",
+        "sigmod-2026-diver",
+        "sigmod-2026-value-linking-analysis",
+        "sigmod-2026-agenttune",
+        "vldb-2026-elt-bench",
+        "vldb-2026-prepbench",
+        "vldb-2026-deepprep",
+        "vldb-2026-sembench",
+        "vldb-2026-abacus",
+        "vldb-2026-quwarts",
+        "vldb-2026-opensql",
+        "vldb-2026-nl2sqlbench",
+        "vldb-2026-llm-autodp"
+      ],
+      "review_note": "Added publication metadata and artifact classifications for the SIGMOD/VLDB batch and linked original run reports to their observed scope."
+    },
     {
       "id": "2026-11-30-sigmod-vldb",
       "kind": "thematic-enrichment",

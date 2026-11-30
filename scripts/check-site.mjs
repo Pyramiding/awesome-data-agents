@@ -25,4 +25,10 @@ for (const match of app.matchAll(/\$\('([^']+)'\)/g)) assert(ids.includes(match[
 assert(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), 'Keep executable scripts in local files');
 assert(html.includes('script-src \'self\''), 'Missing script policy');
 assert(fs.existsSync(path.join(root, '.nojekyll')), 'Missing static Pages marker');
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'resources.json'), 'utf8'));
+for (const { id, paper } of catalog.resources) {
+  if (!paper?.report_url) continue;
+  const report = /^https:\/\/github\.com\/Pyramiding\/awesome-data-agents\/blob\/main\/(reproductions\/[a-z0-9-]+\.md)$/.exec(paper.report_url)?.[1];
+  assert(report && fs.existsSync(path.join(root, report)), 'Missing local run report for ' + id);
+}
 console.log('Site checks passed: assets, anchors, unique IDs, module syntax and static Pages entry.');
