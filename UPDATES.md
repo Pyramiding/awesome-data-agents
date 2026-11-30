@@ -4,9 +4,16 @@
 
 这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
 
+## SIGMOD VLDB 论文
+
+- 补录 **17 篇**，累计 **337 → 354 条**。SIGMOD 2026 8 篇、VLDB 2026 9 篇，含 1 篇演示论文。 [README 论文表](README.md#sigmod-vldb-论文) · [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/8cb1865fb1d754edc8f3ac6d1abc6b306d4cb70b)
+- **出版状态** 按出版方在线日期记录 PACMMOD 与 PVLDB，保留报告届次。AgentTune 归入 SIGMOD 2026，于 2025-12-05 在线发表。 [SIGMOD 论文名单](https://2026.sigmod.org/sigmod_papers.shtml) · [VLDB 日程与论文](https://vldb.org/2026/program.html)
+- **复现条件** ELT-Bench 固定正式论文的工件版本，Abacus 附按论文结果表整理的脚本，AutoDDG 可从作者小样例跑起。OpenSQL 的论文权重未核实到可下载入口。
+- **已有条目** 在原条目补入 DeepEye 演示论文和 CIDR 标注纠错研究的 VLDB 扩展版，同时更正 HIPPO 对应的训练脚本路径。
+
 ## CIDR EDBT DASFAA 论文
 
-- 补录 **11 篇**，累计 **326 → 337 条**。CIDR 2026 4 篇、EDBT 2026 5 篇、DASFAA 2026 与 2025 各 1 篇。 [README 论文表](README.md#cidr-edbt-dasfaa-论文) · [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/009b595d942370c0ac0649860fc4607b7e513d76)
+- 补录 **11 篇**，累计 **326 → 337 条**。CIDR 2026 4 篇、EDBT 2026 5 篇、DASFAA 2026 与 2025 各 1 篇。 [README 论文表](README.md#cidr-edbt-dasfaa-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/8cb1865fb1d754edc8f3ac6d1abc6b306d4cb70b#cidr-edbt-dasfaa-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/009b595d942370c0ac0649860fc4607b7e513d76)
 - **出版状态** CIDR 采用官方报告日期，EDBT 采用论文集卷期日期，DASFAA 采用 Springer 首次在线出版日期。EDBT 2026 第 1 期于 2025-06-26 出版，DASFAA 2025 的 PET-SQL 于 2026-01-02 上线。
 - **复现条件** 逐项给出作者代码、数据和运行入口。CIDR 的标注纠错工件对应后续扩展版，Sentence-to-Model 公开插件对应可运行的工作流，相关条目已注明覆盖范围。
 

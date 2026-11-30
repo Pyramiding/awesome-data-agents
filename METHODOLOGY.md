@@ -6,7 +6,7 @@
 - Latest targeted evidence review: **2026-11-30**, MotherDuck playback entry and SLayer pinned license and package metadata
 - Latest incremental review: **2026-11-25–2026-11-30**, covering hands-on engineering write-ups, talk materials, and implementation releases. Earlier additions retain their original dates. The review revisits the prior cutoff day to cover publications with day-level dates.
 - Latest thematic enrichment: **2026-11-01–2026-11-30**, adding previously uncatalogued engineering cases, talk materials, open-source implementations, and research papers at their original dates
-- Latest paper artifact review: **2026-11-30**, checking CIDR, EDBT and DASFAA proceedings, author implementations, data access and the scope of documented reproduction steps.
+- Latest paper artifact review: **2026-11-30**, checking SIGMOD and VLDB proceedings, publication dates, author code, public data, and the scope of documented reproduction.
 - Latest targeted addition: **2026-11-22**, the ISC data-agent general-requirements consultation draft only; original notice date and snapshot cutoff retained, not a full-catalog recheck
 - Scope: Data Agents for analytics, data science, data engineering, data management, and data governance
 - Default evidence: the author, project, vendor, paper, or conference's own page

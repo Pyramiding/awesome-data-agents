@@ -1380,7 +1380,18 @@
         "validator",
         "optimizer",
         "apache-2.0"
-      ]
+      ],
+      "related_materials": [
+        {
+          "title": "SIGMOD 2026 Demo 正式论文",
+          "url": "https://doi.org/10.1145/3788853.3801612"
+        },
+        {
+          "title": "作者开放稿",
+          "url": "https://arxiv.org/abs/2603.28889"
+        }
+      ],
+      "last_verified": "2026-11-30"
     },
     {
       "id": "openai-cookbook-data-analyst",
@@ -9679,6 +9690,10 @@
       "date_evidence": "CIDR 2026 官方日程列出本场报告，会议报告日期为 2026-01-19。",
       "related_materials": [
         {
+          "title": "VLDB 2026 扩展版正式论文",
+          "url": "https://www.vldb.org/pvldb/vol19/p931-jin.pdf"
+        },
+        {
           "title": "官方报告讲稿（扩展版题名）",
           "url": "https://www.cidrdb.org/cidr2026/slides/Kang-16.pdf"
         }
@@ -10059,11 +10074,11 @@
       ],
       "summary": "用文本和表格截图构造偏好样本，通过 DPO 改进模型对表格结构的理解，并在表格问答与事实核验上评估。",
       "use_case": "在接入截图、报表和 CSV 的 Agent 中，用同题不同表示检查模型的数据理解。",
-      "caveat": "可用作者权重试跑推理和评测。README 所列 train.bash 未随固定版本提供，完整重训需另行准备训练入口。",
+      "caveat": "README 将训练脚本写为 train.bash，固定版本中的实际路径是 scripts/train.sh。推理和训练前均需配置模型和图像数据路径，重训另需配置偏好数据与运行参数。",
       "reading_path": [
         {
           "title": "固定代码、权重与运行说明",
-          "url": "https://github.com/NEUIR/HIPPO/blob/9081ca8e9f9057d3c8ee83c7577999bdcd3b804e/README.md#reproduce",
+          "url": "https://github.com/NEUIR/HIPPO/blob/9081ca8e9f9057d3c8ee83c7577999bdcd3b804e/README.md",
           "focus": "准备表格图片和权重，用 scripts/inference.sh 推理，再用 MMTab_evaluation.ipynb 评测。"
         },
         {
@@ -10073,8 +10088,13 @@
         },
         {
           "title": "作者发布的 DPO 偏好数据",
-          "url": "https://huggingface.co/datasets/HaolanWang/HIPPO",
+          "url": "https://huggingface.co/datasets/HaolanWang/HIPPO/tree/main",
           "focus": "查看作者构造的偏好样本，结合仓库的 construct_dpo_data.bash 检查数据处理。"
+        },
+        {
+          "title": "DPO 训练脚本",
+          "url": "https://github.com/NEUIR/HIPPO/blob/9081ca8e9f9057d3c8ee83c7577999bdcd3b804e/scripts/train.sh",
+          "focus": "作者 README 将脚本写为 train.bash，实际为 scripts/train.sh。运行前需把占位符换成模型、数据路径和训练参数。"
         }
       ],
       "related_materials": [
@@ -10130,9 +10150,779 @@
       "status": "published",
       "added_on": "2026-11-30",
       "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sigmod-2026-bat",
+      "title": "BAT: Target-Instance-Free Data Preparation Synthesis via LLM-Driven Tree Search",
+      "date": "2026-05-18",
+      "tags": [
+        "data-preparation",
+        "data-engineering",
+        "pipeline",
+        "evaluation"
+      ],
+      "summary": "把自然语言需求与目标表结构作为条件，搜索由多个转换步骤组成的流水线，用实际执行反馈验证候选流程。",
+      "use_case": "在只有源表和目标表结构时，为数据准备 Agent 建立可比较的合成与验证流程。",
+      "caveat": "需要配置模型 API。随附小样本可用于阅读目录，完整实验从作者数据归档开始。",
+      "reading_path": [
+        {
+          "title": "作者代码与运行说明",
+          "url": "https://github.com/ZJU-DAILY/BAT/blob/9dcda6498173f65400509a3d3383715e74a178e5/README.md#quickstart",
+          "focus": "查看 scripts/run_mcts.sh 与 scripts/eval_mcts.sh 的输入、生成流程和评测。"
+        },
+        {
+          "title": "实验数据归档",
+          "url": "https://drive.google.com/file/d/1mkFwOzdKuDVA4Y9fdX08KgRpZVVkJZXk/view?usp=sharing",
+          "focus": "下载作者准备的 benchmark 数据包。"
+        },
+        {
+          "title": "公开数据转换基准",
+          "url": "https://github.com/asu-cactus/Data_Transformation_Benchmark",
+          "focus": "查看论文所用的原始数据转换任务及输入。"
+        }
+      ],
+      "organization": "SIGMOD 2026 · Research",
+      "url": "https://doi.org/10.1145/3802020",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3802020",
+      "date_evidence": "SIGMOD 2026 正式接收，PACMMOD 4(3)；采用 Crossref 所列在线出版日期 2026-05-18。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sigmod-2026-autoddg",
+      "title": "AutoDDG: Automated Dataset Description Generation using Large Language Models",
+      "organization": "SIGMOD 2026 · Research",
+      "url": "https://doi.org/10.1145/3786626",
+      "date": "2026-04-07",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3786626",
+      "date_evidence": "SIGMOD 2026 正式接收，PACMMOD 4(1)；采用 Crossref 所列在线出版日期 2026-04-07。",
+      "tags": [
+        "data-catalog",
+        "metadata",
+        "data-discovery",
+        "evaluation"
+      ],
+      "summary": "把数据集统计、列语义和样本值转成检索或阅读用的自然语言描述。",
+      "use_case": "给表目录补齐自动生成的描述，再对照表画像发现描述中的遗漏或错误。",
+      "caveat": "固定代码提供 CSV 示例与 notebook。论文使用的 ECIR-DDG、NTCIR-DDG 检索基准未核实到随附数据。",
+      "reading_path": [
+        {
+          "title": "作者代码与 Quick Start notebook",
+          "url": "https://github.com/VIDA-NYU/AutoDDG/blob/f286ac697bdb0a199eac1ce0778401f30341b4bb/examples/quick_start.ipynb",
+          "focus": "对照统计和列语义画像，运行描述生成与评估流程。"
+        },
+        {
+          "title": "可运行的 CSV 样例",
+          "url": "https://github.com/VIDA-NYU/AutoDDG/blob/f286ac697bdb0a199eac1ce0778401f30341b4bb/examples/clark_dataset.csv",
+          "focus": "使用 notebook 读取的同版本输入。"
+        },
+        {
+          "title": "已发布的 Python 包",
+          "url": "https://pypi.org/project/autoddg/",
+          "focus": "核对安装入口与运行条件。"
+        }
+      ],
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "related_materials": [
+        {
+          "title": "作者开放稿",
+          "url": "https://arxiv.org/abs/2502.01050"
+        }
+      ]
+    },
+    {
+      "id": "sigmod-2026-multivis-agent",
+      "title": "MultiVis-Agent: A Multi-Agent Framework with Logic Rules for Reliable and Comprehensive Cross-Modal Data Visualization",
+      "date": "2026-04-07",
+      "tags": [
+        "data-visualization",
+        "multi-agent",
+        "evaluation",
+        "benchmark"
+      ],
+      "summary": "结合多个 Agent 与规则约束，处理来自文本、表格和图像的可视化需求。公开基准提供输入、参考与运行脚本。",
+      "use_case": "检查图表 Agent 是否正确选取字段、汇总数据与表达结果，并保留可供评估的中间产物。",
+      "caveat": "随附基准含样例和参考，部分任务另需 Spider 数据库。模型与运行配置会影响结果。",
+      "reading_path": [
+        {
+          "title": "作者代码与运行说明",
+          "url": "https://github.com/Jinwei-Lu/MultiVis/blob/95611327982351eec84e1d1de43b0c531446906d/README.md#quick-start",
+          "focus": "按文档分别执行 run_system.py、run_metric.py，或用 app.py 看本地工作流。"
+        },
+        {
+          "title": "MultiVis-Bench 数据",
+          "url": "https://github.com/Jinwei-Lu/MultiVis/tree/95611327982351eec84e1d1de43b0c531446906d/MultiVis-Bench",
+          "focus": "核对对话任务、图片与参考实现。"
+        },
+        {
+          "title": "Spider 数据",
+          "url": "https://yale-lily.github.io/spider",
+          "focus": "准备部分任务需要的数据库。"
+        }
+      ],
+      "organization": "SIGMOD 2026 · Research",
+      "url": "https://doi.org/10.1145/3786670",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3786670",
+      "date_evidence": "SIGMOD 2026 正式接收，PACMMOD 4(1)；采用 Crossref 所列在线出版日期 2026-04-07。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "related_materials": [
+        {
+          "title": "作者开放稿",
+          "url": "https://arxiv.org/abs/2601.18320"
+        }
+      ]
+    },
+    {
+      "id": "sigmod-2026-scaledoc",
+      "title": "ScaleDoc: Scaling LLM-based Predicates over Large Document Collections",
+      "date": "2026-05-18",
+      "tags": [
+        "semantic-query",
+        "document-processing",
+        "retrieval",
+        "optimization"
+      ],
+      "summary": "将自然语言谓词应用到大文档集合，用可控的模型调用开销实现语义过滤，并以多个公开语料对照输出质量。",
+      "use_case": "评估分析 Agent 的文档过滤层，对比全集调用和更轻量的执行路径。",
+      "caveat": "作者随代码提供三组查询。完整基准需自行下载原始文档，并按说明用参考模型生成标签。",
+      "reading_path": [
+        {
+          "title": "作者代码与数据准备",
+          "url": "https://github.com/Seurgul/ScaleDoc/blob/33d6e815a84f9ac295336d6ece97f66adab5fa51/README.md#data-preparation",
+          "focus": "先准备语料与标注，再按文档用 run_single.sh 执行。"
+        },
+        {
+          "title": "GovReport 语料",
+          "url": "https://gov-report-data.github.io/",
+          "focus": "获取报告级长文档与公开数据说明。"
+        },
+        {
+          "title": "BigPatent 语料",
+          "url": "https://evasharma.github.io/bigpatent/",
+          "focus": "对照另一组专利文档输入与切分。"
+        },
+        {
+          "title": "作者查询集",
+          "url": "https://github.com/Seurgul/ScaleDoc/tree/33d6e815a84f9ac295336d6ece97f66adab5fa51/dataset",
+          "focus": "从 query.json 查看公开实验查询，按说明另行生成标签。"
+        }
+      ],
+      "organization": "SIGMOD 2026 · Research",
+      "url": "https://doi.org/10.1145/3802106",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3802106",
+      "date_evidence": "SIGMOD 2026 正式接收，PACMMOD 4(3)；采用 Crossref 所列在线出版日期 2026-05-18。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "related_materials": [
+        {
+          "title": "作者开放稿",
+          "url": "https://arxiv.org/abs/2509.12610"
+        }
+      ]
+    },
+    {
+      "id": "sigmod-2026-deepeye-sql",
+      "title": "DeepEye-SQL: A Software-Engineering-Inspired Text-to-SQL Framework",
+      "date": "2026-05-18",
+      "tags": [
+        "text-to-sql",
+        "sql-validation",
+        "schema-linking",
+        "evaluation"
+      ],
+      "summary": "按软件工程阶段组织 Text-to-SQL，让查询生成与候选校验有独立输入输出。作者提供 BIRD、Spider 和 Spider 2.0 的分库运行说明与部分已有预测。",
+      "use_case": "把 Agent 的 SQL 生成链路拆成可检查的环节，并用已有预测与重跑结果对照。",
+      "caveat": "运行需配置兼容模型 API。BIRD 或 Spider 的检索设置另需嵌入服务或索引，Spider 2.0 需按所选后端设置数据库。",
+      "reading_path": [
+        {
+          "title": "作者代码与各数据集运行说明",
+          "url": "https://github.com/HKUSTDial/DeepEye-SQL/blob/252ab45a7adf9f88fb93d1ff27ca019d20f0449a/docs/README.md",
+          "focus": "先选 BIRD、Spider 或 Spider 2.0，再按分库文档准备索引、模型和执行环境。"
+        },
+        {
+          "title": "BIRD 数据",
+          "url": "https://bird-bench.github.io/",
+          "focus": "下载公开开发集及对应的数据库。"
+        },
+        {
+          "title": "Spider 2.0 数据与后端说明",
+          "url": "https://spider2-sql.github.io/",
+          "focus": "选与运行文档对应的基准和数据库引擎。"
+        },
+        {
+          "title": "作者公开预测",
+          "url": "https://github.com/HKUSTDial/DeepEye-SQL/tree/252ab45a7adf9f88fb93d1ff27ca019d20f0449a/results",
+          "focus": "核对作者已发布的预测与评测输入。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放稿",
+          "url": "https://arxiv.org/abs/2510.17586"
+        }
+      ],
+      "organization": "SIGMOD 2026 · Research",
+      "url": "https://doi.org/10.1145/3802035",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3802035",
+      "date_evidence": "SIGMOD 2026 正式接收，PACMMOD 4(3)；采用 Crossref 所列在线出版日期 2026-05-18。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sigmod-2026-diver",
+      "title": "DIVER: A Robust Text-to-SQL System with Dynamic Interactive Value Linking and Evidence Reasoning",
+      "date": "2026-04-07",
+      "tags": [
+        "text-to-sql",
+        "value-linking",
+        "tool-use",
+        "evaluation"
+      ],
+      "summary": "用动态查询查找与自然语言描述对应的数据库值，整合执行结果和证据，以应对简称、格式差异和条件值歧义。",
+      "use_case": "排查 SQL Agent 查询结构正确、过滤条件却匹配不到数据的情况。",
+      "caveat": "需要准备 BIRD 开发集与可用的模型端点，重跑结果与模型配置相关。",
+      "reading_path": [
+        {
+          "title": "作者代码与运行说明",
+          "url": "https://github.com/thatmee/DIVER/blob/0446ca9c5e0466eaa2ed75d36310ec31166228dc/README.md#to-run-diver",
+          "focus": "按步骤准备 BIRD 数据、配置模型，观察运行过程的取值与证据。"
+        },
+        {
+          "title": "BIRD 数据",
+          "url": "https://bird-bench.github.io/",
+          "focus": "用公开问题和 SQLite 数据库检查取值链路。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放稿",
+          "url": "https://arxiv.org/abs/2602.12064"
+        }
+      ],
+      "organization": "SIGMOD 2026 · Research",
+      "url": "https://doi.org/10.1145/3786640",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3786640",
+      "date_evidence": "SIGMOD 2026 正式接收，PACMMOD 4(1)；采用 Crossref 所列在线出版日期 2026-04-07。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sigmod-2026-value-linking-analysis",
+      "title": "Comparison and Analysis of Value Linking in Text-to-SQL systems: [Experiments & Analysis]",
+      "date": "2026-05-18",
+      "tags": [
+        "text-to-sql",
+        "value-linking",
+        "evaluation",
+        "artifact"
+      ],
+      "summary": "系统比较 Text-to-SQL 值链接方法，用公开数据库和索引把候选值召回与下游执行分开评测。",
+      "use_case": "从可单独运行的检索实验判断搜索策略与索引选择，再决定是否加模型调用。",
+      "caveat": "索引和检索实验可独立执行，完整模型对照按工件说明另配模型服务。",
+      "reading_path": [
+        {
+          "title": "作者代码与实验说明",
+          "url": "https://github.com/athenarc/experimental-analysis-of-value-linking/blob/089b11d9944d6d0f7daef178baa30014bec856bf/README.md",
+          "focus": "先对照数据和索引，再逐步执行值检索和 SQL 评测。"
+        },
+        {
+          "title": "公开扰动任务与基准样例",
+          "url": "https://github.com/athenarc/experimental-analysis-of-value-linking/tree/089b11d9944d6d0f7daef178baa30014bec856bf/assets/all_benchmarks_human",
+          "focus": "查看随代码提供的基准查询与人类标注的扰动样例。"
+        },
+        {
+          "title": "公开数据库与预建索引",
+          "url": "https://huggingface.co/datasets/ValueLinking/value_linking_assets",
+          "focus": "获取预构建材料并检查文档中的数据目录。"
+        }
+      ],
+      "organization": "SIGMOD 2026 · Experiments & Analysis",
+      "url": "https://doi.org/10.1145/3802029",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3802029",
+      "date_evidence": "SIGMOD 2026 正式接收，PACMMOD 4(3)；采用 Crossref 所列在线出版日期 2026-05-18。",
+      "related_materials": [
+        {
+          "title": "作者开放稿",
+          "url": "https://zenodo.org/records/21221700"
+        }
+      ],
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "sigmod-2026-agenttune",
+      "title": "AgentTune: An Agent-Based Large Language Model Framework for Database Knob Tuning",
+      "date": "2025-12-05",
+      "tags": [
+        "database-administration",
+        "multi-agent",
+        "optimization",
+        "benchmark"
+      ],
+      "summary": "让多个角色协作推荐数据库配置，并通过负载执行反馈评估参数选择。作者提供 MySQL 5.7 环境和多组公开工作负载的准备说明。",
+      "use_case": "在独立数据库实例上，用固定工作负载比较默认配置和 Agent 推荐配置。",
+      "caveat": "作者实现需要 MySQL 5.7、Python 3.10 和模型服务。跨数据库与私有工作负载对照需按各自环境配置。",
+      "reading_path": [
+        {
+          "title": "作者代码与 Quick Start",
+          "url": "https://github.com/intlyy/AgentTune/blob/9b68872434665ef552b98999b05a785cb5d7aa4c/README.md#quick-start",
+          "focus": "按文档准备独立 MySQL 环境和工作负载，检查 run.bash 生成的调优记录。"
+        },
+        {
+          "title": "Sysbench 工作负载",
+          "url": "https://github.com/akopytov/sysbench",
+          "focus": "生成 OLTP 测试数据和负载，建立可重复的对比。"
+        },
+        {
+          "title": "Join Order Benchmark",
+          "url": "https://github.com/winkyao/join-order-benchmark",
+          "focus": "取得查询集与 IMDb 数据装载说明。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "作者开放稿",
+          "url": "https://renata.borovica-gajic.com/data/2026_sigmod.pdf"
+        }
+      ],
+      "organization": "SIGMOD 2026 · Research",
+      "url": "https://doi.org/10.1145/3769758",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.1145/3769758",
+      "date_evidence": "SIGMOD 2026 正式接收，PACMMOD 3(6)；采用 Crossref 所列在线出版日期 2025-12-05。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "vldb-2026-elt-bench",
+      "title": "ELT-Bench: An End-to-End Benchmark for Evaluating AI Agents on ELT Pipelines",
+      "date": "2026-03-17",
+      "url": "https://www.vldb.org/pvldb/vol19/p84-jin.pdf",
+      "tags": [
+        "data-engineering",
+        "benchmark",
+        "evaluation",
+        "pipeline"
+      ],
+      "summary": "把抽取、加载与转换放在同一个 Agent 评测流程中，从数据源到最终分析表检查生成流水线是否正确。",
+      "use_case": "用独立的 ELT 任务定位流程失败在数据接入、转换逻辑还是结果验收。",
+      "caveat": "这里固定的是正式论文原版 ELT-Bench。完整环境涉及 Docker 与数据库服务，Snowflake 任务还需相应访问条件。",
+      "reading_path": [
+        {
+          "title": "论文原版代码与环境说明",
+          "url": "https://github.com/uiuc-kang-lab/ELT-Bench/blob/f11d73620800a3baccde5a62731e648526b2998b/README.md#environment-setup",
+          "focus": "从论文分支的环境步骤开始，配置相关数据源后用 evaluation/eva.py 对照产物。"
+        },
+        {
+          "title": "API 数据包",
+          "url": "https://drive.google.com/file/d/1-Gv5g_Yg_YrR-NxH4s2tSEK3VhJQc2Q0/view",
+          "focus": "准备原版提取阶段用的模拟数据。"
+        },
+        {
+          "title": "数据库数据包",
+          "url": "https://drive.google.com/file/d/11vQqNEWXoPG6sjKytAn7TtFLDMiQa17I/view",
+          "focus": "准备数据库来源及相应环境。"
+        },
+        {
+          "title": "评测真值包",
+          "url": "https://drive.google.com/file/d/1qVAzU3kgn_G72QQ4b5zt3e1hwkQcSgDq/view",
+          "focus": "按原版设置检查生成表与参考结果。"
+        }
+      ],
+      "organization": "VLDB 2026 · Experiments, Analysis & Benchmarks",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.14778/3773749.3773750",
+      "date_evidence": "PVLDB 第 19 卷第 2 期，采用 Crossref 所列在线出版日期 2026-03-17。为 VLDB 2026 正式会议论文。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "vldb-2026-prepbench",
+      "title": "PrepBench: How Far Are We from Natural-Language-Driven Data Preparation?",
+      "date": "2026-09-03",
+      "url": "https://www.vldb.org/pvldb/vol19/p2866-wang.pdf",
+      "tags": [
+        "data-preparation",
+        "benchmark",
+        "evaluation",
+        "workflow"
+      ],
+      "summary": "从实际公开数据准备挑战扩展出任务，单独评估意图澄清、转换代码生成与可解释工作流生成。",
+      "use_case": "从一组公开 CSV 开始，让 Agent 提交结果与工作流，比较错误来自理解歧义还是执行。",
+      "caveat": "本地可先验证提交和输出。要重现论文的交互与模型对照，需要按文档配置用户模拟与模型服务。",
+      "reading_path": [
+        {
+          "title": "作者代码、基线与评测说明",
+          "url": "https://github.com/TsinghuaDatabaseGroup/prepbench/blob/993a3139da932e144d588f7b775d092827fc89c8/README.md#quickstart",
+          "focus": "先跑准备与提交评测，再选代码生成或对话基线。"
+        },
+        {
+          "title": "数据与工作区说明",
+          "url": "https://github.com/TsinghuaDatabaseGroup/prepbench/blob/993a3139da932e144d588f7b775d092827fc89c8/docs/DATASET.md",
+          "focus": "确认公开任务输入、参考输出、交互与工作流评测文件。"
+        }
+      ],
+      "organization": "VLDB 2026 · Experiments, Analysis & Benchmarks",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.14778/3828612.3828638",
+      "date_evidence": "PVLDB 第 19 卷第 10 期，采用 Crossref 所列在线出版日期 2026-09-03。为 VLDB 2026 正式会议论文。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "vldb-2026-deepprep",
+      "title": "DeepPrep: An LLM-Powered Agentic System for Autonomous Data Preparation",
+      "date": "2026-09-04",
+      "url": "https://www.vldb.org/pvldb/vol19/p3371-fan.pdf",
+      "tags": [
+        "data-preparation",
+        "tool-use",
+        "pipeline",
+        "evaluation"
+      ],
+      "summary": "从高层自然语言要求生成数据准备流程，执行算子后检查中间结果，遇到错误时回退并改写后续步骤。",
+      "use_case": "用带噪的公开表比较线性执行和可回退规划在多步数据准备中的错误传播。",
+      "caveat": "在 Quick Start 中先配置模型服务和数据路径。作者公开的合成数据可用于评测，完整训练与各模型对照需要独立计算资源。",
+      "reading_path": [
+        {
+          "title": "作者代码与评测运行说明",
+          "url": "https://github.com/ruc-datalab/DeepPrep/blob/b4e64b0b7997391bf91c0f614dccfbad03610ecf/README.md#-quick-start",
+          "focus": "配置模型与数据路径，按文档运行 example/mulprocess_eval/main.py 检查流程和结果。"
+        },
+        {
+          "title": "Synth-Spider 与 Synth-Bird 数据包",
+          "url": "https://huggingface.co/fmh1art/DeepPrep_Dataset/tree/main",
+          "focus": "获取作者准备的原始表、准备任务与评测输入。"
+        }
+      ],
+      "organization": "VLDB 2026 · Research",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.14778/3836663.3836695",
+      "date_evidence": "PVLDB 第 19 卷第 11 期，采用 Crossref 所列在线出版日期 2026-09-04。为 VLDB 2026 正式会议论文。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "vldb-2026-sembench",
+      "title": "SemBench: A Benchmark for Semantic Query Processing Engines",
+      "date": "2026-07-15",
+      "url": "https://www.vldb.org/pvldb/vol19/p1754-trummer.pdf",
+      "tags": [
+        "semantic-query",
+        "benchmark",
+        "multimodal",
+        "evaluation"
+      ],
+      "summary": "用包含结构化数据、图像、音频与文本的场景比较语义查询引擎，分别记录正确性、耗时和模型调用开销。",
+      "use_case": "为数据分析 Agent 选择语义算子后端，并分开测成本、准确率与延迟。",
+      "caveat": "不同引擎有独立依赖和模型配置。现行仓库扩展的引擎和场景应与论文原始实验口径区分。",
+      "reading_path": [
+        {
+          "title": "作者代码与可执行说明",
+          "url": "https://github.com/SemBench/SemBench/blob/c4b2bcff3a5907148f504cfb6faea4c6d3f90e8f/README.md#-quick-start",
+          "focus": "按引擎初始化环境，配置模型后从 src/run.py 运行场景。"
+        },
+        {
+          "title": "公开场景数据包",
+          "url": "https://drive.google.com/drive/folders/1pqf8DKFai16MR80Z7pcls5FgBbom-IJt?usp=sharing",
+          "focus": "下载作者提供的场景文件、数据与运行材料。"
+        },
+        {
+          "title": "作者基准站",
+          "url": "https://sembench.github.io/SemBench/",
+          "focus": "核查场景、任务和指标说明。"
+        }
+      ],
+      "organization": "VLDB 2026 · Experiments, Analysis & Benchmarks",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.14778/3811243.3811249",
+      "date_evidence": "PVLDB 第 19 卷第 8 期，采用 Crossref 所列在线出版日期 2026-07-15。为 VLDB 2026 正式会议论文。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "vldb-2026-abacus",
+      "title": "Abacus: A Cost-Based Optimizer for Semantic Operator Systems",
+      "date": "2026-05-05",
+      "url": "https://www.vldb.org/pvldb/vol19/p1060-russo.pdf",
+      "tags": [
+        "semantic-query",
+        "optimization",
+        "document-processing",
+        "data-analysis"
+      ],
+      "summary": "在 Palimpzest 中用验证样例估计不同模型、算子和参数的表现，再在质量、费用或延迟约束下搜索计划。",
+      "use_case": "给数据分析 Agent 选择不同模型或算子执行实现，并用公开 workload 测出预算对结果的影响。",
+      "caveat": "作者给出对应结果表的脚本和预计算嵌入入口。完整对照需自行配置文档、模型、API 与计算环境。",
+      "reading_path": [
+        {
+          "title": "作者代码与逐实验复现说明",
+          "url": "https://github.com/mitdbg/palimpzest/blob/807ed301c4d2457ef304647e6095184556bd1e83/abacus-research/README.md",
+          "focus": "先下载作者的嵌入与 MMQA 输入，按结果表挑选对应的运行脚本。"
+        },
+        {
+          "title": "MultiModalQA 数据",
+          "url": "https://github.com/allenai/multimodalqa/tree/master",
+          "focus": "获取问题以及相关图片、文本和表格输入。"
+        },
+        {
+          "title": "CUAD 法律文档基准",
+          "url": "https://www.atticusprojectai.org/cuad",
+          "focus": "取得合同文本和字段标注，核对文档抽取任务。"
+        }
+      ],
+      "organization": "VLDB 2026 · Research",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.14778/3796195.3796215",
+      "date_evidence": "PVLDB 第 19 卷第 5 期，采用 Crossref 所列在线出版日期 2026-05-05。为 VLDB 2026 正式会议论文。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "vldb-2026-quwarts",
+      "title": "QuWARTS: Query Workload Aware Relational Table Synthesis from Unstructured Text",
+      "date": "2026-09-14",
+      "url": "https://www.vldb.org/pvldb/vol19/p4530-mazumder.pdf",
+      "tags": [
+        "data-extraction",
+        "document-processing",
+        "data-preparation",
+        "evaluation"
+      ],
+      "summary": "面向用户的分析查询挑选文本中的相关信息并生成关系表，展示查询感知的数据抽取流程。",
+      "use_case": "用本地模型从文档提取表格，再核查目标查询能否使用提取出的数据。",
+      "caveat": "这是会议演示论文。复现入口提供本地模型配置、样例和评测脚本，实际效果取决于模型和输入文档。",
+      "reading_path": [
+        {
+          "title": "作者代码与实验复现说明",
+          "url": "https://github.com/aritra741/QuWARTS/blob/81ac94d50469e468b27fbace0adb230a3f3366cd/README.md#reproducing-paper-experiments",
+          "focus": "按配置准备 Ollama 与模型，再运行文档预处理和查询感知比较脚本。"
+        },
+        {
+          "title": "作者的 Player 数据",
+          "url": "https://github.com/aritra741/QuWARTS/tree/81ac94d50469e468b27fbace0adb230a3f3366cd/source_data/Player",
+          "focus": "从附带的 NBA 文档起跑，并使用仓库中的 Data/Player 与 Query/Player 对照结果。"
+        },
+        {
+          "title": "作者演示视频",
+          "url": "https://users.cs.utah.edu/~afariha/quwarts.mp4",
+          "focus": "查看从工作负载输入到抽取结果的过程。"
+        }
+      ],
+      "organization": "VLDB 2026 · Demo",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works?filter=doi:10.14778/3827998.3828058",
+      "date_evidence": "PVLDB 第 19 卷第 12 期，采用 Crossref 所列在线出版日期 2026-09-14。为 VLDB 2026 正式会议论文。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "vldb-2026-opensql",
+      "title": "OpenSQL: Data-Efficient Text-to-SQL for Open-Source LLMs via Synthesized Intermediate Supervision",
+      "date": "2026-07-14",
+      "url": "https://www.vldb.org/pvldb/vol19/p1628-li.pdf",
+      "tags": [
+        "text-to-sql",
+        "data-synthesis",
+        "fine-tuning",
+        "evaluation"
+      ],
+      "summary": "从有限的问题与 SQL 配对合成中间监督，用于训练分阶段的开源模型查询流程。",
+      "use_case": "规划本地 Text-to-SQL 训练与推理基线，分析哪个中间任务对最终执行结果影响最大。",
+      "caveat": "推理文档要求配置阶段模型与 GPU 服务。未核实到可直接下载的论文权重包，精确重跑需要先补齐模型。",
+      "reading_path": [
+        {
+          "title": "作者推理代码与运行说明",
+          "url": "https://github.com/TsinghuaDatabaseGroup/OpenSQL/blob/64b04edf0501f9be9ff5b5702154ad07800f9a25/infer/README.md#quick-start",
+          "focus": "查看阶段模型路径、数据配置与 vLLM 启动方式。"
+        },
+        {
+          "title": "BIRD 数据",
+          "url": "https://bird-bench.github.io/",
+          "focus": "取得论文实验之一的公开输入及数据库。"
+        },
+        {
+          "title": "Spider 数据",
+          "url": "https://yale-lily.github.io/spider",
+          "focus": "准备另一组可对照的实验数据。"
+        }
+      ],
+      "organization": "VLDB 2026 · Research",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.14778/3801059.3801074",
+      "date_evidence": "PVLDB 第 19 卷第 7 期，采用 Crossref 所列在线出版日期 2026-07-14。为 VLDB 2026 正式会议论文。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "vldb-2026-nl2sqlbench",
+      "title": "NL2SQLBench: A Modular Benchmarking Framework for LLM-Enabled NL2SQL Solutions",
+      "date": "2026-05-05",
+      "url": "https://www.vldb.org/pvldb/vol19/p1001-hou.pdf",
+      "tags": [
+        "text-to-sql",
+        "benchmark",
+        "evaluation",
+        "modular-testing"
+      ],
+      "summary": "把自然语言转 SQL 方案拆成独立环节，统一采集输出、后处理和评测，便于比较不同组件的贡献。",
+      "use_case": "比较候选生成、后处理和评测设置，避免把多个变动混在同一轮实验里。",
+      "caveat": "作者快速运行主要演示 BIRD 开发集。完整方法对照需按论文和配置准备对应模型与接口。",
+      "reading_path": [
+        {
+          "title": "作者代码与运行说明",
+          "url": "https://github.com/HOU-SZ/NL2SQLBench/blob/989dca105e79651997ff90e73f53d0fc3d06d9f5/README.md#-run",
+          "focus": "对照数据收集、后处理和评估的顺序，以及每个方法的设置。"
+        },
+        {
+          "title": "BIRD 官方开发集",
+          "url": "https://bird-bench.github.io/",
+          "focus": "下载作者示例使用的问题与 SQLite 数据库。"
+        }
+      ],
+      "organization": "VLDB 2026 · Research",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.14778/3796195.3796211",
+      "date_evidence": "PVLDB 第 19 卷第 5 期，采用 Crossref 所列在线出版日期 2026-05-05。为 VLDB 2026 正式会议论文。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "vldb-2026-llm-autodp",
+      "title": "LLM-AutoDP: Automatic Data Processing via LLM Agents for Model Fine-tuning",
+      "date": "2026-05-05",
+      "url": "https://www.vldb.org/pvldb/vol19/p794-cheng.pdf",
+      "tags": [
+        "data-preparation",
+        "data-quality",
+        "fine-tuning",
+        "evaluation"
+      ],
+      "summary": "让 Agent 设计和迭代数据处理策略，用保分布采样、低质量样本筛选和中间结果复用控制优化成本。",
+      "use_case": "比较不同样本筛选和清洗策略对下游模型的影响，并衡量重复处理的开销。",
+      "caveat": "完整实验需要多个模型、独立运行环境和训练算力。部分样例随作者代码提供，完整公开数据按各数据源条件获取。",
+      "reading_path": [
+        {
+          "title": "作者代码与运行说明",
+          "url": "https://github.com/secretflow/ACoLab/blob/f122d5913c090245ffb7bee86622f0e8e4845a46/Autodp-paper-code/README.md",
+          "focus": "分开运行采样、微调和评测，再用 meta_agent.py 搜索处理策略。"
+        },
+        {
+          "title": "Huatuo-26M-Lite 公开数据",
+          "url": "https://huggingface.co/datasets/FreedomIntelligence/Huatuo26M-Lite",
+          "focus": "论文采用的公开问答语料之一，按实验定义重新采样。"
+        },
+        {
+          "title": "作者开放的实验设置",
+          "url": "https://arxiv.org/html/2601.20375#S4.SS1",
+          "focus": "核对论文数据、评测模型及划分，区分小样本实验和完整对照。"
+        }
+      ],
+      "organization": "VLDB 2026 · Research",
+      "date_basis": "published",
+      "evidence_url": "https://api.crossref.org/works/10.14778/3796195.3796196",
+      "date_evidence": "PVLDB 第 19 卷第 5 期，采用 Crossref 所列在线出版日期 2026-05-05。为 VLDB 2026 正式会议论文。",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-11-30",
+      "last_verified": "2026-11-30"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-11-30-sigmod-vldb",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-11-30",
+      "window_start": "2025-12-05",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "8cb1865fb1d754edc8f3ac6d1abc6b306d4cb70b",
+      "previous_total": 337,
+      "added_total": 17,
+      "updated_total": 3,
+      "added_ids": [
+        "sigmod-2026-bat",
+        "sigmod-2026-autoddg",
+        "sigmod-2026-multivis-agent",
+        "sigmod-2026-scaledoc",
+        "sigmod-2026-deepeye-sql",
+        "sigmod-2026-diver",
+        "sigmod-2026-value-linking-analysis",
+        "sigmod-2026-agenttune",
+        "vldb-2026-elt-bench",
+        "vldb-2026-prepbench",
+        "vldb-2026-deepprep",
+        "vldb-2026-sembench",
+        "vldb-2026-abacus",
+        "vldb-2026-quwarts",
+        "vldb-2026-opensql",
+        "vldb-2026-nl2sqlbench",
+        "vldb-2026-llm-autodp"
+      ],
+      "updated_ids": [
+        "deepeye",
+        "cidr-2026-text-to-sql-annotation-errors",
+        "dasfaa-2026-hippo"
+      ],
+      "review_note": "Reviewed SIGMOD 2026 and VLDB 2026 official records and linked runnable author artifacts and public datasets or samples. Dates are the publisher's online dates. AgentTune appeared online in December 2025. Cross-linked the existing DeepEye demo and the extended annotation-error paper; corrected the published HIPPO training script path in the existing entry."
+    },
     {
       "id": "2026-11-30-cidr-edbt-dasfaa",
       "kind": "thematic-enrichment",
