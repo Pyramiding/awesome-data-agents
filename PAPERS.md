@@ -2,7 +2,7 @@
 
 <!-- 由 resources.json 生成。更新资料后运行 npm run papers:generate。 -->
 
-收录 **125 条研究资料**，资料截止 2026-11-30（Asia/Shanghai）。会议论文、公开预印本、演示和报告沿用各自的来源与日期。
+收录 **125 条研究资料**，资料截止 2026-12-01（Asia/Shanghai）。会议论文、公开预印本、演示和报告沿用各自的来源与日期。
 
 [仓库导读](README.md) · [网页版筛选论文](https://pyramiding.github.io/awesome-data-agents/?type=research#library) · [更新记录](UPDATES.md)
 

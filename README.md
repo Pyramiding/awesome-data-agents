@@ -6,9 +6,9 @@
 
 A source-checked guide to Data Agent architectures, implementations, benchmarks, and production practices. Chinese notes, original-language sources.
 
-**354 条资料** · `88` 架构与实践 · `40` 公开实现 · `41` 分享与议程 · `125` 研究 · `35` 持续文档 · `25` 评测
+**362 条资料** · `88` 架构与实践 · `40` 公开实现 · `45` 分享与议程 · `125` 研究 · `35` 持续文档 · `29` 评测
 
-**资料截止：2026-11-30（Asia/Shanghai）** · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
+**资料截止：2026-12-01（Asia/Shanghai）** · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
 
 ![Data Agent 原创系统参考图：跨层控制面约束身份、策略、预算审批与审计；Know 组织元数据、指标语义、血缘和已审核记忆；Act 通过任务 DAG、检查点及 SQL/Python/API 沙箱执行并观察；Prove 分别检查执行、数据与业务语义，附带来源、查询和限制，证据不足则澄清或升级；轨迹经评测、人工审核后形成获准的改进。](data-agent-system-map-v2.png)
 
@@ -25,6 +25,7 @@ A source-checked guide to Data Agent architectures, implementations, benchmarks,
 | 选项目或跟做实现 | [项目资料路线](PROJECT_GUIDE.md) · [实现选型快表](#选型快表) |
 | 看公开分享与工程案例 | [分享导航](TALKS.md) · [国内案例](#国内工程案例与项目文档) · [海外案例](#海外工程案例与项目文档) |
 | 找论文、数据与复现 | [论文目录](PAPERS.md) · [本仓实跑](#论文筛选与本仓实跑) · [Benchmark 选择指南](#benchmark-选择指南) |
+| 看竞赛题目和赛后方案 | [KDD Cup 与阿里云天池](#竞赛与赛后方案) |
 | 回查收录批次 | [更新记录与网页版批次链接](UPDATES.md) |
 
 ## 先看结论
@@ -137,6 +138,10 @@ Trace → Evals → 回归 → 反馈/记忆
 | 如何维护业务上下文并回归其收益 | [Hex 上下文建议](https://hex.tech/blog/introducing-context-suggestions/) · [MotherDuck 仓内上下文](https://motherduck.com/blog/context-belongs-in-the-warehouse/) · [Xorq 配对实验](https://xorq.dev/blog/orientation-over-reasoning/) |
 | 怎样保留用户身份和工具访问证据 | [AWS 身份传播](https://aws.amazon.com/blogs/security/identity-aware-ai-data-agents-with-aws-lake-formation-and-trusted-identity-propagation/) · [Genie MCP](https://docs.databricks.com/aws/en/agents/mcp-tools/genie-mcp) |
 
+### DataFunTalk 讲义与图文实录
+
+从讲者公开的图谱讲义，到小红书、观远和 Datus 的问数与数据工程实践，按原始 PDF、图文整理和领取条件选读。 [分享导航](TALKS.md#datafuntalk-讲义与图文实录) · [网页版筛选](https://pyramiding.github.io/awesome-data-agents/?type=talk&tag=datafuntalk#library)
+
 ### 会议议程与公开材料核验
 
 QCon 上海与 DACon 北京的部分场次仍按 11 月 2 日的记录标为 `agenda`。议程可用于核对选题与讲者，完整录像、实录或幻灯片按具体场次核验。 [QCon 上海专题](https://qcon.infoq.cn/2026/shanghai/track/1976) · [DACon 北京议程](https://www.bagevent.com/event/9196611) · [11 月 2 日议程复查](UPDATES.md#2026-11-02)
@@ -191,6 +196,11 @@ QCon 上海与 DACon 北京的部分场次仍按 11 月 2 日的记录标为 `ag
 
 三份本仓运行记录包含固定版本、命令、实际输出和覆盖范围。 [PrepBench 评测输入](reproductions/prepbench.md) · [AutoDDG 本地描述生成](reproductions/autoddg.md) · [QuWARTS 文档抽取与查询](reproductions/quwarts.md) · [网页版样例筛选](https://pyramiding.github.io/awesome-data-agents/?type=research&verification=sample-run#library)
 
+### 竞赛与赛后方案
+
+- **KDD Cup 2026** 用多模态工作区测端到端数据分析。可对照赛规、最终榜单、DataSpace 任务和 8 套官方赛后讲义。 [赛规](https://dataagent.top/rules) · [最终榜单](https://dataagent.top/leaderboard) · [讲义与回放](https://dataagent.top/presentations)
+- **阿里云天池** 按能力选题。DeepSearch 看多步检索，AFAC 看长文档问答和多模态研报，早期 NL2SQL 看中文取数。 [赛题与方案入口](https://pyramiding.github.io/awesome-data-agents/?type=evaluation&tag=competition#library)
+
 ### Benchmark 选择指南
 
 | 你想验证什么 | 可先看 | 主要信号 | 使用时注意 |
@@ -204,7 +214,7 @@ QCon 上海与 DACon 北京的部分场次仍按 11 月 2 日的记录标为 `ag
 
 ## 增量更新
 
-[查看完整更新记录](UPDATES.md)。每个资料批次都有固定的网页版链接。早期批次和纯证据更新也可从对应链接回查。
+[查看完整更新记录](UPDATES.md)。每个资料批次都有固定的网页版链接。早期批次和纯证据更新也可从对应链接回查。 [本批竞赛与 DataFunTalk 分享](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-01-contests-and-datafun#library)
 
 <a name="11-月工程落地与开源实现补录"></a>
 <a name="2026-11-30可跟做的工程分享与开源实现"></a>

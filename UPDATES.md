@@ -4,6 +4,14 @@
 
 每次资料更新都附固定的网页版链接，可回查该批次的新增、既有条目修订及材料复核。资料日期来自原始发布页、会议场次或版本记录。页面交互改版也在此留档。
 
+## Data Agent 竞赛与 DataFunTalk 分享
+
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-01-contests-and-datafun#library)
+
+- **2026-12-01 专题补录**。新增 8 条、更新 2 条，资料总数 **354 → 362**。较早的竞赛和讲义沿用原始日期。
+- **竞赛**。补齐 KDD Cup 的赛规、最终榜单、公开任务和赛后原始讲义。新增天池 DeepSearch、AFAC 长文档问答、AFAC 多模态研报、中文 NL2SQL，分别标注可读规则、可用样例与数据下载限制。 [KDD 赛后档案](https://dataagent.top/presentations) · [竞赛筛选](https://pyramiding.github.io/awesome-data-agents/?type=evaluation&tag=competition#library)
+- **DataFunTalk**。收录同济实验室原始讲义，以及观远直播整理和 Datus 分享图文。网易 DACon 实录沿用原条目，补入专题入口。 [材料导航](TALKS.md#datafuntalk-讲义与图文实录) · [分享筛选](https://pyramiding.github.io/awesome-data-agents/?type=talk&tag=datafuntalk#library)
+
 ## 论文筛选与本仓实跑
 
 [查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-sigmod-vldb-paper-reproduction#library)

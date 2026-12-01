@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "timezone": "Asia/Shanghai",
-  "scope": "2026-focused Data Agent architectures, public implementations, evaluations, papers, talks, and living documentation with selected papers from earlier conference editions",
+  "scope": "2026-focused Data Agent architectures, public implementations, evaluations, papers, talks, and living documentation with selected earlier conference papers, competitions, and talks",
   "resources": [
     {
       "id": "aws-sagemaker-context",
@@ -1960,7 +1960,39 @@
         "benchmark",
         "multimodal"
       ],
-      "summary": "官方赛道、数据、规则与赛后材料入口；与 DataSpace/KDD Starter Kit 配合使用。"
+      "summary": "已结束的复杂数据分析赛道。选手在多模态工作区检索并执行分析，提交结构化结果。正式榜单、任务数据和赛后分享可分别回查。",
+      "use_case": "从 Starter Kit 跑通输入、模型调用与输出，再用带公开参考答案的任务检查结果格式及评分。",
+      "caveat": "赛事最终榜单与 DataSpace 后续 Benchmark 榜单独立。DataSpace 有 410 道公开任务输入，其中 60 道的参考结果可用于本地评测，其余参考结果未公开。",
+      "date_evidence": "KDD 大会议程将 HKUST 赛道的报告安排在 2026-08-12。",
+      "evidence_url": "https://kdd2026.kdd.org/schedule-at-a-glance/",
+      "reading_path": [
+        {
+          "title": "官方赛规",
+          "url": "https://dataagent.top/rules",
+          "focus": "查参赛阶段、交付物与评分要求。"
+        },
+        {
+          "title": "官方最终榜单",
+          "url": "https://dataagent.top/leaderboard",
+          "focus": "分别看 Leaderboard Track 的最终成绩与 Creative Track 的评审。"
+        },
+        {
+          "title": "DataSpace 数据卡",
+          "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/tree/96be19257d7aa251dbce4771d46a26fc36f6dc52",
+          "focus": "确认任务输入、参考答案开放范围和数据版本。"
+        },
+        {
+          "title": "Starter Kit 固定版本",
+          "url": "https://github.com/HKUSTDial/kddcup2026-data-agents-starter-kit/tree/069ee5bcdfe254157ca76cf95726199d41541f72",
+          "focus": "按阶段的 README 配置模型端点并跑样例。"
+        },
+        {
+          "title": "赛后原始讲义与回放",
+          "url": "https://dataagent.top/presentations",
+          "focus": "比较获奖方案的工具范围、执行过程和校验方式。"
+        }
+      ],
+      "last_verified": "2026-12-01"
     },
     {
       "id": "dbt-agent-skills-guide",
@@ -4705,7 +4737,8 @@
         "ontology",
         "governance",
         "transcript",
-        "evaluation"
+        "evaluation",
+        "datafuntalk"
       ],
       "summary": "网易智企公开的 DACon 分享实录，涵盖 EasyData 冷表治理和运维取证，以及知数 DataAgent 的业务本体、查询 DSL 权限校验和错例回流。",
       "date_evidence": "网易智企官方博客署名行标注 2026-11-05 10:01，活动在 10 月 24 日举行。",
@@ -4727,7 +4760,7 @@
         }
       ],
       "added_on": "2026-11-21",
-      "last_verified": "2026-11-21"
+      "last_verified": "2026-12-01"
     },
     {
       "id": "mirrorship-mip-launch-replays",
@@ -11255,9 +11288,380 @@
         "runtime": "local",
         "verification": "materials"
       }
+    },
+    {
+      "id": "kddcup-2026-data-agents-presentations",
+      "date": "2026-08-24",
+      "date_basis": "published",
+      "title": "KDD Cup 2026 Data Agents：赛后原始讲义与回放",
+      "organization": "KDD Cup 2026 / HKUST",
+      "url": "https://dataagent.top/presentations",
+      "section": "talk",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "competition",
+        "slides",
+        "video",
+        "data-analysis",
+        "evaluation"
+      ],
+      "material_type": [
+        "slides",
+        "video-page"
+      ],
+      "summary": "赛道主办方公开 8 支入选队伍的原始讲义和赛后场次回放。可从冠军 TorchTensor、NV Data Explorer 和 Olympus 的讲义比较执行规划、工具约束和结果校验。",
+      "date_evidence": "主办方首页 2026-08-24 更新公告，赛后场次于 8 月 12 日举行。",
+      "evidence_url": "https://dataagent.top/",
+      "event_date": "2026-08-12",
+      "caveat": "档案标注回放时长 2:24:23。本仓核对了讲义文件及回放地址响应，完整播放未逐段核验。冠军团队代码可查阅，未核验到项目级许可证。",
+      "reading_path": [
+        {
+          "title": "TorchTensor 讲义（PDF）",
+          "url": "https://dataagent.top/resources/presentations/team-1547-torchtensor.pdf",
+          "focus": "先看冠军从读任务到生成、执行和检查答案的流程。"
+        },
+        {
+          "title": "NV Data Explorer 讲义（PDF）",
+          "url": "https://dataagent.top/resources/presentations/team-1326-nv-data-explorer.pdf",
+          "focus": "看 SQLite 预处理、模式探查和最小工具集。"
+        },
+        {
+          "title": "Olympus 讲义（PPTX）",
+          "url": "https://dataagent.top/resources/presentations/team-1461-olympus.pptx",
+          "focus": "查看 Creative Track 如何组织验证。"
+        },
+        {
+          "title": "官方回放（MP4）",
+          "url": "https://dataagent.top/media/recordings/kdd-cup-2026-data-agents-presentation-session.mp4",
+          "focus": "按档案页查看各队报告。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "美团技术团队的 TorchTensor 赛后复盘",
+          "url": "https://tech.meituan.com/2026/08/13/KDD-2026-meituan-papers.html"
+        },
+        {
+          "title": "TorchTensor 冠军团队实现与运行说明",
+          "url": "https://github.com/zhezh/kddcup2026_champion/tree/bdc874fc4260e3565ae0dce041728fdf5b376709"
+        },
+        {
+          "title": "NVIDIA 技术团队的 NV Data Explorer 复盘",
+          "url": "https://developer.nvidia.com/blog/building-reliable-data-analytics-agents-lessons-from-the-kdd-cup/"
+        }
+      ],
+      "added_on": "2026-12-01",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "id": "datafuntalk-tongji-kg-llm-slides",
+      "date": "2025-03-14",
+      "date_basis": "event",
+      "title": "智谱共融：KG+LLM 协同",
+      "organization": "王昊奋 / 同济大学知识计算实验室 / DataFun Summit",
+      "url": "https://tongji-kgllm.github.io/assets/talks/DataFun_Summit2025.pdf",
+      "section": "talk",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "datafuntalk",
+        "slides",
+        "ontology",
+        "graphrag",
+        "context"
+      ],
+      "material_type": [
+        "slides"
+      ],
+      "summary": "同济大学知识计算实验室公开发布的 37 页原始讲义。涵盖知识图谱构建、图谱辅助检索和问答反馈，用于理解 Data Agent 如何组织可检索的业务知识。",
+      "use_case": "把知识抽取、图谱召回和用户反馈拆开，为业务术语、关系和来源各定义可检查的输入输出。",
+      "caveat": "本讲面向知识图谱与大模型协同，工程读者可用作 Data Agent 上下文层的背景材料。",
+      "date_evidence": "DataFun 官方议程标注 2025-03-14，实验室主页列为 DataFun Summit 2025 公开讲义。",
+      "evidence_url": "https://www.bagevent.com/event/llm-kg/p/555048",
+      "reading_path": [
+        {
+          "title": "图谱构建与检索（原始讲义第 19 页起）",
+          "url": "https://tongji-kgllm.github.io/assets/talks/DataFun_Summit2025.pdf#page=19",
+          "focus": "看图谱骨架的构建，再顺着讲义比较图谱导航与文本相似度召回。"
+        },
+        {
+          "title": "查询与反馈（原始讲义第 30 页起）",
+          "url": "https://tongji-kgllm.github.io/assets/talks/DataFun_Summit2025.pdf#page=30",
+          "focus": "看怎样从用户查询与反馈中补充知识。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "讲者实验室发布页",
+          "url": "https://tongji-kgllm.github.io/"
+        }
+      ],
+      "added_on": "2026-12-01",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "id": "datafuntalk-chatbi-to-dataagent-dialogue",
+      "date": "2026-04-09",
+      "date_basis": "event",
+      "title": "从 ChatBI 到 DataAgent：AI 驱动的数据架构与决策落地实践",
+      "organization": "DataFunSummit / 观远数据、小红书、蚂蚁集团",
+      "url": "https://www.guandata.com/blogdetail/agent-harness",
+      "section": "talk",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "datafuntalk",
+        "transcript",
+        "analytics",
+        "semantic-layer",
+        "ontology",
+        "governance"
+      ],
+      "material_type": [
+        "transcript"
+      ],
+      "summary": "观远数据发布的 DataFunSummit 直播图文整理。嘉宾讨论语义缓存、Cube 与业务本体在问数中的分工，以及统一指标、路由、执行权限和上线评测。",
+      "use_case": "挑选一组存在口径歧义的问数任务，比较用语义缓存、Cube 或业务本体组织上下文时的可追踪性，再测试权限边界。",
+      "caveat": "公开材料为带图的直播整理稿。原始幻灯片下载和直播回放尚未核验。",
+      "date_evidence": "DataFunTalk 预告与观远数据会后正文均标明直播在 2026-04-09 晚举行。",
+      "evidence_url": "https://finance.sina.com.cn/wm/2026-04-09/doc-inhtxyyq0528591.shtml",
+      "added_on": "2026-12-01",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "id": "datafuntalk-datus-data-engineering-agent",
+      "date": "2026-01-17",
+      "date_basis": "event",
+      "title": "开源 Data Engineering Agent 的成长之路",
+      "organization": "赵恒 / Datus AI / DataFun Agentic AI Summit",
+      "url": "https://www.bagevent.com/event/9095910/p/568393",
+      "section": "talk",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "datafuntalk",
+        "transcript",
+        "data-engineering",
+        "semantic-layer",
+        "context"
+      ],
+      "material_type": [
+        "transcript"
+      ],
+      "summary": "Datus AI 分享按上下文、工具与交互式工作流梳理开源 Data Engineering Agent 的设计。公开图文包含架构和交互示例。",
+      "use_case": "把业务术语、历史 SQL、表结构和执行工具拆成独立输入，检查 Agent 每一步用了哪些上下文。",
+      "date_evidence": "DataFun 官方议程列 2026-01-17 场次与讲者赵恒。",
+      "evidence_url": "https://www.bagevent.com/event/9095910/p/568393",
+      "caveat": "DataFunTalk 知乎原文在核验环境返回 403，可读入口为署名 DataFunTalk 的图文转载。原始 PPT 和官方回放尚未核验。",
+      "reading_path": [
+        {
+          "title": "可读图文（署名转载）",
+          "url": "https://www.6aiq.com/article/kai-yuan-data-engineering-agent-de-cheng-zhang-zhi-lu-1779030464166",
+          "focus": "从 Datus 架构与交互式执行章节看上下文如何进入任务。"
+        },
+        {
+          "title": "当前 Datus 快速上手",
+          "url": "https://docs.datus.ai/latest/getting_started/Quickstart/",
+          "focus": "用当前版本接入样例库，演讲所用版本可用功能以当时记录为准。"
+        }
+      ],
+      "related_materials": [
+        {
+          "title": "DataFunTalk 图文原文",
+          "url": "https://zhuanlan.zhihu.com/p/2025271052016579771"
+        }
+      ],
+      "added_on": "2026-12-01",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "id": "tianchi-data-ai-2026-deepsearch",
+      "date": "2026-01-11/2026-03-09",
+      "date_basis": "event",
+      "title": "阿里云 Data+AI 工程师全球挑战赛：DeepSearch Agent",
+      "organization": "阿里云天池 / 阿里云 / NVIDIA",
+      "url": "https://tianchi.aliyun.com/specials/promotion/ai2026",
+      "section": "evaluation",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "competition",
+        "tianchi",
+        "data-agent",
+        "search",
+        "tool-use"
+      ],
+      "summary": "高校和企业赛道均有 DeepSearch Agent 任务，用多步检索与推理回答综合问题。企业赛题公开两阶段试题和接口测试脚本，得分按归一化后答案完全匹配计算，同分比较耗时。",
+      "use_case": "取一组多跳问题，对照搜索过程、答案和证据源，考察检索及结果的可回查性。",
+      "caveat": "企业赛题要求用 PAI-LangStudio 建 Agent 并部署为 PAI-EAS HTTP 服务。公开脚本可验证接口，完整榜单评测环境未核验。",
+      "date_evidence": "高校赛道的官方赛程列出 2026-01-11 至 2026-03-09。",
+      "evidence_url": "https://tianchi.aliyun.com/competition/entrance/532448/introduction",
+      "reading_path": [
+        {
+          "title": "高校赛道 DeepSearch 赛题",
+          "url": "https://tianchi.aliyun.com/competition/entrance/532448/customize823",
+          "focus": "查任务定义、提交说明和评测要求。"
+        },
+        {
+          "title": "企业赛道 DeepSearch 赛题",
+          "url": "https://tianchi.aliyun.com/competition/entrance/532449/customize818",
+          "focus": "查企业组规则、两阶段试题、接口测试脚本及部署要求。"
+        }
+      ],
+      "added_on": "2026-12-01",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "id": "tianchi-afac2026-financial-longdoc-agent",
+      "date": "2026-06-08",
+      "date_basis": "event",
+      "title": "AFAC 2026：金融长文本 Agent 的动态记忆压缩与高效问答挑战",
+      "organization": "AFAC 2026 / 阿里云天池",
+      "url": "https://tianchi.aliyun.com/competition/entrance/532486/information",
+      "section": "evaluation",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "competition",
+        "tianchi",
+        "financial-data",
+        "long-context",
+        "evaluation"
+      ],
+      "summary": "处理财报、合同和规则等长文档，赛题同时考察问答准确率与 Token 效率。参赛者复盘公开了证据槽、检索路由和复核策略。",
+      "use_case": "按证据是否找齐、数值和单位是否对齐、计算是否正确拆分错误，再比较不同证据压缩策略的准确率和 Token 消耗。",
+      "caveat": "公开规则写明报名后下载训练数据，赛后匿名下载和官方复现环境尚未核验。复盘中的榜单成绩与决赛奖项属于不同口径。",
+      "date_evidence": "官方赛程列 2026-06-08 开始报名。",
+      "evidence_url": "https://tianchi.aliyun.com/competition/entrance/532486/introduction",
+      "reading_path": [
+        {
+          "title": "官方赛题与评分办法",
+          "url": "https://tianchi.aliyun.com/competition/entrance/532486/information",
+          "focus": "看准确率与 Token 开销怎样计分。"
+        },
+        {
+          "title": "参赛者工程复盘",
+          "url": "https://blog.hipw.cc/archives/afac2026",
+          "focus": "追踪多路 PDF 抽取、证据槽以及规划和复核的职责划分。"
+        },
+        {
+          "title": "中国人民大学参赛团队决赛方案简介",
+          "url": "https://news.ruc.edu.cn/2097669433669685249.html",
+          "focus": "看多路检索、自适应证据压缩和动态复核怎样组合。"
+        }
+      ],
+      "added_on": "2026-12-01",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "id": "tianchi-afac2024-multimodal-research-report",
+      "date": "2024-06-03",
+      "date_basis": "event",
+      "title": "AFAC 2024：AIGC 金融多模态研究报告智能生成",
+      "organization": "AFAC 2024 / 阿里云天池",
+      "url": "https://tianchi.aliyun.com/competition/entrance/532200/information",
+      "section": "evaluation",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "competition",
+        "tianchi",
+        "financial-data",
+        "multimodal",
+        "artifact-generation"
+      ],
+      "summary": "以金融研报为交付物，考察数据时效、长文综合和图表，官方赛题附样例、提交格式和 AutoGen baseline 说明。",
+      "use_case": "照赛题样例定义输出约束，分开评估数据依据、图表与正文一致性，以及整篇报告的质量。",
+      "caveat": "规则与样例可读，方案视频核对到主办方发布页。完整赛用数据、赛后评审环境和视频起播未核验。",
+      "date_evidence": "官方赛事简介列 2024-06-03 开始报名。",
+      "evidence_url": "https://tianchi.aliyun.com/competition/entrance/532200/introduction",
+      "reading_path": [
+        {
+          "title": "官方赛题、样例与评审办法",
+          "url": "https://tianchi.aliyun.com/competition/entrance/532200/information",
+          "focus": "核对报告交付格式、客观评分与专家评分的权重。"
+        },
+        {
+          "title": "主办方发布的一等奖方案视频",
+          "url": "https://www.bilibili.com/video/BV1Rb2wY9Ezz/",
+          "focus": "观察多源检索如何进入个股、行业分析和研报。"
+        },
+        {
+          "title": "主办方发布的 DATAGURU 方案视频",
+          "url": "https://www.bilibili.com/video/BV17s2wYtEG3/",
+          "focus": "看 AutoGen 多智能体流程怎样连接数据收集、财报与新闻分析、研报撰写。"
+        }
+      ],
+      "added_on": "2026-12-01",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "id": "tianchi-first-chinese-nl2sql",
+      "date": "2019-06-24",
+      "date_basis": "event",
+      "title": "天池首届中文 NL2SQL 挑战赛",
+      "organization": "阿里云天池 / 追一科技",
+      "url": "https://tianchi.aliyun.com/competition/entrance/231716/introduction",
+      "section": "evaluation",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "competition",
+        "tianchi",
+        "text-to-sql",
+        "benchmark",
+        "chinese"
+      ],
+      "summary": "中文问数的历史赛题。根据自然语言问题和表结构生成 SQL，可用公开题面和冠军复盘回顾早期 SQL 生成与评测。",
+      "use_case": "为常见中文条件组合定义 SQL 生成单项回归，用同一批题检查 SQL 和执行结果。",
+      "caveat": "原赛题数据已停止通过比赛页面下载。该赛评测中文单表问数子能力。",
+      "date_evidence": "官方赛程列 2019-06-24 10:00 开始初赛。",
+      "evidence_url": "https://tianchi.aliyun.com/competition/entrance/231716/introduction",
+      "reading_path": [
+        {
+          "title": "官方赛题与赛后下载说明",
+          "url": "https://tianchi.aliyun.com/competition/entrance/231716/introduction",
+          "focus": "查看任务、评测和原赛数据的访问说明。"
+        },
+        {
+          "title": "参赛冠军团队复盘",
+          "url": "https://tianchi.aliyun.com/forum/post/78781",
+          "focus": "看中文问句如何映射到 SELECT 与 WHERE 条件。"
+        }
+      ],
+      "added_on": "2026-12-01",
+      "last_verified": "2026-12-01"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-12-01-contests-and-datafun",
+      "title": "Data Agent 竞赛与 DataFunTalk 分享",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-12-01",
+      "window_start": "2019-06-24",
+      "previous_as_of": "2026-11-30",
+      "base_commit": "c78a50345d9afca6919107fc41e7c276cefa09b4",
+      "previous_total": 354,
+      "added_total": 8,
+      "updated_total": 2,
+      "added_ids": [
+        "kddcup-2026-data-agents-presentations",
+        "datafuntalk-tongji-kg-llm-slides",
+        "datafuntalk-chatbi-to-dataagent-dialogue",
+        "datafuntalk-datus-data-engineering-agent",
+        "tianchi-data-ai-2026-deepsearch",
+        "tianchi-afac2026-financial-longdoc-agent",
+        "tianchi-afac2024-multimodal-research-report",
+        "tianchi-first-chinese-nl2sql"
+      ],
+      "updated_ids": [
+        "kddcup-2026-data-agents",
+        "netease-dacon-easydata-zhishu-transcript"
+      ],
+      "review_note": "Added official and participant materials for Tianchi contests, the KDD Cup 2026 team slide and recording archive, and DataFunTalk talks. Updated the existing KDD Cup evaluation and tagged an existing DACon transcript. Older materials retain their original dates."
+    },
     {
       "id": "2026-11-30-sigmod-vldb-paper-reproduction",
       "title": "论文筛选与本仓实跑",

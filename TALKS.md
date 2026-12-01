@@ -2,7 +2,22 @@
 
 [返回总览](README.md) · [项目资料路线](PROJECT_GUIDE.md) · [机器索引](resources.json) · [更新记录](UPDATES.md)
 
-**资料截止：2026-11-30。** 按要解决的问题和已核验的可读材料选择入口。
+**资料截止：2026-12-01。** 按要解决的问题和已核验的可读材料选择入口。
+
+## DataFunTalk 讲义与图文实录
+
+| 分享 | 可访问材料 | 工程阅读重点 |
+|---|---|---|
+| 2025-03-14 · 王昊奋 · KG+LLM 协同 | [同济实验室公开原始讲义（37 页 PDF）](https://tongji-kgllm.github.io/assets/talks/DataFun_Summit2025.pdf) | 先看图谱骨架与检索，再看第 30 页起如何用问答反馈补充知识。 |
+| 2026-04-09 · 小红书、观远、蚂蚁 · 从 ChatBI 到 DataAgent | [观远发布的直播图文整理](https://www.guandata.com/blogdetail/agent-harness) | 对照语义缓存、Cube 和业务本体，检查指标口径、权限与回归。 |
+| 2026-01-17 · 赵恒 · 开源 Data Engineering Agent 的成长之路 | [官方议程](https://www.bagevent.com/event/9095910/p/568393) · [可读图文（署名转载）](https://www.6aiq.com/article/kai-yuan-data-engineering-agent-de-cheng-zhang-zhi-lu-1779030464166) | 看表结构、历史 SQL 和语义上下文如何进入 Datus 的交互式工作流。 |
+| 2026-10-24 · 网易智企 · 数据平台 AI Native 改造 | [讲者团队公开实录](https://www.cnblogs.com/163yun/articles/23555859) | 结合冷表治理与问数检查依赖证据、查询 DSL 权限和错例回流。 |
+
+原始讲义与图文整理分别标注。赵恒的 DataFunTalk 原文在核验环境返回 403。云器 DACon 复盘可直接阅读，完整 PPT 需依发布方提示扫码领取。 [云器会后原文](https://www.yunqi.tech/resource/blogs/dacon-ai-lakehouse) · [网页版 DataFunTalk 筛选](https://pyramiding.github.io/awesome-data-agents/?type=talk&tag=datafuntalk#library)
+
+## 竞赛讲义与回放
+
+KDD Cup 2026 官方档案附 8 套原始讲义及全场回放。建议并排读 TorchTensor 的执行与校验、NV Data Explorer 的最小工具集，以及 Olympus 的验证流程。 [官方讲义与回放](https://dataagent.top/presentations)
 
 ## 11 月工程分享补录
 
