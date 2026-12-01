@@ -2,33 +2,46 @@
 
 [返回总览](README.md) · [项目资料路线](PROJECT_GUIDE.md) · [机器索引](resources.json) · [更新记录](UPDATES.md)
 
-**资料截止：2026-12-01。** 按要解决的问题和已核验的可读材料选择入口。
+**资料截止：2026-12-01。** 每条导读标明可访问的材料和建议关注的技术细节。阅读视频时，可优先使用已记录的时间点或文字实录。
+
+[按问题找分享](#先按问题选择) · [DataFunTalk](#datafuntalk-讲义与图文实录) · [竞赛讲义与回放](#竞赛讲义与回放) · [公开实录与幻灯片](#公开实录与幻灯片)
+
+## 先按问题选择
+
+| 想解决的问题 | 建议先读 | 接着做什么 |
+|---|---|---|
+| Data Agent 到底覆盖哪些数据工作？ | SIGMOD 教程讲义 | 对照本仓的上下文、执行、验证与运营四个工程轴，明确系统范围 |
+| 企业问数怎样演进到多步分析？ | Shopee 全文实录 | 对照项目的上下文组织、执行隔离与评测，找出与自己场景相同的约束 |
+| 怎样识别“SQL 能跑，分析却错了”？ | Catch 7 AI Analysis Mistakes | 把粒度、完整时间窗和来源对账转成可以失败的验收问题 |
+| 怎样把判断与证据留给下一次任务？ | Build 3 AI Harnesses | 为一个指标写定义、检查与证据记录，再实现实际生效的门禁和失效检查 |
+| 怎样让上下文成为团队可维护的资产？ | Atlan Context Conference | 区分已确认指标、推断、人工审核与版本变更 |
+| 怎样开始配置一个托管分析 Agent？ | 火山引擎培训页 + 对应版本文档 | 先核对版本形态、可检索资产和工具开关，再验证实际调用身份 |
 
 ## DataFunTalk 讲义与图文实录
 
 | 分享 | 可访问材料 | 工程阅读重点 |
 |---|---|---|
-| 2025-03-14 · 王昊奋 · KG+LLM 协同 | [同济实验室公开原始讲义（37 页 PDF）](https://tongji-kgllm.github.io/assets/talks/DataFun_Summit2025.pdf) | 先看图谱骨架与检索，再看第 30 页起如何用问答反馈补充知识。 |
+| 2025-03-14 · 王昊奋 · KG+LLM 协同 | [同济实验室公开原始讲义（37 页 PDF）](https://tongji-kgllm.github.io/assets/talks/DataFun_Summit2025.pdf) | 作为语义与知识上下文的背景阅读。第 30 页起介绍如何用问答反馈补充知识。 |
 | 2026-04-09 · 小红书、观远、蚂蚁 · 从 ChatBI 到 DataAgent | [观远发布的直播图文整理](https://www.guandata.com/blogdetail/agent-harness) | 对照语义缓存、Cube 和业务本体，检查指标口径、权限与回归。 |
 | 2026-01-17 · 赵恒 · 开源 Data Engineering Agent 的成长之路 | [官方议程](https://www.bagevent.com/event/9095910/p/568393) · [可读图文（署名转载）](https://www.6aiq.com/article/kai-yuan-data-engineering-agent-de-cheng-zhang-zhi-lu-1779030464166) | 看表结构、历史 SQL 和语义上下文如何进入 Datus 的交互式工作流。 |
 | 2026-10-24 · 网易智企 · 数据平台 AI Native 改造 | [讲者团队公开实录](https://www.cnblogs.com/163yun/articles/23555859) | 结合冷表治理与问数检查依赖证据、查询 DSL 权限和错例回流。 |
 
-原始讲义与图文整理分别标注。赵恒的 DataFunTalk 原文在核验环境返回 403。云器 DACon 复盘可直接阅读，完整 PPT 需依发布方提示扫码领取。 [云器会后原文](https://www.yunqi.tech/resource/blogs/dacon-ai-lakehouse) · [网页版 DataFunTalk 筛选](https://pyramiding.github.io/awesome-data-agents/?type=talk&tag=datafuntalk#library)
+赵恒场次的 DataFunTalk 原文在核验环境返回 403，表中提供可读的署名转载。云器 DACon 会后文章可直接阅读，完整讲义需扫码领取。 [云器会后原文](https://www.yunqi.tech/resource/blogs/dacon-ai-lakehouse) · [网页版 DataFunTalk 筛选](https://pyramiding.github.io/awesome-data-agents/?type=talk&tag=datafuntalk#library)
 
 ## 竞赛讲义与回放
 
-KDD Cup 2026 官方档案附 8 套原始讲义及全场回放。建议并排读 TorchTensor 的执行与校验、NV Data Explorer 的最小工具集，以及 Olympus 的验证流程。 [官方讲义与回放](https://dataagent.top/presentations)
+KDD Cup 2026 官方档案提供 8 套原始讲义及全场回放。可并排读 TorchTensor 的执行与校验、NV Data Explorer 对工具集的取舍，以及 Olympus 的验证流程。 [官方讲义与回放](https://dataagent.top/presentations)
 
 ## 11 月工程分享补录
 
 | 日期与材料 | 可访问入口 | 工程阅读重点 |
 |---|---|---|
 | 2026-11-25 · 网易云音乐 · Doris Summit 查询治理 | [大会技术整理稿与架构图](https://www.selectdb.com/blog/netease-cloud-music-apache-doris-ai-query-governance) | 检查 Agent SQL 的执行前授权、执行中限流与审计。 |
-| 2026-11-10 · 本体建模与 GMV 异常 · 中文录屏 | [原创视频与带时间戳的机器转写](https://developer.cloud.tencent.com/video/88586) | 从 24 分钟看本体映射和收入下钻，从 30:14 看异常工作流。 |
+| 2026-11-10 · 本体建模与 GMV 异常 · 中文录屏 | [发布方视频与带时间戳的机器转写](https://developer.cloud.tencent.com/video/88586) | 从 24 分钟看本体映射和收入下钻，从 30:14 看异常工作流。 |
 | 2026-11-09 · 巴黎 Meetup · 五个分析 Agent 回放 | [主办方复盘、公开回放与分段导航](https://getnao.io/blog/agentic-analytics-meetup-paris-shark-tank/) · [nao Labs 官方完整回放（含分段）](https://www.youtube.com/watch?v=FR4SBJdAxkk) · [11 月 4 日活动页](https://luma.com/c9vvmfmk) | 从 17:52 看 GitGuardian 的 MCP 工具范围，45:17 看 Hostaway 的指标层，59:00 看 Data Culture 的上线评测。 |
 | 2026-11-03 · Dataracity · Fabric 语义模型前后对照 | [创作者公开教程视频](https://www.youtube.com/watch?v=1oPGjC1dP-4) | 从 3:30 看 AdventureWorks 基线，10:43 用同一组问题对照模式精简和已验证答案。 |
 
-核验覆盖主办方整理稿、视频入口及公开可读的转写。腾讯云视频的字幕由机器生成，具体术语与数值以原视频为准。回放的完整播放待核验。
+本表核对了整理稿、视频入口和可读转写。腾讯云字幕为机器生成，术语和数值以视频为准。完整播放仍待逐段核验。
 
 ## 11 月 30 日补录的实录、回放与讲义
 
@@ -77,17 +90,6 @@ KDD Cup 2026 官方档案附 8 套原始讲义及全场回放。建议并排读 
 | 2026-11-11 · 美洲首场 | Ali Ghodsi、Greg Brockman，Databricks DATA + AI LIVE | [按需页](https://www.databricks.com/resources/webinar/context-is-just-the-beginning) · [官方视频页](https://www.youtube.com/watch?v=BsVfRCNI8IY) · [各场次安排](https://community.databricks.com/t5/learning-events/data-ai-live-context-is-just-the-beginning-meet-your-data-smart/ec-p/174147) | 看销售表现和 AI 支出示例怎样结合企业语境推进工作，再对照 [Genie Ontology 架构说明](https://www.databricks.com/blog/announcing-ga-genie-ontology)。 |
 
 表中两篇复盘正文可读。两条回放的完整播放待核验。
-
-## 先按问题选择
-
-| 想解决的问题 | 建议先读 | 接着做什么 |
-|---|---|---|
-| Data Agent 到底覆盖哪些数据工作？ | SIGMOD 教程讲义 | 对照本仓的上下文、执行、验证与运营四个工程轴，明确系统范围 |
-| 企业问数怎样演进到多步分析？ | Shopee 全文实录 | 对照项目的上下文组织、执行隔离与评测，找出与自己场景相同的约束 |
-| 怎样识别“SQL 能跑，分析却错了”？ | Catch 7 AI Analysis Mistakes | 把粒度、完整时间窗和来源对账转成可以失败的验收问题 |
-| 怎样把判断与证据留给下一次任务？ | Build 3 AI Harnesses | 为一个指标写定义、检查与证据记录，再实现实际生效的门禁和失效检查 |
-| 怎样让上下文成为团队可维护的资产？ | Atlan Context Conference | 区分已确认指标、推断、人工审核与版本变更 |
-| 怎样开始配置一个托管分析 Agent？ | 火山引擎培训页 + 对应版本文档 | 先核对版本形态、可检索资产和工具开关，再验证实际调用身份 |
 
 ## 公开实录与幻灯片
 

@@ -2,11 +2,44 @@
 
 [返回总览](README.md) · [公开分享导航](TALKS.md) · [机器索引](resources.json) · [设计评审模板](DESIGN_REVIEW.md)
 
-从要完成的任务选择实现入口，再结合官方技术说明和更新证据阅读。下列类型与阅读路线为本仓编辑归纳；项目能力、许可证和维护状态以各自原始页面为准。
+先按任务选择项目，再查固定版本的启动文档和样例。运行后保留实际查询、输出和失败记录，便于比较实现。能力、许可证和维护状态以对应版本的原始资料为准。
 
-**2026-11-05 专题扩充。** 为 5 个已有项目补齐官方阅读路线，增加 SQLBot 应用案例。各轮核验范围见 [更新记录](UPDATES.md)。
+[按任务选项目](#按任务选择起点) · [跟做四条路线](#四条动手阅读路线) · [国内项目文档](#国内项目文档阅读路线) · [海外项目文档](#海外项目文档阅读路线)
 
-**2026-11-06 定向复核：** WrenAI、DB-GPT、MCP Toolbox、Data Formulator、Jupyter AI 与 Vanna 六个既有条目补齐固定提交证据、版本和许可证范围。其余项目保持原核验日期；未部署运行这些项目。
+11 月初对 WrenAI、DB-GPT、MCP Toolbox、Data Formulator、Jupyter AI 和 Vanna 的复核覆盖版本与许可证，项目部署与运行待验证。 [更新记录](UPDATES.md)
+
+## 按任务选择起点
+
+| 目标 | 可先研究 | 第一轮验证应看到什么 |
+|---|---|---|
+| 自建 SQL / 指标分析 Agent | Datus Agent（完整实现）或 BSL（语义组件） | 业务口径可检索，查询走语义工具，错误可复现 |
+| 为现有 Agent 提供数据库工具 | MCP Toolbox for Databases | 参数化工具、连接与认证、调用轨迹 |
+| 数据模型开发、修改与诊断 | dbt MCP + dbt Agent Skills | 先读上下文，再编译、测试和评审变更 |
+| 数据接入与增量管道排障 | dlt MCP Server | 管道状态、schema diff、查询结果支撑诊断 |
+| Notebook 数据科学与可视分析 | Jupyter AI / Data Formulator | 单元格、运行输出或分析分支可审阅与继续执行 |
+| 自动实验与模型改进 | R&D-Agent | 假设、实验代码、实际测量与反馈完整闭环 |
+| 数据工程能力验收 | ADE-bench | 固定环境中的任务通过率、成本、运行时和失败记录 |
+
+## 四条动手阅读路线
+
+| 路线 | 建议顺序 | 第一轮应留下的产物 |
+|---|---|---|
+| **中文实现：从业务问题到分析报告** | [Spring AI Alibaba](#spring-ai-alibaba-dataagent) 的启动 → 知识配置 → 架构 → 高级功能；再对照 [DB-GPT](#db-gpt) | 一份明确业务口径的任务、执行查询、报告，以及中断或权限不足时的记录 |
+| **给现有 Agent 增加数据能力** | [Google Data Agent Kit](#google-data-agent-kit) 的安装 → MCP 授权 → Codelab；再读 dbt MCP / Toolbox 的工具契约 | 客户端与调用身份、实际工具清单、一次有证据的查询，以及调用失败时的原始错误 |
+| **语义与上下文：把定义接到计算** | [WrenAI](#wrenai) 的模型与规划 → [DataHub](#datahub-analytics-agent) 的上下文检索 → [AWS 语义层对照](#托管平台沿官方教程复现) | 术语与指标或表的映射、展开后的查询、来源对账及角色差异 |
+| **生产治理与验收** | [公开讲义](TALKS.md) → [设计评审](DESIGN_REVIEW.md) → ADE-bench / 自有任务回归 | 一个能失败的验收条件、具体证据、人工接手点，以及定义变化后应重开的任务 |
+
+这些是本仓建议的阅读与复现顺序，不代表项目必须使用相同内部流程，也不把读完教程视为已完成生产验证。
+
+## 将项目资料变成一次可检查的实验
+
+1. 选一个真实任务，记录输入数据、业务口径和期望产物，例如“修改一个模型并检查下游影响”或“解释营收变化并附执行证据”。
+2. 固定项目版本、模型、工具权限和样例数据，保存实际工具调用与结果。
+3. 分别检查执行成功、结果正确与业务语义正确；用确定性测试覆盖可计算的约束。
+4. 在相同条件下改变一个因素，例如加入 Skills、语义模型或上下文指南，比较质量、成本和完成时间。
+5. 把失败和修正写入回归集，再决定是否进入下一阶段；可配合 [设计评审模板](DESIGN_REVIEW.md) 使用。
+
+评测材料可交叉阅读 [ADE-bench 方法](https://www.getdbt.com/blog/ade-bench-dbt-data-benchmarking)、[Preset Skills 对照](https://preset.io/blog/building-preset-agent-skills/) 与 [Xorq 语义目录实验](https://xorq.dev/blog/orientation-over-reasoning/)。开放式分析还需检查证据是否充足和是否应该拒答；[Hex DataBench](https://hex.tech/blog/databench-agentic-analytics-benchmark/) 提供方法参考，其任务集并未公开。
 
 ## 11 月专题补录的启动路线
 
@@ -17,7 +50,7 @@
 | DQAgent v0.3.0 | [固定源码配置](https://github.com/wanghesong2019/dataquality-agent/blob/v0.3.0/pyproject.toml) → [初始化演示](https://wanghesong2019.github.io/dataquality-agent/docs/getting-started/quickstart) | 从源码安装后用内置样例记录断言、异常行、归因依据和人审 |
 | CSVQL v3.1.0 | [固定版本快速开始](https://github.com/melihbirim/csvql/blob/v3.1.0/README.md#quick-start) | 两份本地 CSV 的聚合结果、超限 JOIN 被拒的结果和对应审计记录 |
 
-上表依据固定版本、许可证、启动说明及公开样例整理，详见各项目原始链接。
+启动前按表中固定版本核对依赖和许可证。运行证据可用同一份样例或问题收集。
 
 ## 本轮可跟做的实现
 
@@ -43,29 +76,6 @@
 | 私有化部署与取数权限 | [AskTable 部署架构](https://www.asktable.com/zh-CN/blog/2026-06-23/enterprise-product-architecture-private-deployment-integration) → [问数工作原理](https://docs.asktable.com/architecture) → [KMR 权限](https://docs.ksyun.com/documents/46109?type=3) | 连接身份、可见数据范围、模型端接收内容、实际 SQL |
 | 指标建模进入执行 | [镜舟语义视图](https://www.mirrorship.ai/zh/blog/semantic-view-in-mip-part-2-from-semantic-intent-to-executable-sql) → [百度胜算业务本体](https://cloud.baidu.com/doc/DataBuilder/s/Gm99rhc4v) | 对象和关系、指标定义、展开后的 SQL、执行记录 |
 | 复核查询与迭代效果 | [火山引擎首查择优](https://docs.volcengine.com/docs/data-agent-private/best-practice-intelligent-analysis-data-query-link-logic-explanation?lang=zh) → [KMR 问数证据](https://docs.ksyun.com/documents/46113?type=3) → [DecideX 评测](https://docs.guandata.com/product/decidex/agent-evaluation) → [改进草稿与复评](https://docs.guandata.com/product/decidex/agent-self-evolution) | 相同数据快照上的正确率、查询开销、失败样本和审核过的改动 |
-
-## 按任务选择起点
-
-| 目标 | 可先研究 | 第一轮验证应看到什么 |
-|---|---|---|
-| 自建 SQL / 指标分析 Agent | Datus Agent（完整实现）；BSL（独立语义组件） | 业务口径可检索，查询走语义工具，错误可复现 |
-| 为现有 Agent 提供数据库工具 | MCP Toolbox for Databases | 参数化工具、连接与认证、调用轨迹 |
-| 数据模型开发、修改与诊断 | dbt MCP + dbt Agent Skills | 先读上下文，再编译、测试和评审变更 |
-| 数据接入与增量管道排障 | dlt MCP Server | 管道状态、schema diff、查询结果支撑诊断 |
-| Notebook 数据科学与可视分析 | Jupyter AI / Data Formulator | 单元格、运行输出或分析分支可审阅与继续执行 |
-| 自动实验与模型改进 | R&D-Agent | 假设、实验代码、实际测量与反馈完整闭环 |
-| 数据工程能力验收 | ADE-bench | 固定环境中的任务通过率、成本、运行时和失败记录 |
-
-## 四条动手阅读路线
-
-| 路线 | 建议顺序 | 第一轮应留下的产物 |
-|---|---|---|
-| **中文实现：从业务问题到分析报告** | [Spring AI Alibaba](#spring-ai-alibaba-dataagent) 的启动 → 知识配置 → 架构 → 高级功能；再对照 [DB-GPT](#db-gpt) | 一份明确业务口径的任务、执行查询、报告，以及中断或权限不足时的记录 |
-| **给现有 Agent 增加数据能力** | [Google Data Agent Kit](#google-data-agent-kit) 的安装 → MCP 授权 → Codelab；再读 dbt MCP / Toolbox 的工具契约 | 客户端与调用身份、实际工具清单、一次有证据的查询，以及调用失败时的原始错误 |
-| **语义与上下文：把定义接到计算** | [WrenAI](#wrenai) 的模型与规划 → [DataHub](#datahub-analytics-agent) 的上下文检索 → [AWS 语义层对照](#托管平台沿官方教程复现) | 术语到指标/表的映射、展开后的查询、来源对账和角色差异；不只看最终回答 |
-| **生产治理与验收** | [公开讲义](TALKS.md) → [设计评审](DESIGN_REVIEW.md) → ADE-bench / 自有任务回归 | 一个能失败的验收条件、具体证据、人工接手点，以及定义变化后应重开的任务 |
-
-这些是本仓建议的阅读与复现顺序，不代表项目必须使用相同内部流程，也不把读完教程视为已完成生产验证。
 
 ## 本轮补齐的项目路线
 
@@ -234,16 +244,6 @@
 | AWS：跨模态与专门 Agent | [数据治理与准备](https://aws.amazon.com/blogs/industries/multi-agent-multimodal-data-analysis-on-aws-part-1-data-governance-and-visualization/) → [MCP / A2A 编排](https://aws.amazon.com/blogs/industries/multi-agent-multimodal-data-analysis-on-aws-part-2-multi-agent-orchestration-and-predictive-analytics/) | 先理解目录和订阅，再看 Supervisor 的调用身份、超时与证据综合；是合成数据研究示例 |
 | 火山引擎：检索范围与工具配置 | [3.21 系列文档](https://docs.volcengine.com/docs/data-agent-private/v3-21-0?lang=zh) · [官方培训入口](https://developer.volcengine.com/videos/7566240392669528073) | 分开核对版本形态、会话检索范围、SQL/Python/联网工具与接口凭证；视频完整播放未独立测试 |
 | Databricks：应用接入与配置交付 | [Genie Agents API](https://docs.databricks.com/aws/en/genie-agents/conversation-api) | 查询会话、Agent mode 与管理 API 分开授权；接入成功后仍需运行基准问题验证答案 |
-
-## 将项目资料变成一次可检查的实验
-
-1. 选一个真实任务，记录输入数据、业务口径和期望产物，例如“修改一个模型并检查下游影响”或“解释营收变化并附执行证据”。
-2. 固定项目版本、模型、工具权限和样例数据，保存实际工具调用与结果。
-3. 分别检查执行成功、结果正确与业务语义正确；用确定性测试覆盖可计算的约束。
-4. 在相同条件下改变一个因素，例如加入 Skills、语义模型或上下文指南，比较质量、成本和完成时间。
-5. 把失败和修正写入回归集，再决定是否进入下一阶段；可配合 [设计评审模板](DESIGN_REVIEW.md) 使用。
-
-评测材料可交叉阅读 [ADE-bench 方法](https://www.getdbt.com/blog/ade-bench-dbt-data-benchmarking)、[Preset Skills 对照](https://preset.io/blog/building-preset-agent-skills/) 与 [Xorq 语义目录实验](https://xorq.dev/blog/orientation-over-reasoning/)。开放式分析还需检查证据是否充足和是否应该拒答；[Hex DataBench](https://hex.tech/blog/databench-agentic-analytics-benchmark/) 提供方法参考，其任务集并未公开。
 
 ## 后续扩展优先级
 

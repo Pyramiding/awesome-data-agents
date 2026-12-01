@@ -1,18 +1,18 @@
 # Awesome Data Agents · 2026
 
-**[打开网页版 →](https://pyramiding.github.io/awesome-data-agents/)** · [论文与评测](PAPERS.md) · [项目资料路线](PROJECT_GUIDE.md) · [公开分享导航](TALKS.md) · [增量更新记录](UPDATES.md)
+**[浏览资料库 →](https://pyramiding.github.io/awesome-data-agents/)** · [项目指南](PROJECT_GUIDE.md) · [论文目录](PAPERS.md) · [竞赛](#竞赛与赛后方案) · [讲义与实录](TALKS.md) · [更新记录](UPDATES.md)
 
-一份面向 Data Agent 工程决策的公开资料索引。沿作者、项目和大会原文，读懂系统如何取数、执行、验证，以及怎样把结果交付给人。
+面向 Data Agent 设计、选型和评测的公开资料索引。从作者、项目和大会的一手资料了解系统如何理解业务口径、调用工具、验证结果并交付证据。
 
-A source-checked guide to Data Agent architectures, implementations, benchmarks, and production practices. Chinese notes, original-language sources.
+A curated guide to Data Agent architectures, implementations, research, competitions, and talks, with Chinese reading notes and links to original sources.
 
 **362 条资料** · `88` 架构与实践 · `40` 公开实现 · `45` 分享与议程 · `125` 研究 · `35` 持续文档 · `29` 评测
 
 **资料截止：2026-12-01（Asia/Shanghai）** · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
 
-![Data Agent 原创系统参考图：跨层控制面约束身份、策略、预算审批与审计；Know 组织元数据、指标语义、血缘和已审核记忆；Act 通过任务 DAG、检查点及 SQL/Python/API 沙箱执行并观察；Prove 分别检查执行、数据与业务语义，附带来源、查询和限制，证据不足则澄清或升级；轨迹经评测、人工审核后形成获准的改进。](data-agent-system-map-v2.png)
+![Data Agent 系统参考图。身份、权限、预算和审计贯穿上下文检索、工具执行与结果验证。运行记录经评测与人工审核后用于改进。](data-agent-system-map-v2.png)
 
-*原创工程参考图。治理约束贯穿上下文、工具执行与分层验证，运行轨迹经评测和人工审核后进入改进流程。*
+*本仓原创系统图。建议沿同一个问题追踪业务口径、工具调用、校验结果与证据来源。*
 
 <a name="按目标阅读"></a>
 
@@ -22,29 +22,29 @@ A source-checked guide to Data Agent architectures, implementations, benchmarks,
 | --- | --- |
 | 建立全景认识 | [先看结论](#先看结论) · [2026 十个起点](#2026-十个起点) |
 | 设计或评审 Data Agent | [参考架构与工作流](#一眼看懂-data-agent) · [交付成熟度](#交付成熟度从会回答到可托付) · [设计评审模板](DESIGN_REVIEW.md) |
-| 选项目或跟做实现 | [项目资料路线](PROJECT_GUIDE.md) · [实现选型快表](#选型快表) |
-| 看公开分享与工程案例 | [分享导航](TALKS.md) · [国内案例](#国内工程案例与项目文档) · [海外案例](#海外工程案例与项目文档) |
-| 找论文、数据与复现 | [论文目录](PAPERS.md) · [本仓实跑](#论文筛选与本仓实跑) · [Benchmark 选择指南](#benchmark-选择指南) |
-| 看竞赛题目和赛后方案 | [KDD Cup 与阿里云天池](#竞赛与赛后方案) |
+| 选择实现并跑通样例 | [项目指南](PROJECT_GUIDE.md#按任务选择起点) · [实现选型快表](#选型快表) |
+| 找讲义、实录与工程案例 | [公开分享](TALKS.md) · [DataFunTalk](TALKS.md#datafuntalk-讲义与图文实录) · [国内案例](#国内工程案例与项目文档) · [海外案例](#海外工程案例与项目文档) |
+| 找论文、数据和复现入口 | [论文目录](PAPERS.md) · [本仓实跑记录](#论文筛选与本仓实跑) · [评测基准](#benchmark-选择指南) |
+| 看竞赛、数据与获奖方案 | [KDD Cup 与阿里云天池](#竞赛与赛后方案) |
 | 回查收录批次 | [更新记录与网页版批次链接](UPDATES.md) |
 
 ## 先看结论
 
 以下判断来自本仓对 2026 年公开材料的归纳。
 
-1. **给业务上下文设负责人。** 表结构、指标口径、血缘、历史 SQL 和新鲜度共同约束答案。按问题装配上下文，并设置版本与更新责任。 [OpenAI](https://openai.com/index/inside-our-in-house-data-agent/) · [Anthropic](https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude) · [Snowflake](https://www.snowflake.com/en/blog/agent-context-layer-trustworthy-data-agents/)
-2. **执行约束与验证都要落在工具上。** 通过语义层限制粒度、关联和 fan-out，分别检查查询执行、数据结果和业务语义。保留查询、来源及限制。
-3. **上线评测覆盖轨迹和边界。** 用实际任务单独衡量证据、拒答、权限、成本与时延。先完成单 Agent 的执行与验证闭环，能确认并行探索、分工或隔离的收益时再拆为多个 Agent。 [Hex](https://hex.tech/blog/evaluate-data-agents/) · [DAB](https://arxiv.org/abs/2603.20576) · [ClickHouse](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist)
+1. **给业务上下文设负责人。** 按问题选取相关表结构、指标定义、血缘和历史 SQL。为上下文记录来源、版本、更新时间和负责人。 [OpenAI](https://openai.com/index/inside-our-in-house-data-agent/) · [Anthropic](https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude) · [Snowflake](https://www.snowflake.com/en/blog/agent-context-layer-trustworthy-data-agents/)
+2. **把执行约束和校验落实到工具。** 用语义层约束统计粒度和表关联，防止关联后重复计数。分别检查查询能否执行、结果是否正确、口径是否一致，并保留查询与来源。
+3. **用真实任务评估上线条件。** 检查证据是否齐全、应拒答时是否拒答、权限是否生效，并记录成本与时延。先跑通单 Agent 的执行和验证，再根据并行、分工或隔离的实际需要拆分。 [Hex](https://hex.tech/blog/evaluate-data-agents/) · [DAB](https://arxiv.org/abs/2603.20576) · [ClickHouse](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist)
 
 ## 一眼看懂 Data Agent
 
-Data Agent 的难点，不只是把自然语言翻译成查询，而是让系统在正确的数据、业务语义和权限边界内，完成可执行、可验证、可追溯的分析。本仓用四个问题组织资料：**它知道什么、如何行动、怎样证明、由谁控制。**
+一条可交付的分析需要用对数据和业务口径，在授权范围内执行，并留下可复核的证据。下表按**上下文、执行、验证和治理**梳理各环节的职责。
 
-| 工程轴 | 核心问题 | 关键构件 | 交付时应看到什么 |
+| 环节 | 要回答的问题 | 常见组件 | 交付时核对什么 |
 |---|---|---|---|
-| **Know · 上下文** | Agent 是否拿到了正确的业务语境？ | Schema、指标口径、Glossary、Lineage、历史查询、Ontology、Skills | 上下文有来源、版本、权限和新鲜度，而不是一次性把整库 Schema 塞进 Prompt |
+| **Know · 上下文** | Agent 使用了哪些业务定义和数据？ | 表结构、指标、术语表、血缘、历史查询、本体、Skills | 能查到上下文的来源、版本和更新时间，且符合提问者的权限 |
 | **Act · 执行** | Agent 如何把问题变成受控步骤？ | 澄清、计划、工具选择、SQL/Python/Spark、Sandbox、停止条件 | 每一步可中断、可复现；高风险工具受限，凭据不进入模型上下文 |
-| **Prove · 验证** | 为什么相信结果，而不只是一段流畅回答？ | 语法、结果与语义检查，引用、轨迹、不确定性 | 展示数据来源、执行过程与验证结果；证据不足时拒答或升级 |
+| **Prove · 验证** | 读者如何复核答案？ | 语法与语义检查、结果校验、引用和执行记录 | 展示数据来源与校验结果。证据不足时说明缺口、澄清或转人工 |
 | **Control · 运营** | 上线后如何持续安全、稳定地工作？ | 权限、审批、审计、Trace、Evals、回归集、成本/时延预算、反馈与记忆 | 质量退化可发现，错误可追踪，写操作可审批，版本可回滚 |
 
 ```text
@@ -65,11 +65,11 @@ Data Agent 的难点，不只是把自然语言翻译成查询，而是让系统
 Trace → Evals → 回归 → 反馈/记忆
 ```
 
-只覆盖中间的“生成并运行 SQL”，仍是能力组件；上下文、执行、验证和运营形成闭环后，系统才接近可长期使用的 Data Agent。
+读案例时，可以先用这条流程标出项目覆盖的环节，再核对执行失败、权限不足或证据缺失时系统如何处理。
 
 ## 交付成熟度：从会回答到可托付
 
-这里衡量的不是模型聪明程度，而是一个 Data Agent 是否具备进入真实工作流的条件；它与论文中的自治等级不是同一套分类。
+这里的 M0–M4 用于评审交付条件。按系统能稳定完成的任务，以及已有的验证与治理能力，判断它适合进入哪类工作流。
 
 | 阶段 | 系统能做什么 | 升级前必须补齐 |
 |---|---|---|
@@ -79,21 +79,23 @@ Trace → Evals → 回归 → 反馈/记忆
 | **M3 · 可运营** | 在生产环境持续服务，并发现质量回退 | Trace、版本化回归集、Baseline、成本/时延预算、发布门禁 |
 | **M4 · 可行动** | 在明确授权后触发下游流程或写操作 | 人工审批、最小权限、幂等、回滚与完整审计 |
 
-成熟度不是功能计数：若权限、验证或回滚缺位，即使系统能完成复杂任务，也不应向更高阶段标注。可直接使用 [Data Agent 设计评审模板](DESIGN_REVIEW.md) 做上线前检查。
+准备升级时，先核对该阶段的权限、校验与回滚条件，再把能验证的要求写入验收项。 [Data Agent 设计评审模板](DESIGN_REVIEW.md)
 
 ## 工程模式与反模式
 
 | 反模式 | 典型症状 | 更稳妥的工程模式 |
 |---|---|---|
-| **Schema 全量灌入 Prompt** | 上下文过长、过时，命中原因难解释 | 分层检索，只装配与当前问题有关的 Schema、指标和历史证据 |
-| **SQL 能跑就算正确** | Grain、Join、单位或业务口径仍可能错误 | 把执行校验、结果校验、语义校验与证据检查拆开 |
-| **默认上 Multi-Agent** | 状态、成本和故障链路变复杂，却没有明确收益 | 先完成单 Agent 闭环；仅在并行、分工或隔离确有需要时拆分 |
+| **把全库表结构放进提示词** | 上下文过长、过时，命中原因难解释 | 分层检索，只装配与当前问题有关的 Schema、指标和历史证据 |
+| **SQL 能跑就算正确** | 统计粒度、表关联、单位或业务口径可能有误 | 把执行校验、结果校验、语义校验与证据检查拆开 |
+| **默认拆成多个 Agent** | 状态、成本和故障链路变复杂，却没有明确收益 | 先完成单 Agent 闭环；仅在并行、分工或隔离确有需要时拆分 |
 | **模型直连全部数据与工具** | 权限过宽、凭据暴露、工具选择不可控 | 通过受治理工具层连接，采用最小权限、只读默认和 Sandbox |
-| **只测演示样例** | Happy path 顺畅，遇到脏 Schema、歧义或缺失数据就失效 | 建立真实任务回归集、失败分类与 Candidate-vs-Baseline 评测 |
-| **永久记忆但没有治理** | 旧口径与错误经验被持续复用 | 为记忆标注来源、版本、Owner 与失效策略 |
+| **只测演示样例** | 常规样例能跑通，遇到表结构异常、口径歧义或数据缺失就失效 | 用真实任务构建回归集，记录失败类型并对照候选版本与基线 |
+| **永久记忆但没有治理** | 旧口径与错误经验被持续复用 | 记录记忆的来源、版本、负责人和失效条件 |
 | **直接开放写操作** | 分析错误被放大为下游动作 | 写操作单独授权，并增加审批、幂等、审计与回滚 |
 
 ## 2026 十个起点
+
+按生产架构、工程实现与评测研究串起阅读顺序。
 
 1. **2026-01-29 · [Inside OpenAI’s in-house data agent](https://openai.com/index/inside-our-in-house-data-agent/)** — 表使用、人工标注、Codex 代码富化、组织知识、记忆和运行时上下文六层 grounding；同时公开了 SQL/结果联合评测思路。
 2. **2026-06-03 · [How Anthropic enables self-service data analytics with Claude](https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude)** — 把可信数据基础、source of truth、Skills、验证与同代码评审流程连接起来。
@@ -101,22 +103,22 @@ Trace → Evals → 回归 → 反馈/记忆
 4. **2026-05-08 · [Pushing the Frontier for Data Agents with Genie](https://www.databricks.com/blog/pushing-frontier-data-agents-genie)** — 专项知识搜索、并行思考、多模型和自纠错/验证的组合设计。
 5. **2026-03-19 · [The Agent Context Layer for Trustworthy Data Agents](https://www.snowflake.com/en/blog/agent-context-layer-trustworthy-data-agents/)** — 从语义、规则、权限和验证解释可信 Data Agent 的上下文层。
 6. **2026-04-16–18 · [Shopee：从 AI 取数到智能分析](https://qcon.infoq.cn/2026/beijing/presentation/7006)** — 从单链 RAG 到渐进披露 Multi-Agent、File-as-Context、Sandbox、Skills 与评测运营闭环。
-7. **2026-02-04 · [Data Agents: Levels, State of the Art, and Open Problems](https://arxiv.org/abs/2602.04261)** — 从 L0 到 L5 的自治分级，是建立共同语言的最佳入口之一。
+7. **2026-02-04 · [Data Agents: Levels, State of the Art, and Open Problems](https://arxiv.org/abs/2602.04261)** — 用于核对 L0–L5 的自治分级及各阶段的能力边界。
 8. **2026-03-21 · [Can AI Agents Answer Your Data Questions?](https://arxiv.org/abs/2603.20576)** — 面向真实企业异构数据库任务的 DAB benchmark；建议同时查看最新版论文与榜单。
 9. **2026-08-04 · [DataSpace](https://arxiv.org/abs/2608.03451)** — 410 个跨语言任务、六种模态与确定性表格评测，也是 KDD Cup 2026 Data Agent Track 的官方 benchmark。
 10. **2026-09-15 · [EvoOntology](https://github.com/ruc-datalab/EvoOntology)** — 通过 MCP 暴露可版本化、可自演进的 Ontology Layer，直接回应语义层维护成本问题。
 
 ## 工程实践与公开分享
 
-按问题选择一篇架构、一份实现和一个可检查的结果，再用 [设计评审模板](DESIGN_REVIEW.md) 把它们转成验收项。[实录、回放和幻灯片](TALKS.md) · [按任务选择项目](PROJECT_GUIDE.md#按任务选择起点)
+先读案例中的架构和实现，再核对公开样例、执行记录或评测。把能复查的条件写成验收项。 [实录、回放与讲义](TALKS.md) · [按任务选项目](PROJECT_GUIDE.md#按任务选择起点) · [设计评审模板](DESIGN_REVIEW.md)
 
 <a name="中文与国内实践"></a>
 <a name="已公开材料"></a>
 
 ### 国内工程案例与项目文档
 
-- **可信问数与结果对账。** 对照中文实录的指标、粒度和证据引用。 [Shopee 全文实录](https://www.infoq.cn/article/LfO7mzdhxMWTtICFuTNb) · [镜舟架构与分场回放](https://mirrorship.ai/zh/events/mip-launch)
-- **业务治理与运行时。** 读取冷表下线建议、岗位工具权限和运行审计。 [网易智企 DACon 实录](https://www.cnblogs.com/163yun/articles/23555859) · [腾讯 DataBuddy Runtime](https://developer.cloud.tencent.cn/article/2735067)
+- **可信问数与结果对账。** 对照实际案例里的指标口径、统计粒度和证据引用。 [Shopee 全文实录](https://www.infoq.cn/article/LfO7mzdhxMWTtICFuTNb) · [镜舟架构与分场回放](https://mirrorship.ai/zh/events/mip-launch)
+- **业务治理与运行时。** 核对下线建议所用的依赖证据、工具授权和审计记录。 [网易智企 DACon 实录](https://www.cnblogs.com/163yun/articles/23555859) · [腾讯 DataBuddy Runtime](https://developer.cloud.tencent.cn/article/2735067)
 - **验收条款。** 从团体标准征求意见稿提取溯源、任务恢复和人工干预检查项。 [征求意见稿](https://www.isc.org.cn//profile//2026/11/04/ba0151d7-1449-443f-a906-728138495601.pdf) · [官方通知](https://www.isc.org.cn/article/30968611055464448.html)
 
 [国内工程专题批次 · 10 条](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-21-china-engineering-enrichment#library) · [国内项目文档路线](PROJECT_GUIDE.md#国内项目文档阅读路线)
@@ -140,11 +142,11 @@ Trace → Evals → 回归 → 反馈/记忆
 
 ### DataFunTalk 讲义与图文实录
 
-从讲者公开的图谱讲义，到小红书、观远和 Datus 的问数与数据工程实践，按原始 PDF、图文整理和领取条件选读。 [分享导航](TALKS.md#datafuntalk-讲义与图文实录) · [网页版筛选](https://pyramiding.github.io/awesome-data-agents/?type=talk&tag=datafuntalk#library)
+可读同济讲者公开的原始 PDF，也可从小红书、观远和 Datus 的图文分享了解问数与数据工程实践。导航逐项标明材料形式和访问条件。 [分享导航](TALKS.md#datafuntalk-讲义与图文实录) · [网页版筛选](https://pyramiding.github.io/awesome-data-agents/?type=talk&tag=datafuntalk#library)
 
 ### 会议议程与公开材料核验
 
-QCon 上海与 DACon 北京的部分场次仍按 11 月 2 日的记录标为 `agenda`。议程可用于核对选题与讲者，完整录像、实录或幻灯片按具体场次核验。 [QCon 上海专题](https://qcon.infoq.cn/2026/shanghai/track/1976) · [DACon 北京议程](https://www.bagevent.com/event/9196611) · [11 月 2 日议程复查](UPDATES.md#2026-11-02)
+11 月 2 日复核了 QCon 上海与 DACon 北京的部分场次。标为「仅有议程」的资料可查讲者、时间和提纲。录像、实录和讲义的核验结果随场次记录。 [QCon 上海专题](https://qcon.infoq.cn/2026/shanghai/track/1976) · [DACon 北京议程](https://www.bagevent.com/event/9196611) · [11 月 2 日议程复查](UPDATES.md#2026-11-02)
 
 ## 开源实现与公开源码
 
@@ -172,7 +174,7 @@ QCon 上海与 DACon 北京的部分场次仍按 11 月 2 日的记录标为 `ag
 
 ## 论文与评测
 
-[论文目录](PAPERS.md) 汇总 125 条研究，提供出版入口、作者工件、公开数据与复现条件。可在 [网页版筛选论文](https://pyramiding.github.io/awesome-data-agents/?type=research#library) 按会议、届次和证据范围查找。
+论文目录给出论文原文、作者发布的代码与数据、运行条件和核验范围。网页版可按会议、届次、数据开放范围及复现状态筛选。 [论文目录](PAPERS.md) · [网页版论文筛选](https://pyramiding.github.io/awesome-data-agents/?type=research#library)
 
 ### 学术会议论文
 
@@ -194,12 +196,12 @@ QCon 上海与 DACon 北京的部分场次仍按 11 月 2 日的记录标为 `ag
 
 ### 论文筛选与本仓实跑
 
-三份本仓运行记录包含固定版本、命令、实际输出和覆盖范围。 [PrepBench 评测输入](reproductions/prepbench.md) · [AutoDDG 本地描述生成](reproductions/autoddg.md) · [QuWARTS 文档抽取与查询](reproductions/quwarts.md) · [网页版样例筛选](https://pyramiding.github.io/awesome-data-agents/?type=research&verification=sample-run#library)
+三个样例的运行记录列出固定版本、命令、实际输出与测试范围。 [PrepBench 评测输入](reproductions/prepbench.md) · [AutoDDG 本地描述生成](reproductions/autoddg.md) · [QuWARTS 文档抽取与查询](reproductions/quwarts.md) · [网页版样例筛选](https://pyramiding.github.io/awesome-data-agents/?type=research&verification=sample-run#library)
 
 ### 竞赛与赛后方案
 
-- **KDD Cup 2026** 用多模态工作区测端到端数据分析。可对照赛规、最终榜单、DataSpace 任务和 8 套官方赛后讲义。 [赛规](https://dataagent.top/rules) · [最终榜单](https://dataagent.top/leaderboard) · [讲义与回放](https://dataagent.top/presentations)
-- **阿里云天池** 按能力选题。DeepSearch 看多步检索，AFAC 看长文档问答和多模态研报，早期 NL2SQL 看中文取数。 [赛题与方案入口](https://pyramiding.github.io/awesome-data-agents/?type=evaluation&tag=competition#library)
+- **KDD Cup 2026** 在多模态工作区考查检索、执行与结构化结果。先核对赛规和最终榜单，再读 8 支队伍的原始讲义。 [赛规](https://dataagent.top/rules) · [最终榜单](https://dataagent.top/leaderboard) · [讲义与回放](https://dataagent.top/presentations)
+- **阿里云天池** 收录 DeepSearch、AFAC 长文档问答与多模态研报、首届中文 NL2SQL。条目分别标明样题、评分办法和数据访问条件。 [天池赛题](https://pyramiding.github.io/awesome-data-agents/?type=evaluation&tag=tianchi#library) · [全部竞赛](https://pyramiding.github.io/awesome-data-agents/?type=evaluation&tag=competition#library)
 
 ### Benchmark 选择指南
 
@@ -207,14 +209,14 @@ QCon 上海与 DACon 北京的部分场次仍按 11 月 2 日的记录标为 `ag
 |---|---|---|---|
 | 数据模型变更与管道修复 | [ADE-bench](https://github.com/dbt-labs/ade-bench) | dbt 项目、真实数据、隔离容器和测试 | 固定任务/工具/引擎版本，联合记录成本和运行时 |
 | 企业异构数据库问答 | [DAB](https://arxiv.org/abs/2603.20576) | 真实企业任务、端到端分析能力 | 以最新版任务和榜单为准，避免混用早期规模 |
-| 跨领域技能覆盖 | [AgenticDataBench](https://arxiv.org/abs/2607.01647) | 领域与细粒度 Skill 标签 | 适合定位能力缺口，不等于你的生产分布 |
+| 跨领域技能覆盖 | [AgenticDataBench](https://arxiv.org/abs/2607.01647) | 领域与细粒度 Skill 标签 | 用技能标签定位薄弱项，再用实际任务验证 |
 | 多模态工作区分析 | [DataSpace](https://arxiv.org/abs/2608.03451) | 六种模态、确定性表格评测 | 需同时评估检索、执行和最终产物 |
 | 端到端数据工程 | [DataClawEval](https://arxiv.org/abs/2607.28033) · [作者代码](https://github.com/Dicemy/DataClawEval) | PySpark、MySQL、HiveSQL、Presto/Trino、FlinkSQL | 关注环境复现、依赖与执行副作用 |
 | 生产分析问题的成本质量权衡 | [ClickHouse Agentic Analytics Benchmark](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist) | 通过率、成本、时延与轮次预算 | 模型和工具配置会显著影响横向比较 |
 
 ## 增量更新
 
-[查看完整更新记录](UPDATES.md)。每个资料批次都有固定的网页版链接。早期批次和纯证据更新也可从对应链接回查。 [本批竞赛与 DataFunTalk 分享](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-01-contests-and-datafun#library)
+每批新增、修订和材料复核均可从固定的网页版链接回查。 [完整更新记录](UPDATES.md) · [最近一批 · 竞赛与 DataFunTalk](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-01-contests-and-datafun#library)
 
 <a name="11-月工程落地与开源实现补录"></a>
 <a name="2026-11-30可跟做的工程分享与开源实现"></a>
@@ -233,9 +235,9 @@ QCon 上海与 DACon 北京的部分场次仍按 11 月 2 日的记录标为 `ag
 
 ## 贡献与勘误
 
-发现值得加入的原始资料，或已有条目的日期、链接、许可证、状态有误？可以[推荐资料或提交勘误](https://github.com/Pyramiding/awesome-data-agents/issues/new/choose)，中文和英文都欢迎；提交 Issue 不需要先编辑 JSON。
+如果有可公开访问的原始资料，或发现日期、链接、许可证及访问状态有误，欢迎用中文或英文提交 Issue。 [推荐资料或提交勘误](https://github.com/Pyramiding/awesome-data-agents/issues/new/choose)
 
-提交资料 PR 时，请更新 [机器可读索引](resources.json)，提供原始 URL、可核验日期、资料类型、核心技术点和证据边界。论文目录从索引生成。 [贡献指南](CONTRIBUTING.md) · [网页版与生成流程](WEB.md)
+提交资料 PR 时，请在索引记录原始链接、可核验的日期、材料类型、技术要点与核验范围。论文目录从索引自动生成。 [机器可读索引](resources.json) [贡献指南](CONTRIBUTING.md) · [网页版与生成流程](WEB.md)
 
 本仓提供资料索引、编辑归纳与工程评审模板，不代表对任何产品、论文结果或许可证状态的背书。链接内容与许可证可能变化，采用前请再次核验。
 

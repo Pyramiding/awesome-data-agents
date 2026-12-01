@@ -611,6 +611,8 @@ dialog::backdrop { background: #020713bb; backdrop-filter: blur(7px); }
 .collection-tabs button[aria-pressed="true"], .collection-tabs #latest-toggle[aria-pressed="true"] { background: transparent; color: var(--ink); }
 .collection-tabs button[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
 .collection-tabs button > span, .collection-tabs #latest-count { padding: 1px 4px; border-radius: 3px; background: var(--soft); color: var(--muted); font: 9px/1.4 var(--mono); }
+.catalog-shortcuts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 6px; }
+.catalog-shortcuts a { min-block-size: 24px; font-size: 12px; }
 .batch-controls { display: grid; grid-template-columns: minmax(0, 22rem) auto; justify-content: start; align-items: end; gap: 6px 10px; margin-bottom: 8px; }
 .batch-picker { min-width: 0; display: grid; gap: 4px; }
 .batch-picker label { color: var(--muted); font-size: 11px; }

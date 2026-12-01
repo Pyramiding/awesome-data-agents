@@ -2,7 +2,7 @@
 
 <!-- 由 resources.json 生成。更新资料后运行 npm run papers:generate。 -->
 
-收录 **125 条研究资料**，资料截止 2026-12-01（Asia/Shanghai）。会议论文、公开预印本、演示和报告沿用各自的来源与日期。
+收录 **125 条研究资料**，资料截止 2026-12-01（Asia/Shanghai）。按会议和专题查找论文、预印本、演示与报告。各条目沿用原始来源和日期。
 
 [仓库导读](README.md) · [网页版筛选论文](https://pyramiding.github.io/awesome-data-agents/?type=research#library) · [更新记录](UPDATES.md)
 
@@ -10,7 +10,7 @@
 
 ## 论文筛选与本仓实跑
 
-可在网页版按会议、数据开放范围、运行条件和核验状态查找条目。 [筛选已实跑样例](https://pyramiding.github.io/awesome-data-agents/?type=research&verification=sample-run#library)
+用会议、数据开放范围和运行条件缩小范围。下方列出本仓实际运行过的样例及其核验记录。 [筛选已实跑样例](https://pyramiding.github.io/awesome-data-agents/?type=research&verification=sample-run#library)
 
 - [AutoDDG: Automated Dataset Description Generation using Large Language Models](https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/autoddg.md) — 在 CPU 上读取 12 行 × 3 列的公开样例，完成画像并离线生成 384 字符的描述。
 - [PrepBench: How Far Are We from Natural-Language-Driven Data Preparation?](https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/prepbench.md) — 本地评测器接受参考 CSV（退出码 0），拒绝空提交（NOT\_FOUND，退出码 1）。本次覆盖评分环节。

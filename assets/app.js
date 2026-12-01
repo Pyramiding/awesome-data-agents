@@ -3,7 +3,7 @@ import { SECTIONS, TOPICS, STATUSES, DATE_LABELS, TAG_LABELS, DEFAULT_STATE,
   safeUrl, readState, stateSearch, displayDate, prepareResources, selectResources, sectionCounts,
   topicCounts, highlightSegments, readingContext, recentHistory, relatedResources,
   BATCH_CHANGE_LABELS, prepareBatches
-} from './catalog.js?v=6';
+} from './catalog.js?v=7';
 
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';

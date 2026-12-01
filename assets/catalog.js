@@ -50,7 +50,8 @@ export const TAG_LABELS = {
   'task-planning': '任务规划', planning: '规划', execution: '执行', identity: '身份',
   'cost-control': '成本控制', 'read-only': '只读', 'context-as-code': '上下文即代码',
   'self-hosted': '自托管', 'metric-contract': '指标契约', multimodal: '多模态', slides: '讲义',
-  transcript: '实录', video: '视频', 'video-page': '视频入口', api: 'API', chatbi: 'ChatBI'
+  transcript: '实录', video: '视频', 'video-page': '视频入口', api: 'API', chatbi: 'ChatBI',
+  competition: '竞赛', tianchi: '阿里云天池', datafuntalk: 'DataFunTalk'
 };
 
 // Editorial navigation lenses. A resource can belong to more than one topic.
