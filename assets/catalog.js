@@ -65,8 +65,9 @@ export const TOPICS = [
 
 export const DEFAULT_STATE = Object.freeze({
   q: '', section: '', topic: '', lang: '', status: '', tag: '', sort: 'smart',
-  saved: false, latest: false, recent: false, resource: '', ...EMPTY_PAPER_FILTERS
+  saved: false, latest: false, recent: false, batch: '', resource: '', ...EMPTY_PAPER_FILTERS
 });
+const batchIdPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const sorts = new Set(['smart', 'date', 'added', 'name']);
 const collator = new Intl.Collator('zh-Hans-CN', { sensitivity: 'base', numeric: true });
 
@@ -85,6 +86,8 @@ export function readState(search = '') {
   const status = p.get('status') || '';
   const venue = (p.get('venue') || '').toUpperCase();
   const edition = p.get('edition') || '';
+  const batch = p.get('batch') || '';
+  const selectedBatch = batchIdPattern.test(batch) ? batch : '';
   const paperFilters = { ...EMPTY_PAPER_FILTERS };
   if (!section || section === 'research') {
     if (/^[A-Z][A-Z0-9-]{0,23}$/.test(venue)) paperFilters.venue = venue;
@@ -101,7 +104,8 @@ export function readState(search = '') {
     status: Object.hasOwn(STATUSES, status) ? status : '',
     tag: (p.get('tag') || '').slice(0, 80).trim(),
     sort: sorts.has(p.get('sort')) ? p.get('sort') : 'smart',
-    saved: p.get('saved') === '1', latest: p.get('latest') === '1',
+    saved: p.get('saved') === '1', latest: !selectedBatch && p.get('latest') === '1',
+    batch: selectedBatch,
     recent: p.get('recent') === '1',
     resource: (p.get('resource') || '').slice(0, 160),
     ...paperFilters
@@ -118,7 +122,8 @@ export function stateSearch(state) {
   if (state.tag) p.set('tag', state.tag);
   if (state.sort && state.sort !== 'smart') p.set('sort', state.sort);
   if (state.saved) p.set('saved', '1');
-  if (state.latest) p.set('latest', '1');
+  if (state.batch) p.set('batch', state.batch);
+  else if (state.latest) p.set('latest', '1');
   if (state.recent) p.set('recent', '1');
   if (state.resource) p.set('resource', state.resource);
   for (const { key } of PAPER_FILTERS) if (state[key]) p.set(key, state[key]);
@@ -135,35 +140,33 @@ export function displayDate(date) {
   return String(date || '日期未注明').split('/').join(' — ');
 }
 
-export function plainMarkdown(text) {
-  return String(text || '')
-    .replace(/!?\[([^\]]*)\]\([^)]+\)/g, '$1')
-    .replace(/[*`]/g, '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-}
+export const BATCH_CHANGE_LABELS = {
+  added: '新增', updated: '更新', corrected: '更正', agenda_reviewed: '议程复核'
+};
 
-// Reuse authored README annotations where the original index has no summary.
-export function readmeNotes(markdown, resources) {
-  const known = new Set(resources.map(r => r.url));
-  const notes = new Map();
-  for (const line of String(markdown || '').split('\n')) {
-    if (!/^(?:- |\d+\. )\*\*/.test(line)) continue;
-    const separator = line.indexOf(' — ');
-    if (separator < 0) continue;
-    const note = plainMarkdown(line.slice(separator + 3));
-    if (!note) continue;
-    for (const match of line.slice(0, separator).matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
-      if (known.has(match[1]) && !notes.has(match[1])) notes.set(match[1], note);
+export function prepareBatches(history, resourceIds) {
+  const batches = new Map();
+  for (const review of history || []) {
+    if (!review.id) continue;
+    const changes = new Map();
+    const counts = {};
+    for (const kind of Object.keys(BATCH_CHANGE_LABELS)) {
+      const ids = [...new Set(review[kind + '_ids'] || [])].filter(id => resourceIds.has(id));
+      counts[kind] = ids.length;
+      for (const id of ids) {
+        if (!changes.has(id)) changes.set(id, []);
+        changes.get(id).push(kind);
+      }
     }
+    batches.set(review.id, { title: review.title || review.id, date: review.as_of, changes, counts });
   }
-  return notes;
+  return batches;
 }
 
-export function prepareResources(resources, markdown = '') {
-  const notes = readmeNotes(markdown, resources);
+export function prepareResources(resources) {
   return resources.map(resource => {
     const r = { ...resource };
-    r.display_summary = r.summary || notes.get(r.url) || r.mechanism || '';
-    r.summary_source = r.summary ? 'index' : notes.has(r.url) ? 'readme' : r.mechanism ? 'index' : '';
+    r.display_summary = r.summary || r.mechanism || '';
     r.topics = TOPICS.filter(topic => topic.tags.some(tag => (r.tags || []).includes(tag))).map(topic => topic.id);
     const paper = r.paper;
     r.search_text = normalizeSearch([r.title, r.organization, r.display_summary, r.mechanism, r.use_case, r.caveat,
@@ -200,7 +203,8 @@ export function searchScore(resource, query) {
   return score;
 }
 
-export function selectResources(resources, state, { saved = new Set(), latest = new Set(), recent = [] } = {}) {
+export function selectResources(resources, state, { saved = new Set(), latest = new Set(), recent = [], batches = new Map() } = {}) {
+  const batch = batches.get(state.batch);
   const words = normalizeSearch(state.q).split(/\s+/).filter(Boolean);
   const recency = new Map(recent.map((id, index) => [id, index]));
   const selected = resources.filter(r =>
@@ -210,7 +214,7 @@ export function selectResources(resources, state, { saved = new Set(), latest = 
     (!state.status || r.status === state.status) &&
     (!state.tag || (r.tags || []).includes(state.tag)) &&
     (!state.saved || saved.has(r.id)) &&
-    (!state.latest || latest.has(r.id)) &&
+    (state.batch ? batch?.changes.has(r.id) : !state.latest || latest.has(r.id)) &&
     (!state.recent || recency.has(r.id)) &&
     PAPER_FILTERS.every(({ key }) => !state[key] || r.paper?.[key] === state[key] ||
       (key === 'runtime' && state.runtime === 'local' && r.paper?.runtime === 'local-or-api')) &&

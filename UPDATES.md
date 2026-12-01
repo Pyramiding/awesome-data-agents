@@ -1,76 +1,102 @@
 # 增量更新记录
 
-[返回总览](README.md) · [机器索引](resources.json) · [收录方法](METHODOLOGY.md) · [项目路线](PROJECT_GUIDE.md)
+[返回总览](README.md) · [论文目录](PAPERS.md) · [机器索引](resources.json) · [收录方法](METHODOLOGY.md) · [项目路线](PROJECT_GUIDE.md)
 
-这里记录每轮真正新增的资料、已有条目的实质更新，以及仍未核验的公开材料。日期来自原始发布页或版本记录，不把抓取时间当作发表时间；这是有边界的编辑检索，不是全网穷尽抓取。
+每次资料更新都附固定的网页版链接，可回查该批次的新增、既有条目修订及材料复核。资料日期来自原始发布页、会议场次或版本记录。页面交互改版也在此留档。
 
 ## 论文筛选与本仓实跑
 
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-sigmod-vldb-paper-reproduction#library)
+
 - 为 SIGMOD 和 VLDB 的 **17 篇**补齐会议、届次、作者、DOI、数据开放范围和运行条件。新版目录按这些字段检索，复现核验条件随网址分享。 [网页版论文筛选](https://pyramiding.github.io/awesome-data-agents/?type=research&edition=2026#library)
-- 实跑 PrepBench 的两个评测输入、AutoDDG 的本地描述生成和 QuWARTS 的文档抽取与查询。记录保留固定版本、环境、命令、实际输出和错误样例。 [README 实跑记录](README.md#论文筛选与本仓实跑)
+- 实跑 PrepBench 的两个评测输入、AutoDDG 的本地描述生成和 QuWARTS 的文档抽取与查询。记录保留固定版本、环境、命令、实际输出和错误样例。 [本仓实跑记录](PAPERS.md#论文筛选与本仓实跑)
 
 ## SIGMOD VLDB 论文
 
-- 补录 **17 篇**，累计 **337 → 354 条**。SIGMOD 2026 8 篇、VLDB 2026 9 篇，含 1 篇演示论文。 [README 论文表](README.md#sigmod-vldb-论文) · [网页版查看新增](https://pyramiding.github.io/awesome-data-agents/?latest=1&type=research#library) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/8cb1865fb1d754edc8f3ac6d1abc6b306d4cb70b)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-sigmod-vldb#library)
+
+- 补录 **17 篇**，累计 **337 → 354 条**。SIGMOD 2026 8 篇、VLDB 2026 9 篇，含 1 篇演示论文。 [论文目录](PAPERS.md#sigmod-vldb-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/8cb1865fb1d754edc8f3ac6d1abc6b306d4cb70b)
 - **出版状态** 按出版方在线日期记录 PACMMOD 与 PVLDB，保留报告届次。AgentTune 归入 SIGMOD 2026，于 2025-12-05 在线发表。 [SIGMOD 论文名单](https://2026.sigmod.org/sigmod_papers.shtml) · [VLDB 日程与论文](https://vldb.org/2026/program.html)
 - **复现条件** ELT-Bench 固定正式论文的工件版本，Abacus 附按论文结果表整理的脚本，AutoDDG 可从作者小样例跑起。OpenSQL 的论文权重未核实到可下载入口。
 - **已有条目** 在原条目补入 DeepEye 演示论文和 CIDR 标注纠错研究的 VLDB 扩展版，同时更正 HIPPO 对应的训练脚本路径。
 
 ## CIDR EDBT DASFAA 论文
 
-- 补录 **11 篇**，累计 **326 → 337 条**。CIDR 2026 4 篇、EDBT 2026 5 篇、DASFAA 2026 与 2025 各 1 篇。 [README 论文表](README.md#cidr-edbt-dasfaa-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/8cb1865fb1d754edc8f3ac6d1abc6b306d4cb70b#cidr-edbt-dasfaa-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/009b595d942370c0ac0649860fc4607b7e513d76)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-cidr-edbt-dasfaa#library)
+
+- 补录 **11 篇**，累计 **326 → 337 条**。CIDR 2026 4 篇、EDBT 2026 5 篇、DASFAA 2026 与 2025 各 1 篇。 [论文目录](PAPERS.md#cidr-edbt-dasfaa-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/8cb1865fb1d754edc8f3ac6d1abc6b306d4cb70b#cidr-edbt-dasfaa-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/009b595d942370c0ac0649860fc4607b7e513d76)
 - **出版状态** CIDR 采用官方报告日期，EDBT 采用论文集卷期日期，DASFAA 采用 Springer 首次在线出版日期。EDBT 2026 第 1 期于 2025-06-26 出版，DASFAA 2025 的 PET-SQL 于 2026-01-02 上线。
 - **复现条件** 逐项给出作者代码、数据和运行入口。CIDR 的标注纠错工件对应后续扩展版，Sentence-to-Model 公开插件对应可运行的工作流，相关条目已注明覆盖范围。
 
 ## NAACL EACL COLING 论文
 
-- 补录 **15 篇**，累计 **311 → 326 条**。NAACL 2025 4 篇、EACL 2026 6 篇、COLING 2025 5 篇。 [README 论文表](README.md#naacl-eacl-coling-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/009b595d942370c0ac0649860fc4607b7e513d76#naacl-eacl-coling-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/aa6337b807d45b1aae03e49f3cfc86548b8cecd6)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-naacl-eacl-coling#library)
+
+- 补录 **15 篇**，累计 **311 → 326 条**。NAACL 2025 4 篇、EACL 2026 6 篇、COLING 2025 5 篇。 [论文目录](PAPERS.md#naacl-eacl-coling-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/009b595d942370c0ac0649860fc4607b7e513d76#naacl-eacl-coling-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/aa6337b807d45b1aae03e49f3cfc86548b8cecd6)
 - **出版状态** NAACL 和 COLING 回查最近已正式出版的 2025 届。EACL 回查 2026 届。发表月份和轨道使用正式论文集。 [NAACL 2025](https://aclanthology.org/events/naacl-2025/) · [EACL 2026](https://aclanthology.org/events/eacl-2026/) · [COLING 2025](https://aclanthology.org/events/coling-2025/)
 - **复现条件** PRACTIQ 附从公开 Spider 数据重建样例的流程。MiMoTable 公开工作簿与提示构建脚本，完整模型调用和批量评分须自行接入。ClinSQL 的任务和评测代码可访问，临床原库需独立授权。已核对材料，未逐篇运行实验。
 
 ## SIGIR CIKM WSDM 论文
 
-- 补录 **14 篇**，累计 **297 → 311 条**。SIGIR 5 篇、CIKM 5 篇、WSDM 4 篇。 [README 论文表](README.md#sigir-cikm-wsdm-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/aa6337b807d45b1aae03e49f3cfc86548b8cecd6#sigir-cikm-wsdm-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/d676fdfc91a27d4a27b1c7d66ba2d7b780fad4db)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-sigir-cikm-wsdm#library)
+
+- 补录 **14 篇**，累计 **297 → 311 条**。SIGIR 5 篇、CIKM 5 篇、WSDM 4 篇。 [论文目录](PAPERS.md#sigir-cikm-wsdm-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/aa6337b807d45b1aae03e49f3cfc86548b8cecd6#sigir-cikm-wsdm-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/d676fdfc91a27d4a27b1c7d66ba2d7b780fad4db)
 - **出版状态** 正式出版日期按 ACM DOI 登记，会期单独记录。根据官方议程标注 Full Research、Resources 与 Demo。
 - **复现条件** FollowTable 提供 BM25 基线，FinAuditing 提供真实 XBRL 派生评测，TabgenQA 链接底层 Gradino 数据与独立生成步骤。TimeReasoner 的公开脚本覆盖 ETTh1 示例。核验材料，未逐篇运行实验。
 
 ## AAAI IJCAI ICDE 论文
 
-- 补录 **14 篇**，累计 **283 → 297 条**。AAAI 5 篇、IJCAI-ECAI 3 篇、ICDE 6 篇。 [README 论文表](README.md#aaai-ijcai-icde-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/d676fdfc91a27d4a27b1c7d66ba2d7b780fad4db#aaai-ijcai-icde-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/3ea14f14c3e3c8c98a4f7f68fa06a4214369dc47)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-aaai-ijcai-icde#library)
+
+- 补录 **14 篇**，累计 **283 → 297 条**。AAAI 5 篇、IJCAI-ECAI 3 篇、ICDE 6 篇。 [论文目录](PAPERS.md#aaai-ijcai-icde-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/d676fdfc91a27d4a27b1c7d66ba2d7b780fad4db#aaai-ijcai-icde-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/3ea14f14c3e3c8c98a4f7f68fa06a4214369dc47)
 - **出版状态** 使用 AAAI 论文集、IJCAI 官方论文页、ICDE 议程与 DOI 登记。IJCAI 和 ICDE 的出版记录只精确到月，会期单独注明。
 - **复现条件** 为每篇核对代码、数据入口和运行说明。IN-VKGE 的运行命令需采用实际发布的数据文件名，Hexgen-Flow 公开的是调度模拟器及轨迹。核验覆盖文档与样例入口，未逐篇执行实验。
 
 ## KDD NeurIPS WWW 论文
 
-- 补录 **10 篇**，累计 **273 → 283 条**。KDD 4 篇、NeurIPS 4 篇、WWW 2 篇。另完善已有的 FDABench 和 M4Bench。 [README 论文表](README.md#kdd-neurips-www-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/3ea14f14c3e3c8c98a4f7f68fa06a4214369dc47#kdd-neurips-www-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/333876b053039d18dfab8a109ff4a2e359344101)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-kdd-neurips-www#library)
+
+- 补录 **10 篇**，累计 **273 → 283 条**。KDD 4 篇、NeurIPS 4 篇、WWW 2 篇。另完善已有的 FDABench 和 M4Bench。 [论文目录](PAPERS.md#kdd-neurips-www-论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/3ea14f14c3e3c8c98a4f7f68fa06a4214369dc47#kdd-neurips-www-论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/333876b053039d18dfab8a109ff4a2e359344101)
 - **出版状态** KDD 与 WWW 依据正式出版记录和大会轨道。NeurIPS 2026 依据官网海报与公开作者稿，最终论文集尚未核验。
 - **复现条件** 代码版本、公开任务和上游数据入口并列标注。MBABench 链接原论文对应的 1.0，公开 ModelOff 子集与需自行获取的赛题分开注明。M4Bench 的公开证据包已脱敏，原始临床数据仍需授权。核验覆盖论文和材料，未逐篇运行实验。
 
-## 学术会议论文
+<a name="学术会议论文"></a>
 
-- 补录 **12 篇**，累计 **261 → 273 条**。覆盖 ICML、ICLR、ACL、EMNLP、SIGMOD 与 VLDB，并为 DAB、DataCross 补入正式论文集入口。 [README 论文表](README.md#学术会议论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/333876b053039d18dfab8a109ff4a2e359344101#学术会议论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/063e58637963be72f8df227573e9f08d935b5aa7)
+## ICML 等会议
+
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-academic-conference-papers#library)
+
+- 补录 **12 篇**，累计 **261 → 273 条**。覆盖 ICML、ICLR、ACL、EMNLP、SIGMOD 与 VLDB，并为 DAB、DataCross 补入正式论文集入口。 [论文目录](PAPERS.md#icml-等会议) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/333876b053039d18dfab8a109ff4a2e359344101#学术会议论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/063e58637963be72f8df227573e9f08d935b5aa7)
 - **会议出处** 使用 PMLR、ACL Anthology、ICLR 论文集、PVLDB 与大会正式议程。记录主会、Findings、Industry 和 Demo 轨道，以及在线出版与会期差异。
 - **复现入口** 包括固定代码、公开数据或样例。作者需另行授权的数据和工具配置已在导读注明，结果按论文各自的实验设置理解。
 
 ## 附代码与数据的论文
 
-- 补录 **7 篇**，累计 **254 → 261 条**。每篇提供论文、作者代码、数据材料和一个复现起点。 [README 资料表](README.md#附代码与数据的论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/063e58637963be72f8df227573e9f08d935b5aa7#附代码与数据的论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/6437026ec39b81c59cf0f897d6796bc7a0abfc89)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-papers-with-code-and-data#library)
+
+- 补录 **7 篇**，累计 **254 → 261 条**。每篇提供论文、作者代码、数据材料和一个复现起点。 [论文目录](PAPERS.md#附代码与数据的论文) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/063e58637963be72f8df227573e9f08d935b5aa7#附代码与数据的论文) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/6437026ec39b81c59cf0f897d6796bc7a0abfc89)
 - **发布范围** GDP.xlsx 提供评测代码与 3 道公开样例。DSAgentBench 提供任务配置与数据源清单，部分输入需另行获取。LongDS-Bench 标注 Full、Lite 和竞赛数据条款。 [GDP.xlsx 数据卡](https://huggingface.co/datasets/surgeai/GDP.xlsx) · [LongDS 数据卡](https://huggingface.co/datasets/zjunlp/LongDS)
 - **证据范围** 核验论文原页、代码说明和公开数据页。原文中的指标来自各自的运行环境与任务集，本轮核验止于文档与样例材料。
 
 ## 11 月论文补录
 
-- **补入 8 篇** 公开论文，累计 **246 → 254 条**，均以 arXiv 首次提交日（UTC）为准。KDD Cup 设计空间论文另附 11 月 26 日的修订版。 [README 论文表](README.md#11-月论文补录) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/6437026ec39b81c59cf0f897d6796bc7a0abfc89#11-月论文补录) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/414d75f3cc0ee804fc88e930349dd5bb555f8edc)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-november-data-agent-papers#library)
+
+- **补入 8 篇** 公开论文，累计 **246 → 254 条**，均以 arXiv 首次提交日（UTC）为准。KDD Cup 设计空间论文另附 11 月 26 日的修订版。 [论文目录](PAPERS.md#11-月论文补录) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/6437026ec39b81c59cf0f897d6796bc7a0abfc89#11-月论文补录) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/414d75f3cc0ee804fc88e930349dd5bb555f8edc)
 - **评测设计** DSArena 看开放式报告的用户偏好，DataTrace 对照根因与证据检查，BuySideFlow 追踪时点与数据版本。 [DSArena](https://arxiv.org/abs/2611.36888) · [DataTrace](https://arxiv.org/abs/2611.18926) · [BuySideFlow](https://arxiv.org/abs/2611.12966)
 - **核验范围** 包括 arXiv 原始页面、方法与实验限制，以及可访问的作者配套资料。论文结果按各自的题集、模型和环境记录。
 
 ## 11 月工程落地与开源实现补录
 
-- **回查窗口** 2026-11-01 至 2026-11-30（上海时间）。补入 11 条此前漏收的资料，累计 **235 → 246 条**。 [README 明细](README.md#11-月工程落地与开源实现补录) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/414d75f3cc0ee804fc88e930349dd5bb555f8edc#11-月工程落地与开源实现补录) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/3d675e4b76553241d3eff0b4184e46a401fbe3eb)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-november-implementation-backfill#library)
+
+- **回查窗口** 2026-11-01 至 2026-11-30（上海时间）。补入 11 条此前漏收的资料，累计 **235 → 246 条**。 [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/414d75f3cc0ee804fc88e930349dd5bb555f8edc#11-月工程落地与开源实现补录) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/3d675e4b76553241d3eff0b4184e46a401fbe3eb)
 - **工程材料** 4 条公开分享，3 篇技术案例或教程，4 个开源实现。 [公开分享导航](TALKS.md#11-月工程分享补录) · [固定版本启动路线](PROJECT_GUIDE.md#11-月专题补录的启动路线)
 - **核验范围** 记录实录、回放与案例整理的实际入口。开源项目核验发行记录、许可证、源码启动方式和样例，版本与场次日期沿用原始材料。
 
 ## 2026-11-30：同日增量与入口复核
+
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-same-day-material-and-license-review#library)
 
 - 从上海时间 14:07:43 的提交接着查，复核国内外公开分享、会后材料和项目的官方发布记录。可确认新增 **0 条**，目录共 **235 条**。成都和杭州两场仍可核验到活动议程。 [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/b327019950e81c56b820c6b1b714d2df633787f9)
 - MotherDuck 官网实录直连返回 502，资料主链接调整为官方视频。已核对官方频道及标题，起播受当前环境的登录验证限制。 [官方视频](https://www.youtube.com/watch?v=Z7zt59iJz9g)
@@ -78,46 +104,67 @@
 
 ## 2026-11-30：可跟做的工程分享与开源实现
 
-- **新增 11 条**，累计 **224 → 235 条**。覆盖 11 月 26–30 日的 7 条，以原始日期补录 4 条；更新 Datus Agent 与 nao 两个已有项目。 [README 明细](README.md#2026-11-30可跟做的工程分享与开源实现) · [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/3d675e4b76553241d3eff0b4184e46a401fbe3eb#2026-11-30可跟做的工程分享与开源实现) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/f3f7e1e09a3805d9f7458513e964f2cc1931b312)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-30-implementation-and-hands-on#library)
+
+- **新增 11 条**，累计 **224 → 235 条**。覆盖 11 月 26–30 日的 7 条，以原始日期补录 4 条；更新 Datus Agent 与 nao 两个已有项目。 [原批次快照](https://github.com/Pyramiding/awesome-data-agents/tree/3d675e4b76553241d3eff0b4184e46a401fbe3eb#2026-11-30可跟做的工程分享与开源实现) · [上一版](https://github.com/Pyramiding/awesome-data-agents/tree/f3f7e1e09a3805d9f7458513e964f2cc1931b312)
 - **实现材料** 收录固定版本的启动说明、设计、许可证和可核对的演示步骤。项目中的部署和验收结果按作者报告记载。 [项目启动路线](PROJECT_GUIDE.md#本轮可跟做的实现)
 - **公开分享** 核对 MotherDuck 文字实录、PyData 官方回放入口和 DynUG 完整讲义。成都活动目前复核到议程。 [分享导航](TALKS.md#11-月-30-日补录的实录回放与讲义)
+- **跟做检查。** DataWorks 教程可逐节点检查 OSS 增量、向量索引和样例验收。OpenDataAgent 可从 Compose 启动追到 Pi 工具沙箱、SSE 和报表持久化。SLayer 可从 MCP 启动检查 SQL 编译与时区边界。 [DataWorks 教程](https://developer.aliyun.com/article/1791753) · [OpenDataAgent](https://github.com/opendata-lab/opendataagent) · [SLayer 文档](https://docs.motley.ai/slayer/)
 
 ## 2026-11-25：增量更新
 
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-25-engineering-and-project-docs#library)
+
 - **检索窗口** 接续 11 月 21 日的资料快照，覆盖 11 月 22 日至 25 日（上海时间），并回查 11 月 21 日。BIRD-FanOut 预印本保留 arXiv 的 11 月 21 日 UTC 日期，对应上海时间 11 月 22 日。 [上一版快照](https://github.com/Pyramiding/awesome-data-agents/tree/b7a040e0c026016ee8f7d69cd8742ae8498728cf)
-- **新增 8 条**，累计 **216 → 224 条**，包括 3 篇工程与场景文章、3 份项目文档和 2 条评测资料。文档中的用例与帮助页随主条目收录。 [README 明细](README.md#2026-11-25增量更新) · [当日快照](https://github.com/Pyramiding/awesome-data-agents/tree/f3f7e1e09a3805d9f7458513e964f2cc1931b312#2026-11-25增量更新)
+- **新增 8 条**，累计 **216 → 224 条**，包括 3 篇工程与场景文章、3 份项目文档和 2 条评测资料。文档中的用例与帮助页随主条目收录。 [当日快照](https://github.com/Pyramiding/awesome-data-agents/tree/f3f7e1e09a3805d9f7458513e964f2cc1931b312#2026-11-25增量更新)
 - **证据范围** 本轮核验的新增资料均为文字材料。原文演示按样例验收记录，预印本结论限于论文的题集和设置。
+- **验收切入点。** 工作流检查审批、依赖和增量刷新。分析结果检查指标粒度、时间窗口和样例对账。Agent 执行还要记录失败修正的调用上限，以及每个问题触发的实际查询数。 [Genie Migrate](https://docs.databricks.com/aws/en/migration/genie-migrate/convert) · [ClickHouse 查询负载](https://clickhouse.com/blog/your-agents-dont-care-that-youre-a-batch-shop) · [只读 SQL 轨迹测试](https://www.ozercemkelahmet.com/articles/tutorial-sql-data-agent-langchain-tests)
 
 ## 2026-11-22：数据智能体团体标准征求意见稿
 
-- **定向补录 1 条**，累计 **215 → 216 条**，归入评测与验收参考。新增《人工智能数据智能体 总体要求》（征求意见稿）的官方 PDF 和征求意见通知，沿用 11 月 4 日通知日期与 11 月 21 日资料截止。 [README 条目](README.md#已公开材料)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-22-isc-consultation-draft#library)
+
+- **定向补录 1 条**，累计 **215 → 216 条**，归入评测与验收参考。新增《人工智能数据智能体 总体要求》（征求意见稿）的官方 PDF 和征求意见通知，沿用 11 月 4 日通知日期与 11 月 21 日资料截止。 [协会征求意见通知](https://www.isc.org.cn/article/30968611055464448.html)
 - **证据边界** 明确区分团体标准征求意见稿、正式生效标准与 8 月的《数据智能体研究报告（2026）》。本次只核对此稿及其官方通知，未重新审查全库，也未进行产品符合性测试。
 - **阅读重点** 数据任务闭环、恢复与重复操作、结果溯源、授权边界及人工干预。意见时限保留官方通知原文“12月3日前”；仓库收录不表示已向协会提交反馈。
 
 ## 2026-11-21：海外工程专题补录
 
-- **新增 13 条**，累计 **202 → 215 条**，包括 3 条公开分享、5 篇工程实践、1 篇评测和 4 份项目文档。专题使用原始日期。 [README 专题](README.md#海外工程案例与项目文档)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-21-international-engineering-enrichment#library)
+
+- **新增 13 条**，累计 **202 → 215 条**，包括 3 条公开分享、5 篇工程实践、1 篇评测和 4 份项目文档。专题使用原始日期。
 - **分享材料** 核验 Thales 和 AskPorto 的完整逐字稿及视频入口，补入 Recruit 的 dbt Summit 回放入口。 [分享导航](TALKS.md#海外工程分享)
 - **项目文档** 包括文件索引与用户权限、工具审批、版本发布及评测。 [项目路线](PROJECT_GUIDE.md#海外项目文档阅读路线) · [网页版英文资料](https://pyramiding.github.io/awesome-data-agents/?lang=en#library)
+- **查询与版本验收。** 比较用户身份、选表证据、查询日志与拒绝原因，再用相同题集比较候选版本和现网基线。 [Notion Data Scout](https://www.notion.com/blog/how-we-built-a-personal-data-scientist-for-every-notion-employee) · [incident.io 查询工具](https://incident.io/blog/agentic-data-analyst-pt-i) · [Snowflake 版本评测](https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/agent-evaluations)
 
 ## 2026-11-21：国内工程专题补录
 
-- **新增 10 条**，累计 **192 → 202 条**，包括 3 条分享材料、2 篇工程实践和 5 份项目文档。原始日期、资料截止日及上轮增量记录均保留。 [README 专题](README.md#国内工程案例与项目文档)
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-21-china-engineering-enrichment#library)
+
+- **新增 10 条**，累计 **192 → 202 条**，包括 3 条分享材料、2 篇工程实践和 5 份项目文档。原始日期、资料截止日及上轮增量记录均保留。
 - **公开材料** 核对了网易智企实录、AskTable 讲者整理稿，以及镜舟官方分场回放入口。镜舟讲义有表单，完整播放待核验。 [分享导航](TALKS.md#国内工程分享)
 - **项目文档** 按部署与权限、语义建模、查询与评测组织阅读路线。 [项目路线](PROJECT_GUIDE.md#国内项目文档阅读路线) · [网页版中文资料](https://pyramiding.github.io/awesome-data-agents/?lang=zh#library)
+- **权限与指标验收。** 用冷表下线建议和岗位 Agent 检查谁有权提出、复核及执行变更，再用采购或销售指标核对语义定义、权限身份、SQL 与结果。 [网易智企实录](https://www.cnblogs.com/163yun/articles/23555859) · [孩子王案例](https://xie.infoq.cn/article/b55fdb7eca9006e2538557af0) · [金山云问数链路](https://docs.ksyun.com/documents/46113?type=3)
 
 ## 2026-11-21：公开分享、技术博客与项目文档
 
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-21-sharing-and-project-docs#library)
+
 - **检索窗口** 接续 11 月 20 日上午的版本，回查 11 月 20 日资料并核验至 11 月 21 日（Asia/Shanghai）。只标注日期的页面沿用原日期。 [上一版快照](https://github.com/Pyramiding/awesome-data-agents/tree/4ea37e8a2c06bb1f7b9cfd6ca7f83ecfb24795d5)
-- **新增 8 条**，累计 **184 → 192 条**。包括 3 篇架构与实践、2 份项目文档或版本说明、2 条公开分享资料与 1 篇评测。配套文档随主资料收录。 [README 新增明细](README.md#2026-11-21增量更新)
+- **新增 8 条**，累计 **184 → 192 条**。包括 3 篇架构与实践、2 份项目文档或版本说明、2 条公开分享资料与 1 篇评测。配套文档随主资料收录。
 - **分享材料** 包括 OpenAI 的三集官方视频，以及 AskTable 等主办方公布的成都活动议程。三集演示合为一条记录，活动计划在 11 月 27 日举行。 [公开分享导航](TALKS.md#11-月-20-日新增的视频与议程)
+- **权限回归。** 让两个权限不同的账号问同一问题，比较数据域、可见行列和实际 SQL。接入外部工具后再核对工具级开关与授权身份。 [JimuChatBI 权限配置](https://help.jimureport.com/chat2bi/role/) · [Genie MCP 接入](https://docs.databricks.com/gcp/en/genie-agents/external-tools)
+- **数据回归。** 用同一套合成数据复查重复记录、指标冲突与证据不足时的拒答。管道迁移再核对行数、扫描量与重跑范围。 [Google 合成评测](https://cloud.google.com/blog/products/data-analytics/a-data-simulator-to-test-agents) · [Vodafone 迁移实践](https://cloud.google.com/blog/products/data-analytics/vodafone-cuts-data-pipeline-costs-30-via-data-engineeringagent)
 
 ## 2026-11-20：技术博客与公开分享
 
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-20-technical-articles-and-talks#library)
+
 - **检索窗口** 为 2026-11-07 至 2026-11-20（Asia/Shanghai），接续 [上一版快照](https://github.com/Pyramiding/awesome-data-agents/tree/91e539ddd4f44fa99fc29cac09f6fa1f37d4aa56)。
-- **新增 16 条**，包括 6 篇架构与实践、6 篇评测与验收、4 条公开分享资料，累计 **168 → 184 条**。每条都补充原始日期依据、中文导读及证据边界。配套视频、评测和大会总览随主记录收录。 [新增明细](README.md#2026-11-20增量更新)
+- **新增 16 条**，包括 6 篇架构与实践、6 篇评测与验收、4 条公开分享资料，累计 **168 → 184 条**。每条都补充原始日期依据、中文导读及证据边界。配套视频、评测和大会总览随主记录收录。
 - 两篇复盘按文章发出日收录，Stockholm Summit 在 10 月 14 日举行，Apache Doris Summit 在 10 月 21 至 22 日举行。Databricks 回放条目沿用主办方公布的美洲首场日期。COSCon'26 有场次和提纲，当前仍待讲义、实录或回放核验。 [分享材料与日期](TALKS.md#11-月新增的复盘回放入口与议程)
 - **评测对照** 聚焦可借鉴的实验设计。Atlan 固定数据快照与标准答案，Onehouse 比较原始数据探索与预设语义路由，Data Crafters 则按关系追踪与聚合题型拆分结果。各自结论的适用范围见对应条目。 [Atlan](https://atlan.com/frontier/essays/a-context-bench-for-analytics-agents/) · [Onehouse](https://www.onehouse.ai/blog/announcing-onehouse-semantic-layer) · [Data Crafters](https://datacrafters.io/ontology-powered-data-agents-in-microsoft-fabric-a-step-up-from-semantic-models/)
+- **取数与日志边界。** 正泰集团案例按用户授权取数，在临时 DuckDB 中继续分析。结合 BigQuery 和 Looker 的观测文档，可分别验收数据可见范围、轨迹内容和日志权限。 [Doris Summit 复盘](https://www.selectdb.com/blog/chint-selectdb-ai-agent-vector-search-practice) · [BigQuery 与 Looker 观测说明](https://cloud.google.com/blog/products/data-analytics/enterprise-ai-agent-observability-with-bigquery-and-looker)
 
 ## 2026-11-07：检索优先的资料工作台
 
@@ -128,6 +175,8 @@
 - 扩充检索排序、浏览历史、关联资料和桌面/手机关键路径检查。本轮更新页面交互，索引仍为 **168 条**，资料截止日仍为 **2026-11-06**。
 
 ## 2026-11-06：六个项目证据复核与自动校验
+
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-06-project-evidence#library)
 
 - **范围：** 对 WrenAI、DB-GPT、MCP Toolbox for Databases、Data Formulator、Jupyter AI 与 Vanna 六个既有条目，复查官方 release、仓库归档状态、根许可证和固定提交技术文档。总数仍为 **168**，未删除旧材料，未将支持链接算作新项目；资料截止更新至 11 月 6 日，不表示其余条目已全量重验。
 - **版本：** MCP Toolbox 增补 [v1.16.0](https://github.com/googleapis/mcp-toolbox/releases/tag/v1.16.0)，UTC 发布时间为 11 月 5 日 19:56:15，上海时间为 11 月 6 日 03:56:15。保留 v1.15.0 历史。Data Formulator 保留稳定 0.7.0，并单列 [0.8b1 beta](https://github.com/microsoft/data-formulator/releases/tag/0.8b1)；其 GitHub prerelease=false 不能覆盖发布正文的 beta 标记。
@@ -151,11 +200,14 @@
 
 ## 2026-11-05：项目技术文档与公开分享扩充
 
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-05-project-docs-talks#library)
+
 - **范围：** 专题补录 2026 年资料，接续 [上一版 156 条快照](https://github.com/Pyramiding/awesome-data-agents/tree/e6686da961fbf417c15d342ee3d29f97c6abab61)。这轮不是“上次上传后的新发布”检索，资料截止日仍为 11 月 5 日。
 - **新增：** 12 条，包含 5 篇架构实践、3 份持续文档、3 条分享入口与 1 个公开实现，累计 **156 → 168 条**。
 - **补齐项目路线：** Spring AI Alibaba DataAgent、DB-GPT、WrenAI、DataHub Analytics Agent、Google Data Agent Kit，共 5 个已有条目；文档与支持链接不再重复计数为新项目。
 - **阅读体验：** 新增 [公开分享导航](TALKS.md)，在 [项目资料路线](PROJECT_GUIDE.md)加入 4 条动手路线、6 个重点项目入口及后续扩展优先级；README 给出主题判断和本轮明细。
 - **验证：** 索引、计数、去重、文内导航和改动范围检查通过；59 个新增/关联链接中，56 个完整请求正常、1 个大 PDF 响应头正常，2 个旧分享入口直接访问受限但经原站页面读取确认，访问说明已写入分享导航。
+- **配置与实际约束。** 核对 API Key 是否由后端校验，再分别验证 MCP 工具身份和数据服务授权。报告中的检查提醒与运行时门禁也应分别验收。 [Spring AI Alibaba 高级文档](https://github.com/spring-ai-alibaba/DataAgent/blob/main/docs/ADVANCED_FEATURES.md) · [Google MCP 文档](https://docs.cloud.google.com/data-agent-kit/use-mcp-servers) · [三个分析 Harness 讲义](https://www.insightextractor.com/p/session-slide-and-recording-build)
 
 ### 本轮资料结构
 
@@ -165,7 +217,7 @@
 | 国际架构与文档 | DataHub Context Kit / SecuPi，AWS 多模态编排 / AtScale，Google MCP，Databricks API | 分清上下文与授权、查询与管理接口、联邦查询与预先汇集数据；教程未在本仓部署或压测 |
 | 可读公开分享 | Paras Doshi 的 7 项分析检查与 3 个分析 Harness | 分别核验 18 页、15 页 PDF；页面提到的录像未单独核验，不将教学数字当项目实测 |
 
-一手链接与原始日期列在 [README 本轮表格](README.md#本轮扩充技术文档项目路线与公开分享)及机器索引中。AWS 系列前篇和对照方案作为支持材料，不因链接多就增加独立条目数。
+一手链接与原始日期可从本节批次入口或机器索引查看。AWS 系列前篇和对照方案作为支持材料，不因链接多就增加独立条目数。
 
 ### 已有项目的文档与日期证据
 
@@ -185,6 +237,8 @@
 - 此前 `agenda` 记录继续保留原状态，本轮新增分享导航不表示所有大会录像/PPT 均已公开。
 
 ## 2026-11-05
+
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-05-incremental#library)
 
 - **检索窗口：** 2026-11-03—2026-11-05，接续 11 月 2 日资料截止日；在保留新导航、贡献入口与许可说明的 [当前版本](https://github.com/Pyramiding/awesome-data-agents/tree/0334da5b7a7df8369bd4b2c820f7792addc7e02c)上更新。
 - **新增：** 6 条，包含 5 篇架构实践与 1 篇研究。
@@ -224,6 +278,8 @@ Altimate Code 的 `published_at` 为 **2026-11-04T23:16:13Z**，在 Asia/Shangha
 - 预览产品的公开文章标记为 `published`，只表示文章可读。产品的 private/public preview 状态另行说明，不据此宣称生产可用或所有能力均已 GA。
 
 ## 2026-11-02
+
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-11-02-incremental#library)
 
 - **检索窗口：** 2026-10-23—2026-11-02，接续 [2026-10-22 快照](https://github.com/Pyramiding/awesome-data-agents/tree/228d833f557175f3ce06242c413f532df59c52d9)。
 - **新增：** 17 条，包含 7 条架构实践、3 条评测、2 条分享/复盘、3 篇研究、2 份持续文档。

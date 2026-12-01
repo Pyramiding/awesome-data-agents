@@ -10,7 +10,7 @@ Thanks for helping keep this list accurate and useful.
 - **Correct an entry:** use the [correction form](https://github.com/Pyramiding/awesome-data-agents/issues/new?template=correction.yml) for a broken link, incorrect date, changed license, archive status, or overstated claim.
 - **Submit a ready edit:** open a pull request using the checks below. Small, focused corrections are welcome.
 
-Before adding a resource, search `README.md`, `resources.json`, and existing issues for its title or canonical URL. A new version of an existing project normally updates the same resource ID rather than creating another project entry. See [METHODOLOGY.md](METHODOLOGY.md).
+Before adding a resource, search `resources.json` and existing issues for its title or canonical URL. A new version of an existing project normally updates its existing resource record. See [METHODOLOGY.md](METHODOLOGY.md).
 
 ## Add a resource
 
@@ -23,7 +23,7 @@ Open an issue or pull request containing:
 - Language and useful tags
 - Any caveat: vendor-reported result, internal benchmark, agenda only, early/EAP, archived project, or unclear license
 
-For pull requests that add or change resource records, update both `README.md` and `resources.json` where applicable. Pure navigation or wording fixes do not need unrelated JSON changes. Keep entries concise and use your own summary rather than copying source text.
+Edit resource records in `resources.json`. Generate the paper tables with `npm run papers:generate` when the paper index changes, and commit the generated `PAPERS.md` alongside the catalog. Keep entries concise and write a summary in your own words.
 
 For new machine-readable entries, include `summary`, `date_evidence`, and `evidence_url`. For implementations, also specify the component type, license, technical documentation, and maintenance status. Update `PROJECT_GUIDE.md` when a project adds a useful implementation path.
 
@@ -73,9 +73,9 @@ These checks validate required fields, unique IDs and canonical URLs, allowed fa
 
 For a source review, record `last_verified` only for checks actually performed. Use `verification_scope` to distinguish release, license and documentation review from running the project. Pin sources to a commit when possible, keep release and documentation revisions separate, and label beta releases using the publisher’s wording even if an API marks them otherwise.
 
-When adding or removing records, keep README totals and section counts consistent with `resources.json`. Do not advance the snapshot date for a navigation-only change. For substantive resource refreshes, follow the incremental review rules in [METHODOLOGY.md](METHODOLOGY.md) and record the changes in [UPDATES.md](UPDATES.md).
+When adding or removing records, keep README totals and section counts consistent with `resources.json`. Keep the snapshot date for navigation-only changes. For substantive resource refreshes, use a unique permanent batch ID and a short title. Record the scope in [UPDATES.md](UPDATES.md) and include its `?batch=<id>#library` link. See [METHODOLOGY.md](METHODOLOGY.md).
 
-The [web browser](https://pyramiding.github.io/awesome-data-agents/) reads this same index and reuses existing README annotations. For changes to the site or its data handling, also install locked development dependencies with `npm ci`, install Chromium with `npx playwright install chromium`, then run `npm run test:browser`. See [WEB.md](WEB.md) for preview and publishing details. GitHub Actions runs structural, unit and desktop/mobile Chromium checks on pushes and pull requests.
+The [web browser](https://pyramiding.github.io/awesome-data-agents/) reads the same catalog. For site changes, install the locked development dependencies with `npm ci`, install Chromium with `npx playwright install chromium`, then run `npm run test:browser`. See [WEB.md](WEB.md) for preview and publishing details. GitHub Actions checks the catalog, generated paper tables and desktop and mobile browser behavior.
 
 ## Contribution license
 

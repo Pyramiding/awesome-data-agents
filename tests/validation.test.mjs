@@ -5,7 +5,7 @@ import { validDate, validateCatalog } from '../scripts/validate-catalog.mjs';
 
 const read = name => fs.readFileSync(new URL('../' + name, import.meta.url), 'utf8');
 const catalog = JSON.parse(read('resources.json'));
-const docs = { readme: read('README.md'), methodology: read('METHODOLOGY.md'), today: '2099-12-31' };
+const docs = { readme: read('README.md'), methodology: read('METHODOLOGY.md'), updates: read('UPDATES.md'), today: '2099-12-31' };
 function invalid(change, pattern) {
   const data = structuredClone(catalog);
   change(data);
@@ -48,6 +48,9 @@ test('refresh history rejects unknown IDs, duplicate IDs and invented totals', (
   invalid(d => { d.refresh_history[1].as_of = '2099-12-31'; }, /invalid review window|newest first/);
   invalid(d => { d.refresh_history[0].base_commit = 'main'; }, /full Git SHA/);
   invalid(d => { d.refresh_history[0].added_ids = 'wrong'; }, /added_ids must be an array/);
+  invalid(d => { delete d.refresh_history.at(-1).id; }, /id must be a stable lowercase slug/);
+  invalid(d => { d.refresh_history[1].id = d.refresh_history[0].id; }, /duplicate batch ID/);
+  invalid(d => { delete d.refresh_history[0].title; }, /title is required/);
 });
 test('paper metadata rejects duplicate DOI and unsupported or unsubstantiated run labels', () => {
   const firstPaper = d => d.resources.find(r => r.paper).paper;
@@ -59,10 +62,17 @@ test('paper metadata rejects duplicate DOI and unsupported or unsubstantiated ru
   }, /duplicate DOI/);
 });
 
-test('README totals, section counts, cutoff and source coverage are checked', () => {
+test('README counts, cutoff and catalog navigation are checked', () => {
   const broken = docs.readme.replace(/\*\*\d+ 条资料\*\*/, '**999 条资料**').replace(/`\d+` 公开实现/, '`999` 公开实现').replace('**资料截止：', '**历史截止：');
   const errors = validateCatalog(catalog, { ...docs, readme: broken });
   for (const message of ['README total', 'README open-source count', 'README cutoff']) assert(errors.some(error => error.startsWith(message)));
-  assert(validateCatalog(catalog, { ...docs, readme: docs.readme.replaceAll(catalog.resources[0].url, 'https://example.org') }).some(error => error.includes('missing canonical source')));
+  const missingPaperLink = docs.readme.replaceAll('](PAPERS.md)', '](other.md)');
+  assert(validateCatalog(catalog, { ...docs, readme: missingPaperLink }).some(error => error.includes('missing a link to PAPERS.md')));
   assert(validateCatalog(catalog, { ...docs, methodology: '' }).some(error => error.includes('METHODOLOGY cutoff')));
+});
+
+test('every batch must keep its own link in UPDATES', () => {
+  const earlyBatch = catalog.refresh_history.at(-1).id;
+  const updates = docs.updates.replaceAll('?batch=' + earlyBatch + '#library', '?latest=1#library');
+  assert(validateCatalog(catalog, { ...docs, updates }).includes('UPDATES is missing permanent link for ' + earlyBatch));
 });

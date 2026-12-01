@@ -116,6 +116,63 @@ test('topic/type intersection and latest-added batch have working clear controls
   }
 });
 
+test('permanent history links restore desktop and mobile batch state and combine filters', async ({ page }) => {
+  const evidence = data.refresh_history.find(review => review.id === '2026-11-30-sigmod-vldb-paper-reproduction');
+  const earliest = data.refresh_history.at(-1);
+  const updated = new Set(evidence.updated_ids);
+  await load(page, '?batch=' + evidence.id + '&type=research&venue=VLDB#library');
+  const chooser = page.getByLabel('历史批次', { exact: true });
+  const expected = data.resources.filter(resource => updated.has(resource.id) && resource.paper?.venue === 'VLDB');
+  await expect(chooser.locator('option')).toHaveCount(data.refresh_history.length + 1);
+  await expect(chooser).toHaveValue(evidence.id);
+  await expect(page.locator('#batch-summary')).toContainText('新增 0');
+  await expect(cards(page)).toHaveCount(expected.length);
+  expect((await cards(page).evaluateAll(nodes => nodes.map(node => node.dataset.id))).sort()).toEqual(expected.map(resource => resource.id).sort());
+  await expect(page.locator('.batch-changes').first()).toHaveText('更新');
+  await page.reload();
+  await expect(chooser).toHaveValue(evidence.id);
+  await expect(cards(page)).toHaveCount(expected.length);
+  await chooser.focus();
+  await chooser.selectOption(earliest.id);
+  await expect(chooser).toBeFocused();
+  await expect.poll(() => new URL(page.url()).searchParams.get('batch')).toBe(earliest.id);
+  await expect(page).toHaveURL(/venue=VLDB#library$/);
+  await page.goBack();
+  await expect(chooser).toHaveValue(evidence.id);
+  await expect(cards(page)).toHaveCount(expected.length);
+  await page.goForward();
+  await expect(chooser).toHaveValue(earliest.id);
+  await page.getByRole('button', { name: '移除筛选：' + earliest.title, exact: true }).click();
+  await expect(chooser).toHaveValue('');
+  await expect.poll(() => new URL(page.url()).searchParams.has('batch')).toBe(false);
+});
+
+test('historical batches show all change types and copy an unfiltered permanent link', async ({ page, context }) => {
+  const batch = data.refresh_history.at(-1);
+  const affected = new Set([...batch.added_ids, ...batch.updated_ids, ...(batch.corrected_ids || []), ...(batch.agenda_reviewed_ids || [])]);
+  await load(page, '?batch=' + batch.id + '#library');
+  await expect(page.locator('#results-heading strong')).toHaveText(String(affected.size));
+  while (await page.locator('#load-more').isVisible()) await page.locator('#load-more').click();
+  const rendered = await cards(page).evaluateAll(nodes => nodes.map(node => node.dataset.id));
+  expect(rendered.sort()).toEqual([...affected].sort());
+  await expect(page.locator('.batch-changes').filter({ hasText: '议程复核' }).first()).toBeVisible();
+  await expect(page.locator('.batch-changes').filter({ hasText: '新增' }).first()).toBeVisible();
+  await applyFacets(page, { lang: 'en' });
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.getByLabel('历史批次', { exact: true }).focus();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: '复制批次链接' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  const shared = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+  expect(shared.search).toBe('?batch=' + batch.id);
+  expect(shared.hash).toBe('#library');
+  await page.goto(shared.href);
+  await expect(page.locator('#results-heading strong')).toHaveText(String(affected.size));
+  await load(page, '?batch=unknown-batch#library');
+  await expect(page.locator('#batch-summary')).toContainText('未找到此更新批次');
+  await expect(page.locator('#results-heading strong')).toHaveText('0');
+});
+
 test('quick view changes and IME composition do not erase an in-flight search', async ({ page }) => {
   await load(page);
   await page.locator('#search').fill('WrenAI');
@@ -219,9 +276,17 @@ test('failed index load offers a working retry', async ({ page }) => {
   await expect(cards(page)).toHaveCount(24);
 });
 
-test('README failure is nonfatal, and markup-like search stays inert', async ({ page }) => {
-  await page.route('**/README.md', route => route.fulfill({ status: 503, body: '' }));
-  await load(page);
+test('indexed notes need no README request and markup-like search stays inert', async ({ page }) => {
+  let readmeRequests = 0;
+  await page.route('**/README.md', route => {
+    readmeRequests += 1;
+    return route.fulfill({ status: 503, body: '' });
+  });
+  await load(page, '?resource=aws-sagemaker-context');
+  const record = data.resources.find(resource => resource.id === 'aws-sagemaker-context');
+  await expect(page.locator('#detail-body .detail-overview p')).toHaveText(record.summary);
+  expect(readmeRequests).toBe(0);
+  await page.locator('#close-dialog').click();
   await expect(cards(page)).toHaveCount(24);
   await page.locator('#search').fill('<img src=x onerror=alert(1)>');
   await expect(page.locator('.empty-state')).toBeVisible();

@@ -19,7 +19,8 @@
         "catalog",
         "governance",
         "execution"
-      ]
+      ],
+      "summary": "Glue/DataZone 目录、Notebook 状态、分析计划、Serverless 执行和 IAM 治理的端到端示例。"
     },
     {
       "id": "openai-inhouse-data-agent",
@@ -36,7 +37,8 @@
         "memory",
         "rag",
         "evaluation"
-      ]
+      ],
+      "summary": "表使用、人工标注、Codex 代码富化、组织知识、记忆和运行时上下文六层 grounding；同时公开了 SQL/结果联合评测思路。"
     },
     {
       "id": "snowflake-agentic-developer-platform",
@@ -52,7 +54,8 @@
         "data-engineering",
         "governance",
         "skills"
-      ]
+      ],
+      "summary": "用 catalog、lineage、RBAC、Skills 与受治理执行覆盖工程、分析和 ML。"
     },
     {
       "id": "pinterest-context-intent-embeddings",
@@ -69,7 +72,8 @@
         "retrieval",
         "context",
         "governance"
-      ]
+      ],
+      "summary": "用历史分析 SQL 的 context-intent embedding、结构/统计模式和治理信号先定位可信资产，再生成 SQL。"
     },
     {
       "id": "snowflake-agent-context-layer",
@@ -85,7 +89,8 @@
         "context",
         "semantic-layer",
         "governance"
-      ]
+      ],
+      "summary": "从语义、规则、权限和验证解释可信 Data Agent 的上下文层。"
     },
     {
       "id": "meta-analytics-agent",
@@ -102,7 +107,8 @@
         "memory",
         "sql",
         "evidence"
-      ]
+      ],
+      "summary": "个人历史、域摘要、共享离线记忆与 Cookbook → Recipe → Ingredient 分层知识。"
     },
     {
       "id": "google-event-driven-data-agents",
@@ -119,7 +125,8 @@
         "bigquery",
         "observability",
         "human-in-the-loop"
-      ]
+      ],
+      "summary": "Detection → Routing → Resolution → Observability 的事件驱动闭环，并保留人工升级。"
     },
     {
       "id": "databricks-genie-agent-mode",
@@ -135,7 +142,8 @@
         "planning",
         "analytics",
         "agent-loop"
-      ]
+      ],
+      "summary": "从问答模式扩展到多步探索、假设验证和结构化解释。"
     },
     {
       "id": "snowflake-cortex-code-expands",
@@ -152,7 +160,8 @@
         "mcp",
         "sandbox",
         "governance"
-      ]
+      ],
+      "summary": "Skills、SDK、MCP、ACP、Sandbox 与 Plan Mode 的平台化组合。"
     },
     {
       "id": "aws-athena-quick-agentic-analytics",
@@ -168,7 +177,8 @@
         "structured-data",
         "unstructured-data",
         "governance"
-      ]
+      ],
+      "summary": "把结构化查询、非结构化知识库与受治理的自助分析组合起来。"
     },
     {
       "id": "datahub-analytics-agent-post",
@@ -185,7 +195,8 @@
         "mcp",
         "lineage",
         "semantic-layer"
-      ]
+      ],
+      "summary": "Context Graph 读写，联合 schema、glossary、lineage、owner、quality 与 freshness，并通过 MCP/Agent Context Kit 暴露。"
     },
     {
       "id": "databricks-genie-frontier",
@@ -202,7 +213,8 @@
         "multi-model",
         "verification",
         "retrieval"
-      ]
+      ],
+      "summary": "专项知识搜索、并行思考、多模型和自纠错/验证的组合设计。"
     },
     {
       "id": "google-data-agent-kit-ide",
@@ -219,7 +231,8 @@
         "skills",
         "plugin",
         "data-engineering"
-      ]
+      ],
+      "summary": "“通用 Coding Agent + Data Skills + MCP tools”路线的代表。"
     },
     {
       "id": "anthropic-self-service-analytics",
@@ -236,7 +249,8 @@
         "context",
         "validation",
         "analytics"
-      ]
+      ],
+      "summary": "把可信数据基础、source of truth、Skills、验证与同代码评审流程连接起来。"
     },
     {
       "id": "google-new-data-agents",
@@ -253,7 +267,8 @@
         "data-engineering",
         "observability",
         "mcp"
-      ]
+      ],
+      "summary": "分析、数据科学、数据工程和数据库可观测 Agent 的产品矩阵。"
     },
     {
       "id": "snowflake-cortex-sense",
@@ -269,7 +284,8 @@
         "context",
         "semantic-layer",
         "evaluation"
-      ]
+      ],
+      "summary": "从查询历史、转换和 BI 指标提取上下文，并按权威性、流行度与新鲜度排序。"
     },
     {
       "id": "databricks-specialized-vs-general",
@@ -285,7 +301,8 @@
         "benchmark",
         "memory",
         "enterprise-context"
-      ]
+      ],
+      "summary": "用真实内部任务讨论专项检索、持久记忆和企业上下文的价值；对比结果属于厂商内部评测。"
     },
     {
       "id": "langchain-agent-first-data-stack",
@@ -302,7 +319,8 @@
         "dbt",
         "semantic-layer",
         "adoption"
-      ]
+      ],
+      "summary": "dbt 模型、语义层和 Git 同步指南组成多层 context，并说明组织落地方式。"
     },
     {
       "id": "snowflake-internal-context-layer",
@@ -318,7 +336,8 @@
         "context",
         "semantic-layer",
         "internal-tooling"
-      ]
+      ],
+      "summary": "产品数据科学团队如何用内部语义层回答跨团队产品问题。"
     },
     {
       "id": "google-agentic-analytics-tutorial",
@@ -335,7 +354,8 @@
         "multi-source",
         "tutorial",
         "root-cause-analysis"
-      ]
+      ],
+      "summary": "BigQuery、Cloud SQL 与 GCS 多源根因分析教程，包含权限确认和执行轨迹。"
     },
     {
       "id": "openai-data-agent-product",
@@ -352,7 +372,8 @@
         "dashboard",
         "actions",
         "governance"
-      ]
+      ],
+      "summary": "Data agent 从分析延伸到交互式仪表盘与经批准的后续行动；适合观察产品化边界。"
     },
     {
       "id": "devconf-rhoai-data-agents",
@@ -369,7 +390,8 @@
         "openshift",
         "mcp",
         "human-in-the-loop"
-      ]
+      ],
+      "summary": "OpenShift AI、Spark、Kubeflow Operator、Context Layer 与 MCP tools 的管道诊断/修复案例。"
     },
     {
       "id": "datus-semantic-layer-loop",
@@ -386,7 +408,8 @@
         "ontology",
         "validation",
         "sql"
-      ]
+      ],
+      "summary": "把语义层放进推理循环，作为 grain、fan-out、歧义与指标定义的确定性检查器。"
     },
     {
       "id": "google-dak-ga",
@@ -403,7 +426,8 @@
         "skills",
         "plugin",
         "iam"
-      ]
+      ],
+      "summary": "免费 MCP tools + Agent Skills 的 GA 发布和兼容 Agent 说明。"
     },
     {
       "id": "google-cross-cloud-analytics",
@@ -419,7 +443,8 @@
         "reference-architecture",
         "multi-cloud",
         "multi-source"
-      ]
+      ],
+      "summary": "面向多云数据湖、仓库和非结构化数据的高层参考架构。"
     },
     {
       "id": "amplitude-task-evaluation",
@@ -435,7 +460,8 @@
         "rubric",
         "analytics",
         "benchmark"
-      ]
+      ],
+      "summary": "用描述、诊断、预测、处方四类任务与透明度/证据 rubric 取代单一 Text-to-SQL 分数。"
     },
     {
       "id": "hex-eval-lab",
@@ -451,7 +477,8 @@
         "evaluation",
         "llm-as-judge",
         "synthetic-data"
-      ]
+      ],
+      "summary": "candidate-vs-baseline、确定性/LLM/混合评分和带脏 schema 的合成公司数据。"
     },
     {
       "id": "hex-evals",
@@ -468,7 +495,8 @@
         "ci-cd",
         "drift",
         "cost"
-      ]
+      ],
+      "summary": "版本化 YAML eval suite、Context Preview、定时漂移检测和模型/成本 sweep。"
     },
     {
       "id": "clickhouse-agentic-analytics-benchmark",
@@ -485,7 +513,8 @@
         "cost",
         "latency",
         "open-harness"
-      ]
+      ],
+      "summary": "201 个生产问题、29 个模型，以通过率、成本、时延和轮次预算联合评测；公开方法和限制。"
     },
     {
       "id": "preset-internal-data-agent",
@@ -501,7 +530,8 @@
         "video",
         "semantic-layer",
         "internal-tooling"
-      ]
+      ],
+      "summary": "公开 Live Talk，覆盖内部数据专家、工具、语义层和数据团队工作方式。"
     },
     {
       "id": "open-data-circle-agent-data-plane",
@@ -518,7 +548,8 @@
         "data-plane",
         "governance",
         "observability"
-      ]
+      ],
+      "summary": "freshness、semantics、multimodality、governance、actionability、observability 六维框架与演进图。"
     },
     {
       "id": "shopee-qcon-data-agent",
@@ -535,7 +566,8 @@
         "file-as-context",
         "sandbox",
         "evaluation"
-      ]
+      ],
+      "summary": "从单链 RAG 到渐进披露 Multi-Agent、File-as-Context、Sandbox、Skills 与评测运营闭环。"
     },
     {
       "id": "netease-qcon-dataagent",
@@ -551,7 +583,8 @@
         "data-engineering",
         "governance",
         "copilot"
-      ]
+      ],
+      "summary": "EasyData 从 Copilot、Agent 到 CLI 化，并连接任务诊断与智能分析。"
     },
     {
       "id": "meituan-qcon-data-agent",
@@ -568,7 +601,8 @@
         "memory",
         "semantic-layer",
         "evaluation"
-      ]
+      ],
+      "summary": "全流程架构、业务知识图谱、记忆、动态语义层和机评体系。"
     },
     {
       "id": "tongcheng-dacon-dataagent",
@@ -585,7 +619,8 @@
         "marketing",
         "multi-agent",
         "actions"
-      ]
+      ],
+      "summary": "从分析规划、归因到营销建议与流程的闭环；页面为大会摘要。"
     },
     {
       "id": "tencent-cloud-trustworthy-data-agent",
@@ -602,7 +637,8 @@
         "multi-agent",
         "skills",
         "audit"
-      ]
+      ],
+      "summary": "统一语义层、多 Agent、Skills、权限审计和持续学习六要素。"
     },
     {
       "id": "datacyber-aicon",
@@ -619,7 +655,8 @@
         "workflow",
         "policy",
         "evaluation"
-      ]
+      ],
+      "summary": "SRW 执行三角与 GPME 治理四件套，连接湖仓、元数据、语义层和 MCP 工具面。"
     },
     {
       "id": "kuaishou-data-agent-salon",
@@ -636,7 +673,8 @@
         "skills",
         "trace",
         "evaluation"
-      ]
+      ],
+      "summary": "父子 Agent、Skills、知识/记忆、Trace 与评测准入；当前可得页面是媒体回顾，数字应视为“据快手分享”。"
     },
     {
       "id": "qcon-shanghai-track",
@@ -956,7 +994,8 @@
         "skills",
         "analytics",
         "no-license"
-      ]
+      ],
+      "summary": "阿里云 Data Agent 的 CLI 与 MCP 两套 Skills，支持数据库/文件分析、深度报告与会话复用；仓库当前未声明项目级许可证时应按公开源码处理。"
     },
     {
       "id": "aws-duckdb-data-agent",
@@ -973,7 +1012,8 @@
         "s3",
         "agentcore",
         "mit-0"
-      ]
+      ],
+      "summary": "AgentCore 内进程 DuckDB，直接查询 S3 Parquet、S3 Tables、Glue Catalog 与 DuckLake。MIT-0。"
     },
     {
       "id": "microsoft-fabric-workshop",
@@ -990,7 +1030,8 @@
         "semantic-model",
         "mlflow",
         "mit"
-      ]
+      ],
+      "summary": "语义模型准备、多源 Agent、LLM-as-Judge 校准与 MLflow 评测的动手 workshop。MIT。"
     },
     {
       "id": "evoontology",
@@ -1007,7 +1048,8 @@
         "mcp",
         "self-evolving",
         "mit"
-      ]
+      ],
+      "summary": "通过 MCP 暴露可版本化、可自演进的 Ontology Layer，直接回应语义层维护成本问题。"
     },
     {
       "id": "dataspace-repo",
@@ -1024,7 +1066,8 @@
         "multimodal",
         "evaluator",
         "mit"
-      ]
+      ],
+      "summary": "异构工作区 benchmark、数据集、evaluator 和 baseline；KDD Cup 2026 官方 benchmark。MIT。"
     },
     {
       "id": "agenticdatabench-repo",
@@ -1041,7 +1084,8 @@
         "data-science",
         "skills",
         "apache-2.0"
-      ]
+      ],
+      "summary": "15 个领域、细粒度技能标签、生成器、testbed 和多 Agent harness。Apache-2.0。"
     },
     {
       "id": "kddcup-data-agent-starter",
@@ -1058,7 +1102,8 @@
         "benchmark",
         "starter-kit",
         "no-license"
-      ]
+      ],
+      "summary": "最小 ReAct baseline 与竞赛输入/输出协议。无项目级 LICENSE，按公开源码处理。"
     },
     {
       "id": "automattic-agentic-analytics",
@@ -1075,7 +1120,8 @@
         "duckdb",
         "reporting",
         "no-license"
-      ]
+      ],
+      "summary": "面向 Parse.ly、GA 与第一方数据的 Coding Agent plugin，使用 DuckDB 本地缓存并生成报告。早期、无 LICENSE。"
     },
     {
       "id": "spring-ai-alibaba-dataagent",
@@ -1226,7 +1272,8 @@
         "semantic-layer",
         "python",
         "eap"
-      ]
+      ],
+      "summary": "Context engine/语义层驱动的本地 Python Data Agent，连接 SQL、dbt 与 Vega-Lite。EAP，不建议生产使用。"
     },
     {
       "id": "wrenai",
@@ -1363,7 +1410,8 @@
         "benchmark",
         "multi-database",
         "no-license"
-      ]
+      ],
+      "summary": "企业异构 DB benchmark、验证器与持续榜单。根目录无 LICENSE，按公开 benchmark 处理。"
     },
     {
       "id": "deepeye",
@@ -1391,7 +1439,8 @@
           "url": "https://arxiv.org/abs/2603.28889"
         }
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "summary": "自然语言计划编译为 typed DAG，再经 Validator → Optimizer → Executor；区分 AgentNode 与确定性 ToolNode，支持并行、Sandbox 和人工 steering。Apache-2.0。"
     },
     {
       "id": "openai-cookbook-data-analyst",
@@ -1408,7 +1457,8 @@
         "read-only",
         "memory",
         "sql"
-      ]
+      ],
+      "summary": "search_tables、search_context、query_warehouse、save_memory 四个聚焦工具；凭据不进模型，数据库连接只读并限制超时/行数。"
     },
     {
       "id": "datacross",
@@ -1432,7 +1482,8 @@
           "url": "https://aclanthology.org/2026.findings-emnlp.1229/",
           "date": "2026-10"
         }
-      ]
+      ],
+      "summary": "跨模态异构数据分析 benchmark 与多数据源专家 Agent，覆盖结构化数据、扫描报告和图像。"
     },
     {
       "id": "data-agents-levels",
@@ -1448,7 +1499,8 @@
         "taxonomy",
         "survey",
         "autonomy-levels"
-      ]
+      ],
+      "summary": "从 L0 到 L5 的自治分级，是建立共同语言的最佳入口之一。"
     },
     {
       "id": "dab-paper",
@@ -1472,7 +1524,8 @@
           "url": "https://aclanthology.org/2026.emnlp-main.1872/",
           "date": "2026-10"
         }
-      ]
+      ],
+      "summary": "面向真实企业异构数据库任务的 DAB benchmark；建议同时查看最新版论文与榜单。"
     },
     {
       "id": "agenticdatabench-paper",
@@ -1488,7 +1541,8 @@
         "benchmark",
         "data-science",
         "skills"
-      ]
+      ],
+      "summary": "15 个垂直领域、真实 B2B 金融科技用例与 skill-level 评测。"
     },
     {
       "id": "unidatabench",
@@ -1504,7 +1558,8 @@
         "benchmark",
         "structured-data",
         "unstructured-data"
-      ]
+      ],
+      "summary": "ACL 2026；结构化、半结构化和非结构化多源数据分析，并提出 ReActInsight。"
     },
     {
       "id": "datasage",
@@ -1520,7 +1575,8 @@
         "multi-agent",
         "insight-discovery",
         "debate"
-      ]
+      ],
+      "summary": "ACL Findings 2026；外部知识检索、多角色辩论和多路径推理的洞察发现框架。"
     },
     {
       "id": "dataspace-paper",
@@ -1536,7 +1592,8 @@
         "benchmark",
         "multimodal",
         "verifiable"
-      ]
+      ],
+      "summary": "410 个跨语言任务、六种模态与确定性表格评测，也是 KDD Cup 2026 Data Agent Track 的官方 benchmark。"
     },
     {
       "id": "enterprise-analytics-evaluation",
@@ -1552,7 +1609,8 @@
         "evaluation",
         "traces",
         "enterprise"
-      ]
+      ],
+      "summary": "端到端、trace-backed 的企业分析 Agent 评测方法，覆盖语义、执行、拒答与升级。"
     },
     {
       "id": "agentic-data-systems",
@@ -1568,7 +1626,8 @@
         "architecture",
         "semantic-operators",
         "memory"
-      ]
+      ],
+      "summary": "TKDE accepted；语义数据组织、语义算子、Agentic pipeline、反馈、记忆与主动适应六组件。"
     },
     {
       "id": "learned-enterprise-comprehension",
@@ -1584,7 +1643,8 @@
         "context",
         "routing",
         "compression"
-      ]
+      ],
+      "summary": "通过学习式压缩与路由处理 schema、关系、政策和业务角色；强结果尚待独立复现。"
     },
     {
       "id": "fabric-data-agent-concepts",
@@ -1601,7 +1661,8 @@
         "orchestrator",
         "purview",
         "semantic-model"
-      ]
+      ],
+      "summary": "Orchestrator、OneLake 数据源、语义模型、Purview 策略与多 Agent 集成；2026-05 更新。"
     },
     {
       "id": "fabric-data-agent-evaluation",
@@ -1617,7 +1678,8 @@
         "fabric",
         "sdk",
         "evaluation"
-      ]
+      ],
+      "summary": "SDK 化测试与质量评估；2026-09 更新。"
     },
     {
       "id": "alibaba-dms-openapi",
@@ -1633,7 +1695,8 @@
         "api",
         "integration",
         "architecture"
-      ]
+      ],
+      "summary": "核心抽象、API 调用流程和两类集成场景；2026-06 更新。"
     },
     {
       "id": "alibaba-dataworks-agent",
@@ -1679,7 +1742,8 @@
       "tags": [
         "context-model",
         "logging"
-      ]
+      ],
+      "summary": "三层 Context Model 结构；2026-09 更新。"
     },
     {
       "id": "alibaba-maxcompute-dataagent",
@@ -1695,7 +1759,8 @@
         "multi-source",
         "multi-engine",
         "files"
-      ]
+      ],
+      "summary": "企业数据、对象文件和本地知识的联合分析；2026-10 更新。"
     },
     {
       "id": "alibaba-analyticdb-dataagent",
@@ -1711,7 +1776,8 @@
         "architecture",
         "database",
         "analytics"
-      ]
+      ],
+      "summary": "四层整体架构与使用边界；2026-09 更新。"
     },
     {
       "id": "china-data-agent-report-2026",
@@ -1728,7 +1794,8 @@
         "taxonomy",
         "reference-architecture",
         "draft"
-      ]
+      ],
+      "summary": "55 页中文分类框架，覆盖定义、与 BI/RPA/NL2SQL/LLM 的差异、参考架构、关键技术、生态、应用和安全合规；注意它是征求意见稿，不是最终版。"
     },
     {
       "id": "shopee-qcon-transcript",
@@ -1745,7 +1812,8 @@
         "multi-agent",
         "file-as-context",
         "evaluation"
-      ]
+      ],
+      "summary": "渐进披露 Multi-Agent、画像/记忆、语义模型、File-as-Context、Sandbox、Skills 和自动评测；目前未核到官方完整视频。"
     },
     {
       "id": "tencent-databuddy-runtime",
@@ -1762,7 +1830,8 @@
         "semantic-layer",
         "sandbox",
         "human-in-the-loop"
-      ]
+      ],
+      "summary": "Runtime、权限、沙箱、HITL、Trace、分层记忆与评测回流三条主线。"
     },
     {
       "id": "yunqi-production-data-agent",
@@ -1779,7 +1848,8 @@
         "sandbox",
         "traces",
         "evaluation"
-      ]
+      ],
+      "summary": "语义层、长工作流、Sandbox、Trace 与评测闭环；效果数字属于厂商案例口径。"
     },
     {
       "id": "tencent-cloud-data-guide-2026",
@@ -1796,7 +1866,8 @@
         "databuddy",
         "data-platform",
         "analytics"
-      ]
+      ],
+      "summary": "汇总 DataBuddy、WeData、Agent-Ready 数据平台与 ChatBI → 决策智能体实践。"
     },
     {
       "id": "dacon-beijing-2026-agenda",
@@ -1836,7 +1907,8 @@
         "tutorial",
         "taxonomy",
         "slides"
-      ]
+      ],
+      "summary": "L0–L5 分级、数据生命周期各类 Agent 与开放问题的完整教程幻灯片。"
     },
     {
       "id": "data-agents-under-attack",
@@ -1852,7 +1924,8 @@
         "security",
         "threat-model",
         "attacks"
-      ]
+      ],
+      "summary": "面向 Data Agent 的威胁分类，覆盖三类攻击目标、七类战术和十四类技术。"
     },
     {
       "id": "dataclaweval",
@@ -1869,7 +1942,8 @@
         "data-engineering",
         "pyspark",
         "sql"
-      ]
+      ],
+      "summary": "100 个工业级端到端数据工程任务，覆盖 PySpark、MySQL、HiveSQL、Presto/Trino 与 FlinkSQL。"
     },
     {
       "id": "kddcup-2026-data-agents",
@@ -1885,7 +1959,8 @@
         "competition",
         "benchmark",
         "multimodal"
-      ]
+      ],
+      "summary": "官方赛道、数据、规则与赛后材料入口；与 DataSpace/KDD Starter Kit 配合使用。"
     },
     {
       "id": "dbt-agent-skills-guide",
@@ -11185,6 +11260,7 @@
   "refresh_history": [
     {
       "id": "2026-11-30-sigmod-vldb-paper-reproduction",
+      "title": "论文筛选与本仓实跑",
       "kind": "evidence-refresh",
       "as_of": "2026-11-30",
       "window_start": "2026-11-30",
@@ -11217,6 +11293,7 @@
     },
     {
       "id": "2026-11-30-sigmod-vldb",
+      "title": "SIGMOD VLDB 论文",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-30",
       "window_start": "2025-12-05",
@@ -11253,6 +11330,7 @@
     },
     {
       "id": "2026-11-30-cidr-edbt-dasfaa",
+      "title": "CIDR EDBT DASFAA 论文",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-30",
       "window_start": "2025-06-26",
@@ -11279,6 +11357,7 @@
     },
     {
       "id": "2026-11-30-naacl-eacl-coling",
+      "title": "NAACL EACL COLING 论文",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-30",
       "window_start": "2025-01-01",
@@ -11309,6 +11388,7 @@
     },
     {
       "id": "2026-11-30-sigir-cikm-wsdm",
+      "title": "SIGIR CIKM WSDM 论文",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-30",
       "window_start": "2026-01-01",
@@ -11338,6 +11418,7 @@
     },
     {
       "id": "2026-11-30-aaai-ijcai-icde",
+      "title": "AAAI IJCAI ICDE 论文",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-30",
       "window_start": "2026-01-01",
@@ -11367,6 +11448,7 @@
     },
     {
       "id": "2026-11-30-kdd-neurips-www",
+      "title": "KDD NeurIPS WWW 论文",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-30",
       "window_start": "2026-01-01",
@@ -11395,6 +11477,7 @@
     },
     {
       "id": "2026-11-30-academic-conference-papers",
+      "title": "ICML 等会议",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-30",
       "window_start": "2026-01-01",
@@ -11425,6 +11508,7 @@
     },
     {
       "id": "2026-11-30-papers-with-code-and-data",
+      "title": "附代码与数据的论文",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-30",
       "window_start": "2026-07-09",
@@ -11447,6 +11531,7 @@
     },
     {
       "id": "2026-11-30-november-data-agent-papers",
+      "title": "11 月论文补录",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-30",
       "window_start": "2026-11-01",
@@ -11470,6 +11555,7 @@
     },
     {
       "id": "2026-11-30-november-implementation-backfill",
+      "title": "11 月工程落地与开源实现补录",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-30",
       "window_start": "2026-11-01",
@@ -11496,6 +11582,7 @@
     },
     {
       "id": "2026-11-30-same-day-material-and-license-review",
+      "title": "同日增量与入口复核",
       "kind": "targeted-review",
       "as_of": "2026-11-30",
       "window_start": "2026-11-30",
@@ -11516,6 +11603,7 @@
     },
     {
       "id": "2026-11-30-implementation-and-hands-on",
+      "title": "可跟做的工程分享与开源实现",
       "kind": "incremental",
       "as_of": "2026-11-30",
       "window_start": "2026-11-25",
@@ -11548,6 +11636,7 @@
     },
     {
       "id": "2026-11-25-engineering-and-project-docs",
+      "title": "工程方案与项目文档",
       "kind": "incremental",
       "as_of": "2026-11-25",
       "window_start": "2026-11-21",
@@ -11571,6 +11660,7 @@
     },
     {
       "id": "2026-11-22-isc-consultation-draft",
+      "title": "数据智能体团体标准征求意见稿",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-21",
       "window_start": "2026-11-04",
@@ -11587,6 +11677,7 @@
     },
     {
       "id": "2026-11-21-international-engineering-enrichment",
+      "title": "海外工程专题补录",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-21",
       "window_start": "2026-03-13",
@@ -11615,6 +11706,7 @@
     },
     {
       "id": "2026-11-21-china-engineering-enrichment",
+      "title": "国内工程专题补录",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-21",
       "window_start": "2026-02-02",
@@ -11640,6 +11732,7 @@
     },
     {
       "id": "2026-11-21-sharing-and-project-docs",
+      "title": "公开分享、技术博客与项目文档",
       "kind": "incremental",
       "as_of": "2026-11-21",
       "window_start": "2026-11-20",
@@ -11666,6 +11759,7 @@
     },
     {
       "id": "2026-11-20-technical-articles-and-talks",
+      "title": "技术博客与公开分享",
       "kind": "incremental",
       "as_of": "2026-11-20",
       "window_start": "2026-11-07",
@@ -11700,6 +11794,7 @@
     },
     {
       "id": "2026-11-06-project-evidence",
+      "title": "六个项目证据复核",
       "kind": "evidence-refresh",
       "as_of": "2026-11-06",
       "window_start": "2026-11-06",
@@ -11722,6 +11817,7 @@
     },
     {
       "id": "2026-11-05-project-docs-talks",
+      "title": "项目技术文档与公开分享扩充",
       "kind": "thematic-enrichment",
       "as_of": "2026-11-05",
       "window_start": "2026-01-01",
@@ -11778,6 +11874,8 @@
       ]
     },
     {
+      "id": "2026-11-05-incremental",
+      "title": "公开发布与版本增量",
       "as_of": "2026-11-05",
       "window_start": "2026-11-03",
       "previous_as_of": "2026-11-02",
@@ -11806,6 +11904,8 @@
       "review_note": "复查31个已收录公开实现的近期 release；不把日常提交计为新发布。会议议程沿用11月2日的材料核验状态，本轮未宣称完成全量会后材料复查。"
     },
     {
+      "id": "2026-11-02-incremental",
+      "title": "技术资料、项目与议程增量",
       "as_of": "2026-11-02",
       "window_start": "2026-10-23",
       "previous_as_of": "2026-10-22",

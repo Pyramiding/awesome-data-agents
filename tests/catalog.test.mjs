@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { SECTIONS, TOPICS, STATUSES, DEFAULT_STATE, safeUrl, readState, stateSearch, dateKey,
-  displayDate, readmeNotes, prepareResources, selectResources, sectionCounts,
+  displayDate, prepareBatches, prepareResources, selectResources, sectionCounts,
   topicCounts, highlightSegments, readingContext, recentHistory, relatedResources
 } from '../assets/catalog.js';
 
@@ -35,15 +35,41 @@ test('shared URLs preserve Unicode, punctuation and combined filters', () => {
   assert.equal(readState('?q=' + 'x'.repeat(300)).q.length, 256);
 });
 
-test('README fallback reuses authored notes and never changes original records', () => {
-  const markdown = '- **[Context engine](https://example.com/a)** — 有来源的 **上下文** 导读。\n- **[Sandbox](https://example.com/b)** — 不应覆盖原摘要。';
-  const before = JSON.stringify(fixtures);
-  const next = prepareResources(fixtures, markdown);
-  assert.equal(next[0].display_summary, '有来源的 上下文 导读。');
-  assert.equal(next[0].summary_source, 'readme');
+test('preparation uses indexed summaries and mechanism fallback without mutating records', () => {
+  const rows = [
+    { ...fixtures[0], mechanism: '从机制回退的导读' },
+    { ...fixtures[1], mechanism: '保留单独的机制说明' },
+    fixtures[2]
+  ];
+  const before = JSON.stringify(rows);
+  const next = prepareResources(rows);
+  assert.equal(next[0].display_summary, '从机制回退的导读');
   assert.equal(next[1].display_summary, '原始导读');
-  assert.equal(JSON.stringify(fixtures), before);
-  assert.equal(readmeNotes('Unstructured prose https://example.com/a', fixtures).size, 0);
+  assert.equal(next[2].display_summary, '');
+  assert.equal(JSON.stringify(rows), before);
+});
+
+test('permanent history selectors intersect filters and count each affected ID once', () => {
+  const id = '2026-11-30-pages-batch';
+  const ids = new Set(fixtures.map(r => r.id));
+  const batches = prepareBatches([{
+    id, title: '证据更新', as_of: '2026-11-30', added_ids: [],
+    updated_ids: ['context', 'sandbox', 'context'],
+    corrected_ids: ['sandbox', 'missing'],
+    agenda_reviewed_ids: ['agenda', 'sandbox']
+  }], ids);
+  const batch = batches.get(id);
+  assert.equal(batch.title, '证据更新');
+  assert.equal(batch.changes.size, 3);
+  assert.deepEqual(batch.counts, { added: 0, updated: 2, corrected: 1, agenda_reviewed: 2 });
+  assert.deepEqual(batch.changes.get('sandbox'), ['updated', 'corrected', 'agenda_reviewed']);
+  const scope = readState('?batch=' + id + '&latest=1&title=unused&type=talk&lang=en');
+  assert.equal(scope.latest, false);
+  assert.equal(stateSearch(scope), '?type=talk&lang=en&batch=' + id);
+  assert.deepEqual(readState(stateSearch(scope)), scope);
+  assert.deepEqual(selectResources(prepared, scope, { batches }).map(r => r.id), ['agenda']);
+  assert.equal(selectResources(prepared, state({ batch: 'missing' }), { batches }).length, 0);
+  assert.equal(readState('?batch=%3Cimg%3E').batch, '');
 });
 
 test('search combines terms and recognizes Chinese topic labels', () => {
@@ -150,8 +176,7 @@ test('related resources explain real shared tags and exclude the current or unre
 
 test('real catalog has unique IDs, safe sources, supported facets and exact counts', () => {
   const data = JSON.parse(fs.readFileSync(new URL('../resources.json', import.meta.url), 'utf8'));
-  const markdown = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8');
-  const records = prepareResources(data.resources, markdown);
+  const records = prepareResources(data.resources);
   const ids = new Set();
   for (const r of records) {
     assert(!ids.has(r.id), 'Duplicate ID: ' + r.id); ids.add(r.id);
@@ -163,7 +188,15 @@ test('real catalog has unique IDs, safe sources, supported facets and exact coun
   }
   assert.equal(Object.values(sectionCounts(records)).reduce((a, b) => a + b, 0), records.length);
   assert.equal(selectResources(records, state({})).length, data.resources.length);
-  assert(records.filter(r => r.display_summary).length > records.length * .8, 'README annotations should cover most entries');
-  assert(data.refresh_history[0].added_ids.every(id => ids.has(id)));
+  assert(records.filter(r => r.display_summary).length > records.length * .8, 'Indexed summaries should cover most entries');
+  const batches = prepareBatches(data.refresh_history, ids);
+  assert.equal(batches.size, data.refresh_history.length);
+  for (const review of data.refresh_history) {
+    const routed = readState(stateSearch({ batch: review.id }));
+    assert.equal(routed.batch, review.id);
+    const affected = new Set(['added_ids', 'updated_ids', 'corrected_ids', 'agenda_reviewed_ids']
+      .flatMap(key => review[key] || []));
+    assert.deepEqual(new Set(selectResources(records, routed, { batches }).map(record => record.id)), affected);
+  }
   for (const count of Object.values(topicCounts(records))) assert(count > 0 && count <= records.length);
 });

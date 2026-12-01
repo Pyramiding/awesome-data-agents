@@ -1,8 +1,9 @@
 import { SECTIONS, TOPICS, STATUSES, DATE_LABELS, TAG_LABELS, DEFAULT_STATE,
   PAPER_DATA, PAPER_RUNTIME, PAPER_VERIFICATION, PAPER_FILTERS, EMPTY_PAPER_FILTERS,
   safeUrl, readState, stateSearch, displayDate, prepareResources, selectResources, sectionCounts,
-  topicCounts, highlightSegments, readingContext, recentHistory, relatedResources
-} from './catalog.js?v=5';
+  topicCounts, highlightSegments, readingContext, recentHistory, relatedResources,
+  BATCH_CHANGE_LABELS, prepareBatches
+} from './catalog.js?v=6';
 
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
@@ -13,7 +14,7 @@ const RECENT_KEY = 'awesome-data-agents:recent:v1';
 const SIZE_KEY = 'awesome-data-agents:reading-size:v1';
 const PAGE_SIZE = 24;
 let state = readState(location.search);
-let resources = [], latest = new Set(), saved = readSaved(), visibleCount = PAGE_SIZE;
+let resources = [], latest = new Set(), batches = new Map(), saved = readSaved(), visibleCount = PAGE_SIZE;
 let recent = readRecent();
 let searchTimer, toastTimer, activeDialogId = '', readerReturnId = '', isComposing = false, tocFrame;
 let view = readPreference(VIEW_KEY, 'grid') === 'list' ? 'list' : 'grid';
@@ -112,22 +113,22 @@ function toast(message) {
   toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3400);
 }
 
-function writeUrl(push = false) {
-  const url = location.pathname + stateSearch(state) + location.hash;
+function writeUrl(push = false, hash = location.hash) {
+  const url = location.pathname + stateSearch(state) + hash;
   if (push) history.pushState(null, '', url);
   else history.replaceState(null, '', url);
 }
 
-function change(patch, { focusResults = false } = {}) {
+function change(patch, { focusResults = false, push = false, hash } = {}) {
   clearTimeout(searchTimer); searchTimer = null;
   state = { ...state, q: $('search').value.slice(0, 256), ...patch };
   if (patch.section && patch.section !== 'research') Object.assign(state, EMPTY_PAPER_FILTERS);
   visibleCount = PAGE_SIZE;
-  writeUrl(); render();
+  writeUrl(push, hash); render();
   if (focusResults) $('results-heading').focus({ preventScroll: true });
 }
 
-function resetFilters() { change({ ...DEFAULT_STATE }); }
+function resetFilters() { change({ ...DEFAULT_STATE }, { push: Boolean(state.batch) }); }
 
 function makeCategories() {
   const all = $('categories').querySelector('[data-section=""]');
@@ -186,7 +187,32 @@ function buildPaperFilters() {
   $('paper-filters').open = PAPER_FILTERS.some(({ key }) => state[key]);
 }
 
-function syncControls() {
+function buildBatchOptions() {
+  for (const [id, batch] of batches) {
+    const option = element('option', '', displayDate(batch.date) + ' · ' + batch.title);
+    option.value = id;
+    $('batch-filter').append(option);
+  }
+  $('batch-controls').hidden = batches.size === 0;
+}
+
+function syncBatchControls(batch) {
+  $('batch-filter').value = batch ? state.batch : '';
+  $('batch-copy').hidden = !batch;
+  const summary = $('batch-summary');
+  summary.hidden = !state.batch;
+  if (!batch) {
+    summary.textContent = state.batch ? '未找到此更新批次。请选择另一轮更新。' : '';
+    return;
+  }
+  const composition = Object.entries(batch.counts)
+    .filter(([change, count]) => change === 'added' || count > 0)
+    .map(([change, count]) => BATCH_CHANGE_LABELS[change] + ' ' + count);
+  summary.textContent = ['涉及 ' + batch.changes.size + ' 条资料', ...composition].join(' · ');
+}
+
+function syncControls(batch) {
+  syncBatchControls(batch);
   if (!isComposing && $('search').value !== state.q) $('search').value = state.q;
   $('language').value = state.lang; $('status').value = state.status; $('sort').value = state.sort;
   for (const id of ['tag-filter', 'mobile-tag']) {
@@ -214,19 +240,18 @@ function syncControls() {
   $('saved-count').textContent = saved.size;
   $('saved-view').setAttribute('aria-pressed', String(state.saved));
   $('saved-view').setAttribute('aria-label', state.saved ? '退出收藏视图' : '查看我的收藏（' + saved.size + '）');
-  $('latest-toggle').setAttribute('aria-pressed', String(state.latest));
   $('recent-count').textContent = recent.length;
-  const collection = state.saved ? 'saved' : state.latest ? 'latest' : state.recent ? 'recent' : 'all';
+  const collection = state.saved ? 'saved' : state.latest ? 'latest' : state.recent ? 'recent' : state.batch ? 'batch' : 'all';
   for (const button of document.querySelectorAll('[data-collection]')) {
     button.setAttribute('aria-pressed', String(button.dataset.collection === collection));
     if (button.dataset.collection === 'saved') button.querySelector('.collection-count').textContent = saved.size;
   }
   $('resource-grid').dataset.view = view;
   for (const button of document.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === view));
-  const context = selectResources(resources, { ...state, section: '' }, { saved, latest, recent });
+  const context = selectResources(resources, { ...state, section: '' }, { saved, latest, recent, batches });
   const counts = sectionCounts(context);
   const generalCounts = PAPER_FILTERS.some(({ key }) => state[key])
-    ? sectionCounts(selectResources(resources, { ...state, ...EMPTY_PAPER_FILTERS, section: '' }, { saved, latest, recent }))
+    ? sectionCounts(selectResources(resources, { ...state, ...EMPTY_PAPER_FILTERS, section: '' }, { saved, latest, recent, batches }))
     : counts;
   for (const button of $('categories').querySelectorAll('[data-section]')) {
     const category = button.dataset.section;
@@ -236,7 +261,7 @@ function syncControls() {
     button.querySelector('.category-count').textContent = !category ? context.length :
       category === 'research' ? counts[category] : generalCounts[category];
   }
-  const topicContext = selectResources(resources, { ...state, topic: '' }, { saved, latest, recent });
+  const topicContext = selectResources(resources, { ...state, topic: '' }, { saved, latest, recent, batches });
   const topics = topicCounts(topicContext);
   for (const button of $('topics').querySelectorAll('[data-topic]')) {
     button.setAttribute('aria-pressed', String(button.dataset.topic === state.topic));
@@ -251,10 +276,10 @@ function syncControls() {
   $('filter-count').textContent = facetCount; $('filter-count').hidden = facetCount === 0;
   $('filters-open').setAttribute('aria-label', '筛选资料，当前 ' + facetCount + ' 项条件');
   $('mobile-context').textContent = (section?.label || topic?.label || '全部资料') + ' · ' + $('sort').selectedOptions[0].textContent;
-  $('filters-apply').textContent = '查看 ' + selectResources(resources, state, { saved, latest, recent }).length + ' 条资料';
+  $('filters-apply').textContent = '查看 ' + selectResources(resources, state, { saved, latest, recent, batches }).length + ' 条资料';
 }
 
-function renderFilterChips() {
+function renderFilterChips(batch) {
   const chips = [];
   if (state.q) chips.push(['q', '搜索：' + state.q]);
   if (state.section) chips.push(['section', SECTIONS.find(s => s.id === state.section).label]);
@@ -267,19 +292,23 @@ function renderFilterChips() {
   }
   if (state.saved) chips.push(['saved', '我的收藏']);
   if (state.latest) chips.push(['latest', '本轮补录']);
+  if (state.batch) chips.push(['batch', batch?.title || '未找到的更新批次']);
   if (state.recent) chips.push(['recent', '最近浏览']);
   $('active-filters').replaceChildren();
   for (const [key, label] of chips) {
     const button = element('button', 'filter-chip', label);
     button.type = 'button'; button.setAttribute('aria-label', '移除筛选：' + label);
     button.append(icon('close', true));
-    button.addEventListener('click', () => change({ [key]: ['saved', 'latest', 'recent'].includes(key) ? false : '' }, { focusResults: true }));
+    button.addEventListener('click', () => change(
+      { [key]: ['saved', 'latest', 'recent'].includes(key) ? false : '' },
+      { focusResults: true, push: key === 'batch' }
+    ));
     $('active-filters').append(button);
   }
   $('clear-filters').hidden = chips.length === 0;
 }
 
-function makeCard(resource) {
+function makeCard(resource, changes) {
   const section = SECTIONS.find(s => s.id === resource.section);
   const li = element('li');
   const card = element('article', 'resource-card');
@@ -297,6 +326,11 @@ function makeCard(resource) {
   save.addEventListener('click', () => toggleSaved(resource.id));
   top.append(category, element('span', 'language-badge', resource.language === 'zh' ? '中文' : 'EN'), save); card.append(top);
   const body = element('div', 'card-body');
+  if (changes?.length) {
+    const badges = element('div', 'batch-changes');
+    for (const change of changes) badges.append(element('span', '', BATCH_CHANGE_LABELS[change]));
+    body.append(badges);
+  }
   if (['agenda', 'archived', 'early'].includes(resource.status)) {
     const status = element('div', 'card-state', STATUSES[resource.status].label);
     status.dataset.status = resource.status; status.title = STATUSES[resource.status].help;
@@ -340,7 +374,7 @@ function emptyState() {
   const li = element('li', 'empty-state');
   li.append(icon(state.saved ? 'bookmark' : 'search'));
   li.append(element('h4', '', state.saved && saved.size === 0 ? '留住值得再读的资料' : state.recent && !recent.length ? '从一条导读开始探索' : '还没有匹配的资料'));
-  li.append(element('p', '', state.saved && saved.size === 0 ? '点击条目右上角的书签，即可保存在当前浏览器。' : state.recent && !recent.length ? '打开过的导读会出现在这里，仅保存在当前浏览器。' : '试试更短的关键词，或移除部分筛选条件。'));
+  li.append(element('p', '', state.batch && !batches.has(state.batch) ? '请选择可用的历史批次。' : state.saved && saved.size === 0 ? '点击条目右上角的书签，即可保存在当前浏览器。' : state.recent && !recent.length ? '打开过的导读会出现在这里，仅保存在当前浏览器。' : '试试更短的关键词，或移除部分筛选条件。'));
   const reset = element('button', 'button secondary', '浏览全部资料'); reset.type = 'button';
   reset.addEventListener('click', resetFilters); li.append(reset);
   return li;
@@ -352,16 +386,18 @@ function render() {
     clearTimeout(searchTimer); searchTimer = null;
     state.q = $('search').value.slice(0, 256); visibleCount = PAGE_SIZE; writeUrl();
   }
-  syncControls(); renderFilterChips();
-  const matches = selectResources(resources, state, { saved, latest, recent });
+  const batch = batches.get(state.batch);
+  syncControls(batch); renderFilterChips(batch);
+  const matches = selectResources(resources, state, { saved, latest, recent, batches });
   const visible = matches.slice(0, visibleCount);
   const count = element('strong', '', matches.length);
   $('results-heading').replaceChildren(count, document.createTextNode(state.saved ? '条收藏资料' : state.recent ? '条最近浏览' : '条收录资料'));
   $('shown-count').textContent = visible.length + ' / ' + matches.length;
-  $('resource-grid').replaceChildren(...(visible.length ? visible.map(makeCard) : [emptyState()]));
+  $('resource-grid').replaceChildren(...(visible.length ? visible.map(resource => makeCard(resource, batch?.changes.get(resource.id))) : [emptyState()]));
   $('load-more').hidden = visible.length >= matches.length;
   $('remaining-count').textContent = matches.length > visible.length ? '还有 ' + (matches.length - visible.length) + ' 条' : '';
-  $('result-announcement').textContent = '找到 ' + matches.length + ' 条资料，当前显示 ' + visible.length + ' 条。';
+  const scope = state.batch ? (batch?.title || '未找到此更新批次') + '。' : '';
+  $('result-announcement').textContent = scope + '找到 ' + matches.length + ' 条资料，当前显示 ' + visible.length + ' 条。';
 }
 
 function appendTextSection(container, label, value, className = '') {
@@ -422,10 +458,7 @@ function showResource(resource) {
   const time = element('time', '', (DATE_LABELS[resource.date_basis] || '日期') + ' · ' + displayDate(resource.date));
   $('detail-meta').append(time, element('span', '', resource.language === 'zh' ? '中文' : 'English'));
   const body = $('detail-body'); body.replaceChildren();
-  if (resource.display_summary) {
-    const overview = appendTextSection(body, '导读摘要', resource.display_summary, 'detail-overview');
-    if (resource.summary_source === 'readme') overview.append(element('p', 'detail-small', '本仓导读 · 摘自 README'));
-  }
+  appendTextSection(body, '导读摘要', resource.display_summary, 'detail-overview');
   if (resource.paper) appendPaperDetails(body, resource.paper);
   appendTextSection(body, '实现机制', resource.mechanism);
   appendTextSection(body, '适合研究什么', resource.use_case);
@@ -524,7 +557,7 @@ function openResource(id, push = true, keepQueue = false) {
   if (!dialog.open) readerReturnId = id;
   if (!keepQueue) {
     const all = selectResources(resources, { ...DEFAULT_STATE, sort: state.sort });
-    const matches = selectResources(resources, state, { saved, latest, recent });
+    const matches = selectResources(resources, state, { saved, latest, recent, batches });
     const context = readingContext(all, matches, id);
     readerItems = context.items; readerScope = context.filtered ? '筛选结果' : '全部资料';
   }
@@ -564,7 +597,12 @@ function buildTagOptions() {
 
 function selectCollection(collection) {
   const wasSelected = collection !== 'all' && state[collection];
-  change({ saved: !wasSelected && collection === 'saved', latest: !wasSelected && collection === 'latest', recent: !wasSelected && collection === 'recent' });
+  change({
+    saved: !wasSelected && collection === 'saved',
+    latest: !wasSelected && collection === 'latest',
+    recent: !wasSelected && collection === 'recent',
+    batch: ''
+  }, { push: Boolean(state.batch) });
 }
 
 function selectCommand(index, scroll = true) {
@@ -653,6 +691,14 @@ $('filters-reset').addEventListener('click', () => change({ section: '', topic: 
 filterDialog.addEventListener('close', modalLock); closeOnBackdrop(filterDialog);
 matchMedia('(max-width: 960px)').addEventListener('change', event => { if (!event.matches && filterDialog.open) filterDialog.close(); });
 $('clear-filters').addEventListener('click', resetFilters);
+$('batch-filter').addEventListener('change', event => {
+  change({ batch: event.target.value, saved: false, latest: false, recent: false }, { push: true, hash: '#library' });
+});
+$('batch-copy').addEventListener('click', async () => {
+  const url = new URL(stateSearch({ batch: state.batch }) + '#library', location.href);
+  try { await navigator.clipboard.writeText(url.href); toast('批次链接已复制，可直接分享。'); }
+  catch { toast('无法自动复制，请从浏览器地址栏复制当前批次链接。'); }
+});
 $('saved-view').addEventListener('click', () => { selectCollection('saved'); $('library').scrollIntoView({ behavior: 'smooth' }); });
 for (const button of document.querySelectorAll('[data-collection]')) button.addEventListener('click', () => selectCollection(button.dataset.collection));
 $('load-more').addEventListener('click', () => { visibleCount += PAGE_SIZE; render(); });
@@ -695,7 +741,7 @@ $('command-search').addEventListener('keydown', event => {
   if (event.key === 'Enter') { event.preventDefault(); executeCommand(); }
 });
 $('command-all').addEventListener('click', () => {
-  const q = $('command-search').value; commandDialog.close(); change({ ...DEFAULT_STATE, q });
+  const q = $('command-search').value; commandDialog.close(); change({ ...DEFAULT_STATE, q }, { push: Boolean(state.batch) });
   $('library').scrollIntoView({ behavior: 'smooth' }); $('search').focus({ preventScroll: true });
 });
 window.addEventListener('popstate', () => { clearTimeout(searchTimer); searchTimer = null; state = readState(location.search); visibleCount = PAGE_SIZE; if (resources.length) { render(); syncDialog(); } });
@@ -719,19 +765,18 @@ document.addEventListener('keydown', event => {
 });
 
 try {
-  const [response, markdown] = await Promise.all([
-    fetch('./resources.json', { cache: 'no-cache' }),
-    fetch('./README.md', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '')
-  ]);
+  const response = await fetch('./resources.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error('Index request failed');
   const data = await response.json();
   if (!Array.isArray(data.resources) || !data.resources.length) throw new Error('Empty index');
-  resources = prepareResources(data.resources, markdown);
+  resources = prepareResources(data.resources);
   catalogState = 'ready';
   const validIds = new Set(resources.map(r => r.id));
   saved = new Set([...saved].filter(id => validIds.has(id)));
   recent = recentHistory(recent, validIds); buildTagOptions();
   buildPaperFilters();
+  batches = prepareBatches(data.refresh_history, validIds);
+  buildBatchOptions();
   // An evidence-only refresh should not erase the latest batch of additions.
   latest = new Set((data.refresh_history?.find(review => review.added_ids?.length)?.added_ids || []).filter(id => validIds.has(id)));
   const counts = sectionCounts(resources);

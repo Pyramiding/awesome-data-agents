@@ -28,7 +28,7 @@ export function validDate(value, { partial = false, range = false } = {}) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-export function validateCatalog(data, { readme, methodology, today = new Date().toISOString().slice(0, 10) } = {}) {
+export function validateCatalog(data, { readme, methodology, updates, today = new Date().toISOString().slice(0, 10) } = {}) {
   const errors = [];
   const require = (condition, message) => { if (!condition) errors.push(message); };
   if (!isObject(data)) return ['catalog must be an object'];
@@ -138,9 +138,21 @@ export function validateCatalog(data, { readme, methodology, today = new Date().
     checkLinks(r, at);
   });
   require(Array.isArray(data.refresh_history) && data.refresh_history.length > 0, 'refresh_history must be a nonempty array');
+  const batchIds = new Set();
   if (Array.isArray(data.refresh_history)) data.refresh_history.forEach((h, i) => {
     const at = `refresh_history[${i}]`;
     if (!isObject(h)) { errors.push(`${at} must be an object`); return; }
+    const validBatchId = isText(h.id) && h.id.length <= 160 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(h.id);
+    require(validBatchId, `${at}.id must be a stable lowercase slug`);
+    if (validBatchId) {
+      require(!batchIds.has(h.id), `${at}: duplicate batch ID ${h.id}`);
+      batchIds.add(h.id);
+      if (updates !== undefined) {
+        const link = `https://pyramiding.github.io/awesome-data-agents/?batch=${h.id}#library`;
+        require(updates.includes(`](${link})`), `UPDATES is missing permanent link for ${h.id}`);
+      }
+    }
+    require(isText(h.title), `${at}.title is required`);
     for (const key of ['as_of', 'window_start', 'previous_as_of']) require(validDate(h[key]), `${at}.${key} is invalid`);
     require(h.as_of <= data.as_of && h.window_start <= h.as_of && h.previous_as_of <= h.as_of, `${at}: invalid review window`);
     require(/^[0-9a-f]{40}$/.test(h.base_commit || ''), `${at}.base_commit must be a full Git SHA`);
@@ -169,7 +181,9 @@ export function validateCatalog(data, { readme, methodology, today = new Date().
       require(headline?.includes('`' + counts[id] + '` ' + label), `README ${id} count disagrees with catalog`);
     }
     require(readme.includes(`**资料截止：${data.as_of}（${data.timezone}）**`), 'README cutoff disagrees with catalog');
-    for (const r of data.resources) require(readme.includes(`](${r.url})`), `README is missing canonical source for ${r.id}`);
+    for (const file of ['resources.json', 'PAPERS.md', 'UPDATES.md']) {
+      require(readme.includes(`](${file})`), `README is missing a link to ${file}`);
+    }
   }
   if (methodology !== undefined) require(methodology.includes(`Snapshot date: **${data.as_of} (${data.timezone})**`), 'METHODOLOGY cutoff disagrees with catalog');
   return errors;
@@ -180,7 +194,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const data = JSON.parse(read('resources.json'));
   // Compare civil dates in the catalog timezone, not the CI runner's timezone.
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-  const errors = validateCatalog(data, { readme: read('README.md'), methodology: read('METHODOLOGY.md'), today });
+  const errors = validateCatalog(data, { readme: read('README.md'), methodology: read('METHODOLOGY.md'), updates: read('UPDATES.md'), today });
   if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
   else console.log(`Catalog validation passed: ${data.resources.length} records, nested evidence, dates, history and documentation counts. Source truth and remote link availability still require review.`);
 }

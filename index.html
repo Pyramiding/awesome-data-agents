@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://pyramiding.github.io/awesome-data-agents/data-agent-system-map-v2.png">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-data-agents/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <script src="./assets/theme.js?v=5"></script>
-  <link rel="stylesheet" href="./assets/styles.css?v=5">
+  <script src="./assets/theme.js?v=6"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=6">
   <title>Awesome Data Agents · 工程资料地图</title>
 </head>
 <body>
@@ -88,6 +88,14 @@
         </div></aside>
         <div class="library-main">
           <nav class="collection-tabs" aria-label="资料视图"><button type="button" data-collection="all" aria-pressed="true">全部资料</button><button id="latest-toggle" type="button" data-collection="latest" aria-pressed="false">本轮补录 <span id="latest-count">—</span></button><button type="button" data-collection="saved" aria-pressed="false">我的收藏 <span class="collection-count"></span></button><button id="recent-view" type="button" data-collection="recent" aria-pressed="false">最近浏览 <span id="recent-count">0</span></button></nav>
+          <search id="batch-controls" class="batch-controls" aria-label="按更新批次筛选" hidden>
+            <div class="batch-picker">
+              <label for="batch-filter">历史批次</label>
+              <select id="batch-filter" name="batch" aria-describedby="batch-summary"><option value="">选择一轮更新</option></select>
+            </div>
+            <button id="batch-copy" type="button" hidden><svg class="icon small" aria-hidden="true"><use href="#i-link"/></svg>复制批次链接</button>
+            <p id="batch-summary" hidden></p>
+          </search>
           <div class="catalog-controls">
             <div class="search-box"><svg class="icon"><use href="#i-search"/></svg><label class="sr-only" for="search">搜索资料、作者、DOI 或关键词</label><input id="search" type="search" placeholder="搜索资料、作者、DOI 或关键词…" maxlength="256" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
             <div class="filter-toolbar desktop-filters"><div class="filter-selects"><label><span class="sr-only">资料语言</span><select id="language"><option value="">全部语言</option><option value="zh">中文资料</option><option value="en">English</option></select></label><label><span class="sr-only">公开状态</span><select id="status"><option value="">全部公开状态</option></select></label><label><span class="sr-only">技术标签</span><select id="tag-filter"><option value="">全部技术标签</option></select></label></div><label><span class="sr-only">排序方式</span><select id="sort"><option value="smart">智能排序</option><option value="date">原始日期 · 最新</option><option value="added">最近收录</option><option value="name">名称 A–Z</option></select></label></div>
@@ -161,6 +169,6 @@
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <noscript><div class="noscript-note">请启用 JavaScript 使用搜索与筛选，也可以直接阅读 <a href="https://github.com/Pyramiding/awesome-data-agents">GitHub 资料总览</a>。</div></noscript>
-  <script type="module" src="./assets/app.js?v=5"></script>
+  <script type="module" src="./assets/app.js?v=6"></script>
 </body>
 </html>
