@@ -11492,9 +11492,9 @@
         "search",
         "tool-use"
       ],
-      "summary": "高校和企业赛道均有 DeepSearch Agent 任务，用多步检索与推理回答综合问题。企业赛题公开两阶段试题和接口测试脚本，得分按归一化后答案完全匹配计算，同分比较耗时。",
+      "summary": "高校和企业赛道均有 DeepSearch Agent 任务，用多步检索与推理回答综合问题。得分按归一化后答案完全匹配计算，同分比较耗时。现存的公开样题包含 100 道问题，另有接口测试示例。",
       "use_case": "取一组多跳问题，对照搜索过程、答案和证据源，考察检索及结果的可回查性。",
-      "caveat": "企业赛题要求用 PAI-LangStudio 建 Agent 并部署为 PAI-EAS HTTP 服务。公开脚本可验证接口，完整榜单评测环境未核验。",
+      "caveat": "两个赛题页的赛后初赛与复赛数据附件均返回 404。赛题正文中单独列出的 100 道公开样题无答案。比赛要求通过 PAI-EAS 提供 HTTP 服务，完整榜单评测环境未核验。",
       "date_evidence": "高校赛道的官方赛程列出 2026-01-11 至 2026-03-09。",
       "evidence_url": "https://tianchi.aliyun.com/competition/entrance/532448/introduction",
       "reading_path": [
@@ -11506,7 +11506,17 @@
         {
           "title": "企业赛道 DeepSearch 赛题",
           "url": "https://tianchi.aliyun.com/competition/entrance/532449/customize818",
-          "focus": "查企业组规则、两阶段试题、接口测试脚本及部署要求。"
+          "focus": "查企业组规则、评分办法和部署要求。"
+        },
+        {
+          "title": "公开样题（100 道，JSONL）",
+          "url": "https://pai-quickstart-predeploy-hangzhou.oss-cn-hangzhou.aliyuncs.com/tianchi/question.jsonl",
+          "focus": "查看题目字段和多步检索任务，公开文件仅含问题和编号。"
+        },
+        {
+          "title": "接口测试示例（ZIP）",
+          "url": "https://pai-quickstart-predeploy-hangzhou.oss-cn-hangzhou.aliyuncs.com/tianchi/example.zip",
+          "focus": "对照官方样例检查线上服务的输入输出格式。"
         }
       ],
       "added_on": "2026-12-01",
