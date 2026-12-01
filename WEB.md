@@ -42,7 +42,7 @@ npm run validate
 
 Playwright 自动启动预览服务，覆盖分页、交叉筛选、历史批次链接、分享与刷新、中文输入、连续阅读、浏览器前进后退、焦点返回、本地偏好、索引错误重试和窄屏布局。移动端通过 Chromium 设备模拟。`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` 可指定已有 Chromium。`TEST_BASE_URL` 可切换到线上站点。
 
-GitHub Actions 的 `Validate catalog and browser` 对 push / pull request / 手动触发运行同样的检查，失败时保留截图和 trace 7 天。不依赖外部项目在线可用性，避免把网络抖动当数据错误；版本、许可与原文支持程度仍须人工回到一手来源核验。
+GitHub Actions 的 `Validate catalog and browser` 对推送、PR 和手动触发运行同样的检查。浏览器和系统依赖由 Playwright 官方镜像提供。升级 `@playwright/test` 时，同步更新工作流里的镜像版本和摘要。浏览器测试失败时保留截图和 trace 7 天。测试在 CI 预览页运行，外部资料的版本、许可和内容仍须回到原始来源核验。
 
 ## 交互与状态
 
