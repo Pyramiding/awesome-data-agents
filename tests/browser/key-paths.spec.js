@@ -302,6 +302,7 @@ test('layout and reader fit the viewport, including long metadata and keyboard d
   expect(widths.dialog).toBeLessThanOrEqual(widths.viewport);
   await page.keyboard.press('Escape');
   await expect(page.locator('#resource-dialog')).not.toBeVisible();
+  await expect.poll(() => new URL(page.url()).searchParams.has('resource')).toBe(false);
   await page.keyboard.press('/');
   await expect(page.locator('#search')).toBeFocused();
 });
