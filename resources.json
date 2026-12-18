@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-18",
   "timezone": "Asia/Shanghai",
   "scope": "2026-focused Data Agent architectures, public implementations, evaluations, papers, talks, and living documentation with selected earlier conference papers, competitions, and talks",
   "resources": [
@@ -11642,9 +11642,237 @@
       ],
       "added_on": "2026-12-01",
       "last_verified": "2026-12-01"
+    },
+    {
+      "id": "nvidia-kddcup-data-analytics-harness",
+      "date": "2026-10-08",
+      "date_basis": "published",
+      "title": "Building Reliable Data Analytics Agents: Lessons from the KDD Cup",
+      "organization": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/building-reliable-data-analytics-agents-lessons-from-the-kdd-cup/",
+      "section": "architecture",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "execution",
+        "data-quality",
+        "verification",
+        "sandbox"
+      ],
+      "summary": "KDD Cup 参赛复盘。先把可结构化的文件接入 SQLite，再做只读模式探查，向分析 Agent 提供表关系、可用关联键及结果粒度。主循环使用有限工具，并验证结构化结果。",
+      "mechanism": "在分析前整理输入和探查数据，使字段与关联线索进入主循环。工具边界、错误处理和结果校验由执行环境共同承担。",
+      "use_case": "对同一分析任务比较有无模式探查时的关联错误、工具调用次数和最终结果。",
+      "caveat": "来源是参赛团队的赛后复盘，报告结果对应其竞赛环境。",
+      "date_evidence": "NVIDIA Technical Blog 页面标注 Oct 08, 2026。",
+      "evidence_url": "https://developer.nvidia.com/blog/building-reliable-data-analytics-agents-lessons-from-the-kdd-cup/",
+      "reading_path": [
+        {
+          "title": "NVIDIA 团队复盘",
+          "url": "https://developer.nvidia.com/blog/building-reliable-data-analytics-agents-lessons-from-the-kdd-cup/",
+          "focus": "找出模式探查输出的字段、分析阶段能调用的工具和校验步骤。"
+        },
+        {
+          "title": "KDD Cup 2026 方案讲义",
+          "url": "https://dataagent.top/presentations",
+          "focus": "结合比赛任务理解方案对数据形态和结果格式的假设。"
+        }
+      ],
+      "added_on": "2026-12-18",
+      "last_verified": "2026-12-18"
+    },
+    {
+      "id": "google-adk-stateful-data-science-agent",
+      "date": "2026-09-28",
+      "date_basis": "updated",
+      "title": "Stateful Data Science Agent on Agent Runtime",
+      "organization": "Google Codelabs",
+      "url": "https://codelabs.developers.google.com/next26/adk-deploy-scale",
+      "section": "living-doc",
+      "language": "en",
+      "status": "living-doc",
+      "tags": [
+        "execution",
+        "observability",
+        "memory",
+        "permissions"
+      ],
+      "summary": "ADK 实验用 BigQueryToolset 探查模式和查询公开数据，部署后验证跨会话记忆，并用 Cloud Trace 查看工具调用及延迟。",
+      "use_case": "比较本地和部署后执行，检查服务账号权限，并查看跨会话状态与工具调用轨迹。",
+      "caveat": "需要 Google Cloud 项目、相关 API、角色和模型配额，云资源可能计费。教程覆盖部署验证与轨迹观察。",
+      "date_evidence": "Codelab HTML 的 last-updated 元数据为 2026-09-28T19:45:34Z。",
+      "evidence_url": "https://codelabs.developers.google.com/next26/adk-deploy-scale",
+      "reading_path": [
+        {
+          "title": "Google 官方实操教程",
+          "url": "https://codelabs.developers.google.com/next26/adk-deploy-scale",
+          "focus": "按工具接入、服务账号授权、部署、会话验证和 Cloud Trace 顺序检查。"
+        }
+      ],
+      "added_on": "2026-12-18",
+      "last_verified": "2026-12-18"
+    },
+    {
+      "id": "acl-2026-dpc",
+      "date": "2026-07",
+      "date_basis": "published",
+      "title": "DPC: Training-Free Text-to-SQL Candidate Selection via Dual-Paradigm Consistency",
+      "organization": "Boyan Li et al. / ACL 2026",
+      "url": "https://aclanthology.org/2026.acl-long.313/",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "text-to-sql",
+        "verification",
+        "evaluation",
+        "multi-agent"
+      ],
+      "summary": "在候选 SQL 产生不同结果的小型数据库上运行各候选，再以独立的 Python/Pandas 解法交叉核对。适合研究执行通过后如何区分不同查询逻辑。",
+      "use_case": "固定候选集合，对照候选上限与最终首选正确率，测试带反例数据的验证能否改善重排。",
+      "caveat": "作者提供候选生成、选择与评测脚本。运行需配置兼容模型 API，并按说明准备 BIRD 或 Spider 数据。",
+      "date_evidence": "ACL Anthology 记录于 2026 年 7 月刊于 ACL 长文论文集，仅给出月粒度。",
+      "evidence_url": "https://aclanthology.org/2026.acl-long.313/",
+      "paper": {
+        "venue": "ACL",
+        "edition": "2026",
+        "track": "Main · Long Papers",
+        "authors": [
+          "Boyan Li",
+          "Ou Ocean Kun Hei",
+          "Yue Yu",
+          "Yuyu Luo"
+        ],
+        "doi": "10.18653/v1/2026.acl-long.313",
+        "dataset": "public",
+        "runtime": "api",
+        "verification": "materials"
+      },
+      "reading_path": [
+        {
+          "title": "正式论文",
+          "url": "https://aclanthology.org/2026.acl-long.313/",
+          "focus": "看用于区分候选的数据库如何构造，以及 SQL 与独立程序怎样交叉校验。"
+        },
+        {
+          "title": "作者代码与复现说明（固定提交）",
+          "url": "https://github.com/HKUSTDial/DPC/tree/f75c759e58cc5b2b2a0d9b5227e38536e9a248ad",
+          "focus": "按目录准备 BIRD 或 Spider 数据，分别运行候选生成与选择流程。"
+        },
+        {
+          "title": "BIRD 数据入口",
+          "url": "https://bird-bench.github.io/",
+          "focus": "按作者脚本准备开发集和数据库，将候选 SQL 关联到对应题目。"
+        }
+      ],
+      "added_on": "2026-12-18",
+      "last_verified": "2026-12-18"
+    },
+    {
+      "id": "iclr-2026-bird-interact",
+      "date": "2025-10-06",
+      "date_basis": "published",
+      "title": "BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation via Lens of Dynamic Interactions",
+      "organization": "Nan Huo et al. / ICLR 2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "text-to-sql",
+        "benchmark",
+        "execution",
+        "evaluation",
+        "recovery"
+      ],
+      "summary": "通过用户模拟器、知识库和数据库构造多轮任务，对照规定交互路径的 c-Interact 与由 Agent 自行选择交互动作的 a-Interact，覆盖澄清、追问与执行错误恢复。",
+      "use_case": "固定工具和预算，比较策略何时请求澄清或继续探查，并检查最终可执行测试是否通过。",
+      "caveat": "作者仓库公开代码与部分题集。完整评分所需的参考答案及测试用例按作者说明申请。运行涉及数据库修改时，应使用隔离的测试库。题集数量与版本以论文和代码说明为准。",
+      "date_evidence": "arXiv v1 的提交日为 2025-10-06，正式论文见 ICLR 2026 论文集。",
+      "evidence_url": "https://arxiv.org/abs/2510.05318",
+      "reading_path": [
+        {
+          "title": "ICLR 论文集",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html",
+          "focus": "核对两种交互设置与任务完成判定。"
+        },
+        {
+          "title": "作者代码与任务说明（固定提交）",
+          "url": "https://github.com/bird-bench/BIRD-Interact/tree/a0c1eedf9ed47e735687308311ea3d6cd2f32514",
+          "focus": "核对 Docker 环境、题集和评分所需金标数据的获取条件。"
+        },
+        {
+          "title": "作者公布的 Full 任务",
+          "url": "https://huggingface.co/datasets/birdsql/bird-interact-full",
+          "focus": "查看公开题目和库标识，核对金标 SQL 及测试用例的获取说明。"
+        }
+      ],
+      "added_on": "2026-12-18",
+      "last_verified": "2026-12-18"
+    },
+    {
+      "id": "fdabench2-data-agent-learning",
+      "date": "2026-12-10",
+      "date_basis": "published",
+      "title": "From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents",
+      "organization": "Ziting Wang et al. / FDABench2",
+      "url": "https://arxiv.org/abs/2612.16865",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "benchmark",
+        "memory",
+        "evaluation",
+        "data-engineering"
+      ],
+      "summary": "FDABench2 让 Agent 在同一数据空间接续处理一组任务，观察既有经验对过程复用、空间理解和数据变更后适应的影响。论文同时报告准确率、调用次数和成本。",
+      "use_case": "比较无经验运行和使用相关经验运行，检验从历史任务留下的上下文或程序能否带来正迁移。",
+      "caveat": "收录日期取预印本首次提交。作者提供任务、协议、评估代码及数据空间下载入口，运行条件按选用的 Agent、模型和数据空间确定。",
+      "date_evidence": "arXiv v1 标注 2026-12-10 14:50:23 UTC。",
+      "evidence_url": "https://arxiv.org/abs/2612.16865",
+      "reading_path": [
+        {
+          "title": "预印本",
+          "url": "https://arxiv.org/abs/2612.16865",
+          "focus": "看控制组如何区分相关经验、无关经验与在题目中直接提供知识。"
+        },
+        {
+          "title": "评测代码与运行说明",
+          "url": "https://github.com/fdabench/FDABench2",
+          "focus": "从任务序列、协议和环境配置入手，核对 Lite 与 Full 的覆盖范围。"
+        },
+        {
+          "title": "作者公布的数据空间",
+          "url": "https://huggingface.co/datasets/DataInternSubmission/DataIntern-DataSpaces",
+          "focus": "核对各空间的数据文件和下载范围。"
+        }
+      ],
+      "added_on": "2026-12-18",
+      "last_verified": "2026-12-18"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-12-18-agent-execution-eval",
+      "title": "Data Agent 执行与评测实战",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-12-18",
+      "window_start": "2025-10-06",
+      "previous_as_of": "2026-12-01",
+      "base_commit": "1914b4925d7b0f4257975f85b91dcf10531d766d",
+      "previous_total": 362,
+      "added_total": 5,
+      "updated_total": 0,
+      "added_ids": [
+        "nvidia-kddcup-data-analytics-harness",
+        "google-adk-stateful-data-science-agent",
+        "acl-2026-dpc",
+        "iclr-2026-bird-interact",
+        "fdabench2-data-agent-learning"
+      ],
+      "updated_ids": [],
+      "review_note": "补录执行与观测、候选 SQL 校验、交互恢复和经验复用的 5 条一手资料。以原始日期收录旧资料与 12 月的新预印本。独立虚构的图书借阅样例已通过 SQLite 实跑。"
+    },
     {
       "id": "2026-12-01-contests-and-datafun",
       "title": "Data Agent 竞赛与 DataFunTalk 分享",

@@ -4,6 +4,14 @@
 
 按批次查看新增资料、条目修订和核验说明。每个资料批次都有固定的网页版链接。条目沿用原始发布、会议场次或版本日期，站点改版也在这里留档。
 
+## Data Agent 执行与评测实战
+
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-18-agent-execution-eval#library) · [专题导读](AGENT_PRACTICE.md)
+
+- **2026-12-18 专题补录**。新增 5 条，资料总数从 **362 条增至 367 条**。DPC、BIRD-INTERACT、NVIDIA 参赛复盘和 Google Codelab 保留来源日期，FDABench2 按 12 月 10 日的预印本日期收录。
+- 工程资料覆盖工具执行和运行轨迹，论文覆盖候选 SQL 验证、动态交互恢复与经验复用。作者代码、数据访问和运行条件见各条目。
+- 新增虚构图书借阅的 SQLite 样例，实跑了初始数据和新增标签两组查询。大模型和 Agent 策略对照提供实验设计及阅读资料。 [样例 SQL](examples/join-cardinality.sql)
+
 ## Data Agent 竞赛与 DataFunTalk 分享
 
 [查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-01-contests-and-datafun#library)

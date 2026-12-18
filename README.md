@@ -6,9 +6,9 @@
 
 A curated guide to Data Agent architectures, implementations, research, competitions, and talks, with Chinese reading notes and links to original sources.
 
-**362 条资料** · `88` 架构与实践 · `40` 公开实现 · `45` 分享与议程 · `125` 研究 · `35` 持续文档 · `29` 评测
+**367 条资料** · `89` 架构与实践 · `40` 公开实现 · `45` 分享与议程 · `128` 研究 · `36` 持续文档 · `29` 评测
 
-**资料截止：2026-12-01（Asia/Shanghai）** · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
+**资料截止：2026-12-18（Asia/Shanghai）** · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
 
 ![Data Agent 系统参考图。身份、权限、预算和审计贯穿上下文检索、工具执行与结果验证。运行记录经评测与人工审核后用于改进。](data-agent-system-map-v2.png)
 
@@ -25,6 +25,7 @@ A curated guide to Data Agent architectures, implementations, research, competit
 | 选择实现并跑通样例 | [项目指南](PROJECT_GUIDE.md#按任务选择起点) · [实现选型快表](#选型快表) |
 | 找讲义、实录与工程案例 | [公开分享](TALKS.md) · [DataFunTalk](TALKS.md#datafuntalk-讲义与图文实录) · [国内案例](#国内工程案例与项目文档) · [海外案例](#海外工程案例与项目文档) |
 | 找论文、数据和复现入口 | [论文目录](PAPERS.md) · [本仓实跑记录](#论文筛选与本仓实跑) · [评测基准](#benchmark-选择指南) |
+| 验证 Agent 的执行和修复 | [执行与评测实战](AGENT_PRACTICE.md) · [SQLite 样例](examples/join-cardinality.sql) |
 | 看竞赛、数据与获奖方案 | [KDD Cup 与阿里云天池](#竞赛与赛后方案) |
 | 回查收录批次 | [更新记录与网页版批次链接](UPDATES.md) |
 
@@ -198,6 +199,10 @@ Trace → Evals → 回归 → 反馈/记忆
 
 三个样例的运行记录列出固定版本、命令、实际输出与测试范围。 [PrepBench 评测输入](reproductions/prepbench.md) · [AutoDDG 本地描述生成](reproductions/autoddg.md) · [QuWARTS 文档抽取与查询](reproductions/quwarts.md) · [网页版样例筛选](https://pyramiding.github.io/awesome-data-agents/?type=research&verification=sample-run#library)
 
+### 执行与评测实战
+
+用虚构的图书借阅数据复现关联重复计数，练习工具执行、结果对账与失败恢复。专题给出固定模型和预算的策略对照方法，并收录工程复盘、官方实操与评测论文。 [专题导读](AGENT_PRACTICE.md) · [网页版资料批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-18-agent-execution-eval#library)
+
 ### 竞赛与赛后方案
 
 - **KDD Cup 2026** 在多模态工作区考查检索、执行与结构化结果。先核对赛规和最终榜单，再读 8 支队伍的原始讲义。 [赛规](https://dataagent.top/rules) · [最终榜单](https://dataagent.top/leaderboard) · [讲义与回放](https://dataagent.top/presentations)
@@ -216,7 +221,7 @@ Trace → Evals → 回归 → 反馈/记忆
 
 ## 增量更新
 
-每批新增、修订和材料复核均可从固定的网页版链接回查。 [完整更新记录](UPDATES.md) · [最近一批 · 竞赛与 DataFunTalk](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-01-contests-and-datafun#library)
+每批新增、修订和材料复核均可从固定的网页版链接回查。 [完整更新记录](UPDATES.md) · [最近一批 · 执行与评测](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-18-agent-execution-eval#library)
 
 <a name="11-月工程落地与开源实现补录"></a>
 <a name="2026-11-30可跟做的工程分享与开源实现"></a>

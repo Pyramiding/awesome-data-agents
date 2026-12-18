@@ -2,10 +2,10 @@
 
 ## Snapshot
 
-- Snapshot date: **2026-12-01 (Asia/Shanghai)**
+- Snapshot date: **2026-12-18 (Asia/Shanghai)**
 - Latest targeted evidence review: **2026-11-30**, MotherDuck playback entry and SLayer pinned license and package metadata
 - Latest incremental review: **2026-11-25–2026-11-30**, covering hands-on engineering write-ups, talk materials, and implementation releases. Earlier additions retain their original dates. The review revisits the prior cutoff day to cover publications with day-level dates.
-- Latest thematic enrichment: **2026-12-01**, reviewing public contest rules, dataset access, official slide archives, and DataFunTalk materials. Earlier materials retain their original dates.
+- Latest thematic enrichment: **2026-12-18**, adding selected resources on execution, verification, recovery, and evaluation. The batch includes a December preprint and older sources at their original dates.
 - Latest paper artifact review: **2026-11-30**, checking SIGMOD and VLDB proceedings, publication dates, author code, public data, and the scope of documented reproduction.
 - Latest targeted addition: **2026-11-22**, the ISC data-agent general-requirements consultation draft only; original notice date and snapshot cutoff retained, not a full-catalog recheck
 - Scope: Data Agents for analytics, data science, data engineering, data management, and data governance
@@ -67,7 +67,7 @@ The headline total counts resource records, not companies, websites, or unique p
 - [UPDATES.md](UPDATES.md) records each review window, genuinely added records, material changes to existing records, and unresolved material-access checks. A refresh is a curated search, not a claim of exhaustive coverage.
 - The latest review uses original publication dates, dated release notes, or specific material documentation updates after the previous cutoff. Search-engine crawl dates, newly discovered old pages, cosmetic edits, and ordinary repository pushes are not treated as new releases.
 - A new version of an existing implementation updates the same resource ID and does not increase the project count. Release notes and the previous snapshot preserve the historical context.
-- A thematic enrichment can backfill relevant materials from earlier dates, including the latest published editions of reviewed conferences. Such history entries use `kind: thematic-enrichment`, preserve the original dates and unchanged cutoff, and explicitly separate discovery from publication. Documentation enrichment and metadata corrections to existing projects are recorded as updates to their original IDs, not new implementations.
+- A thematic enrichment can backfill relevant materials from earlier dates, including the latest published editions of reviewed conferences. Such history entries use `kind: thematic-enrichment` and distinguish original publication dates from discovery. A backfill can retain the cutoff. When the same review adds publications after the prior cutoff, the new snapshot date records the scope of that review. Documentation enrichment and metadata corrections to existing projects are recorded as updates to their original IDs, not new implementations.
 - A targeted evidence refresh uses `kind: evidence-refresh` and names the reviewed IDs. It can advance the collection cutoff without changing the total; this is not a claim that all earlier entries or their supporting links were rechecked. The website’s latest-added filter uses the most recent nonempty addition batch.
 - Optional `added_on`, `last_verified`, `related_materials`, and `material_review` fields preserve discovery and access-check history separately from the source's `date`. The top-level `refresh_history` records added, materially updated, and corrected IDs separately; agenda reviews are listed only when performed in that review.
 - Each history entry has a unique, permanent `id` and a short display `title`. The batch link `?batch=<id>#library` resolves that entry's original membership and shows current catalog details. Keep the ID when editing the display title.

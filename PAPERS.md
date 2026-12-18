@@ -2,7 +2,7 @@
 
 <!-- 由 resources.json 生成。更新资料后运行 npm run papers:generate。 -->
 
-收录 **125 条研究资料**，资料截止 2026-12-01（Asia/Shanghai）。按会议和专题查找论文、预印本、演示与报告。各条目沿用原始来源和日期。
+收录 **128 条研究资料**，资料截止 2026-12-18（Asia/Shanghai）。按会议和专题查找论文、预印本、演示与报告。各条目沿用原始来源和日期。
 
 [仓库导读](README.md) · [网页版筛选论文](https://pyramiding.github.io/awesome-data-agents/?type=research#library) · [更新记录](UPDATES.md)
 
@@ -201,6 +201,7 @@
 
 | 会议或来源 | 论文与研究材料 | 工程阅读重点 | 代码、数据与复现条件 |
 |---|---|---|---|
+| Ziting Wang et al. / FDABench2<br>发布 2026-12-10 | [From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents](https://arxiv.org/abs/2612.16865) | 比较无经验运行和使用相关经验运行，检验从历史任务留下的上下文或程序能否带来正迁移。 | [评测代码与运行说明](https://github.com/fdabench/FDABench2) · [作者公布的数据空间](https://huggingface.co/datasets/DataInternSubmission/DataIntern-DataSpaces)<br>收录日期取预印本首次提交。作者提供任务、协议、评估代码及数据空间下载入口，运行条件按选用的 Agent、模型和数据空间确定。 |
 | Tengju Ru et al.<br>发布 2026-11-03 | [VidUEU-Agent: A Data-Curation Agent for Multimodal Understanding, Editing, and Unified Tasks](https://arxiv.org/abs/2611.04418) | 将原始视频依次做全局感知与低质量镜头过滤、关键帧/多模态信号挖掘、元数据构建和指令样本路由；再依据下游训练反馈调整数据分布。适合研究数据整理 Agent 的生产—测量—再整理闭环。 | 这是多模态训练数据整理预印本，不是企业 BI/问数框架。VidUEU-100K 规模与训练收益属于论文自述；本轮仅收录论文，未另行宣称代码或数据集的开放许可已核验。 |
 | NeurIPS 2026 · Evaluations &amp; Datasets · Poster<br>发布 2026-10-27 | [M4Bench: Evaluating Procedural Specification for Clinical EHR Derivation Agents](https://arxiv.org/abs/2610.37459) | 用 MIMIC-IV/eICU 的二十八个数据派生任务检验 Agent 能否遵守编码、时间窗、缺失值规则与输出粒度；以操作规格、Skills、原始参考 SQL 和模式变体作对照，区分知识完整性与交付形式的影响。 | [作者固定版复现说明](https://github.com/hannesill/m4/blob/m4bench-neurips2026-camera-ready/benchmark/REPRODUCIBILITY.md) · [公开脱敏运行证据](https://huggingface.co/datasets/hannesill/m4bench-evidence) · [NeurIPS 官方海报](https://neurips.cc/virtual/2026/poster/139625) · [OpenReview 论文与评审记录](https://openreview.net/forum?id=EgGGRnoyTG) · [技术材料](https://github.com/hannesill/m4/tree/m4bench-neurips2026-camera-ready/benchmark) · [补充材料 2](https://github.com/hannesill/m4/blob/main/LICENSE)<br>作者公开稿与 NeurIPS 官方海报已核验。部分一致性奖励和严格任务通过率采用不同口径，with-skill 为 25/280 次严格通过，no-skill 为 13/280。基准代码为 MIT。公开脱敏包用于复查评分，复建完整任务数据库和参考输出仍需 PhysioNet 资质及独立数据协议。 |
 | Virginia Tech / University of Southern California / Princeton University<br>发布 2026-10-25 | [CaliMem: Search-Efficient Data Agent via Calibrated Memory](https://arxiv.org/abs/2610.34500) | 在数据整理策略搜索中先预测实验结果，再用预测与实测的偏差修正持久记忆中的结论及适用条件，避免一次失败便否定整类策略；其借鉴点是可检验、带条件的记忆，而不只是累积历史文本。 | [技术材料](https://arxiv.org/html/2610.34500v1)<br>公开预印本；评估覆盖生物数据整理和 LLM 后训练，不是企业问数通用基准。作者称代码已公开，正文指向 anonymous.4open.science 的匿名工件，本次未独立验证其可访问性与许可证，因此不新增为已核验开源项目。性能提升来自论文实验，尚非独立复现。 |
@@ -214,7 +215,9 @@
 | Research paper<br>发布 2026-07-02 | [AgenticDataBench: A Comprehensive Benchmark for Data Agents](https://arxiv.org/abs/2607.01647) | 15 个垂直领域、真实 B2B 金融科技用例与 skill-level 评测。 | — |
 | ACL 2026<br>发布 2026-07 | [UniDataBench: Evaluating Data Analytics Agents Across Structured and Unstructured Data](https://aclanthology.org/2026.acl-long.1556/) | ACL 2026；结构化、半结构化和非结构化多源数据分析，并提出 ReActInsight。 | — |
 | ACL Findings 2026<br>发布 2026-07 | [DataSage: Multi-agent Collaboration for Insight Discovery](https://aclanthology.org/2026.findings-acl.309/) | ACL Findings 2026；外部知识检索、多角色辩论和多路径推理的洞察发现框架。 | — |
+| Boyan Li et al. / ACL 2026<br>发布 2026-07 | [DPC: Training-Free Text-to-SQL Candidate Selection via Dual-Paradigm Consistency](https://aclanthology.org/2026.acl-long.313/) | 固定候选集合，对照候选上限与最终首选正确率，测试带反例数据的验证能否改善重排。 | [作者代码与复现说明（固定提交）](https://github.com/HKUSTDial/DPC/tree/f75c759e58cc5b2b2a0d9b5227e38536e9a248ad) · [BIRD 数据入口](https://bird-bench.github.io/)<br>公开实验数据 · 需配置模型 API · 已核对材料<br>作者提供候选生成、选择与评测脚本。运行需配置兼容模型 API，并按说明准备 BIRD 或 Spider 数据。 |
 | Research paper<br>发布 2026-06-07 | [Data Agents Under Attack: A Systematic Study of Security Vulnerabilities](https://arxiv.org/abs/2606.08661) | 面向 Data Agent 的威胁分类，覆盖三类攻击目标、七类战术和十四类技术。 | — |
 | UC Berkeley EPIC 等 · EMNLP 2026 主会<br>发布 2026-03-21 | [Can AI Agents Answer Your Data Questions? A Benchmark for Data Agents](https://arxiv.org/abs/2603.20576) | 面向真实企业异构数据库任务的 DAB benchmark；建议同时查看最新版论文与榜单。 | [EMNLP 2026 主会正式论文（2026-10）](https://aclanthology.org/2026.emnlp-main.1872/) |
 | SIGMOD 2026 Tutorial<br>发布 2026-02-04 | [Data Agents: Levels, State of the Art, and Open Problems](https://arxiv.org/abs/2602.04261) | 从 L0 到 L5 的自治分级，是建立共同语言的最佳入口之一。 | — |
 | DataCross 作者团队 · EMNLP 2026 Findings<br>发布 2026-01-29 | [DataCross: A Unified Benchmark and Agent Framework for Cross-Modal Heterogeneous Data Analysis](https://arxiv.org/abs/2601.21403) | 跨模态异构数据分析 benchmark 与多数据源专家 Agent，覆盖结构化数据、扫描报告和图像。 | [EMNLP 2026 Findings 正式论文（2026-10）](https://aclanthology.org/2026.findings-emnlp.1229/) |
+| Nan Huo et al. / ICLR 2026<br>[发布 2025-10-06](https://arxiv.org/abs/2510.05318) | [BIRD-INTERACT: Re-imagining Text-to-SQL Evaluation via Lens of Dynamic Interactions](https://proceedings.iclr.cc/paper_files/paper/2026/hash/496b549556509bbb9770bf9d335c5800-Abstract-Conference.html) | 固定工具和预算，比较策略何时请求澄清或继续探查，并检查最终可执行测试是否通过。 | [作者代码与任务说明（固定提交）](https://github.com/bird-bench/BIRD-Interact/tree/a0c1eedf9ed47e735687308311ea3d6cd2f32514) · [作者公布的 Full 任务](https://huggingface.co/datasets/birdsql/bird-interact-full)<br>作者仓库公开代码与部分题集。完整评分所需的参考答案及测试用例按作者说明申请。运行涉及数据库修改时，应使用隔离的测试库。题集数量与版本以论文和代码说明为准。 |
