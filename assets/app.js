@@ -3,7 +3,7 @@ import { SECTIONS, TOPICS, STATUSES, DATE_LABELS, TAG_LABELS, DEFAULT_STATE,
   safeUrl, readState, stateSearch, displayDate, prepareResources, selectResources, sectionCounts,
   topicCounts, highlightSegments, readingContext, recentHistory, relatedResources,
   BATCH_CHANGE_LABELS, prepareBatches
-} from './catalog.js?v=7';
+} from './catalog.js?v=8';
 
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
@@ -153,6 +153,14 @@ function makeCategories() {
     $('topics').append(button);
     const option = element('option', '', topic.label); option.value = topic.id; $('mobile-topic').append(option);
   }
+  const learning = TOPICS.find(t => t.id === 'learning');
+  for (const tag of ['', ...learning.tags]) {
+    const button = element('button', '', tag ? TAG_LABELS[tag] : '全部机制');
+    button.type = 'button';
+    button.dataset.mechanism = tag;
+    button.addEventListener('click', () => change({ tag }, { push: true }));
+    $('learning-tags').append(button);
+  }
   for (const [id, status] of Object.entries(STATUSES)) {
     const option = element('option', '', status.label); option.value = id;
     $('status').append(option);
@@ -213,6 +221,10 @@ function syncBatchControls(batch) {
 
 function syncControls(batch) {
   syncBatchControls(batch);
+  $('learning-guide').hidden = state.topic !== 'learning';
+  for (const button of $('learning-tags').children) {
+    button.setAttribute('aria-pressed', String(button.dataset.mechanism === state.tag));
+  }
   if (!isComposing && $('search').value !== state.q) $('search').value = state.q;
   $('language').value = state.lang; $('status').value = state.status; $('sort').value = state.sort;
   for (const id of ['tag-filter', 'mobile-tag']) {

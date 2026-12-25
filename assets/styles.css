@@ -613,6 +613,24 @@ dialog::backdrop { background: #020713bb; backdrop-filter: blur(7px); }
 .collection-tabs button > span, .collection-tabs #latest-count { padding: 1px 4px; border-radius: 3px; background: var(--soft); color: var(--muted); font: 9px/1.4 var(--mono); }
 .catalog-shortcuts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 6px; }
 .catalog-shortcuts a { min-block-size: 24px; font-size: 12px; }
+.learning-guide {
+  margin: 8px 0 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px;
+  background: linear-gradient(110deg, var(--accent-soft), var(--panel) 74%);
+}
+.learning-links, #learning-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+.learning-links h3 { margin: 0 auto 0 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.learning-links a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 12px; }
+.learning-links a:hover { text-decoration: underline; }
+#learning-tags { gap: 6px; margin-top: 12px; }
+#learning-tags button { min-height: 34px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--panel); color: var(--text); font-size: 12px; }
+#learning-tags button:hover { border-color: var(--accent); }
+#learning-tags button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-text); }
+@media (max-width: 480px) {
+  .learning-links h3 { flex-basis: 100%; }
+  .learning-links a { min-height: 32px; }
+  #learning-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 6px; }
+  #learning-tags button { min-height: 40px; }
+}
 .batch-controls { display: grid; grid-template-columns: minmax(0, 22rem) auto; justify-content: start; align-items: end; gap: 6px 10px; margin-bottom: 8px; }
 .batch-picker { min-width: 0; display: grid; gap: 4px; }
 .batch-picker label { color: var(--muted); font-size: 11px; }

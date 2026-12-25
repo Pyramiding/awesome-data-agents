@@ -29,6 +29,38 @@ test.beforeEach(async ({ page }) => {
   page.on('pageerror', error => { throw error; });
 });
 
+test('learning guide shares mechanism, type and batch filters', async ({ page }) => {
+  await load(page);
+  const guide = page.locator('#learning-guide');
+  await expect(guide).toBeHidden();
+  await page.getByRole('link', { name: '自我进化、记忆与错误修复' }).click();
+  await expect(guide).toBeVisible();
+  await expect(guide.getByRole('link', { name: '专题导读' })).toHaveAttribute('href', /AGENT_LEARNING\.md$/);
+  await expect(guide.getByRole('link', { name: /复算/ })).toHaveAttribute('href', /reproductions\/memory-transfer\.md$/);
+  const batch = data.refresh_history.find(entry => entry.id === '2026-12-25-memory-and-repair');
+  const ids = new Set([...batch.added_ids, ...batch.updated_ids]);
+  const papers = data.resources.filter(item => ids.has(item.id) && item.section === 'research');
+  await load(page, '?batch=' + batch.id + '&type=research&topic=learning#library');
+  const mechanism = tag => guide.locator('[data-mechanism="' + tag + '"]');
+  for (const tag of ['self-evolution', 'memory', 'error-repair']) {
+    await mechanism(tag).click();
+    await expect(mechanism(tag)).toHaveAttribute('aria-pressed', 'true');
+    const params = new URL(page.url()).searchParams;
+    expect([params.get('batch'), params.get('type'), params.get('tag')]).toEqual([batch.id, 'research', tag]);
+    await expect(page.locator('#results-heading strong')).toHaveText(String(papers.filter(r => r.tags.includes(tag)).length));
+  }
+  await page.goBack();
+  await expect(mechanism('memory')).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(mechanism('memory')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#tag-filter')).toHaveValue('memory');
+  await expect(page.locator('#mobile-tag')).toHaveValue('memory');
+  await mechanism('').click();
+  await expect(page.locator('#results-heading strong')).toHaveText(String(papers.length));
+  await page.locator('#clear-filters').click();
+  await expect(guide).toBeHidden();
+});
+
 test('paper filters share desktop and mobile state and author and DOI resolve in search', async ({ page }) => {
   await load(page, '?type=research&venue=VLDB&edition=2026&dataset=public&runtime=local');
   const result = id => page.locator('.resource-card[data-id="' + id + '"]');
@@ -82,14 +114,14 @@ test('catalog loads, pagination repeats safely and source links remain usable', 
 
 test('search and crossed filters survive reload, then recover from zero results', async ({ page }) => {
   await load(page);
-  await page.locator('#search').fill('WrenAI');
+  await page.locator('#search').fill('WrenAI Canner');
   await applyFacets(page, { section: 'open-source', lang: 'en', status: 'active-project', sort: 'name' });
   await expect(cards(page)).toHaveCount(1);
   await expect(cards(page).first()).toHaveAttribute('data-id', 'wrenai');
-  await expect(page).toHaveURL(/q=WrenAI.*type=open-source.*lang=en.*status=active-project.*sort=name/);
+  await expect(page).toHaveURL(/q=WrenAI\+Canner.*type=open-source.*lang=en.*status=active-project.*sort=name/);
   await page.reload();
   await expect(cards(page)).toHaveCount(1);
-  await expect(page.locator('#search')).toHaveValue('WrenAI');
+  await expect(page.locator('#search')).toHaveValue('WrenAI Canner');
   await applyFacets(page, { lang: 'zh' });
   await expect(page.locator('.empty-state')).toContainText('还没有匹配的资料');
   await page.locator('.empty-state button').click();
@@ -177,7 +209,8 @@ test('quick view changes and IME composition do not erase an in-flight search', 
   await load(page);
   await page.locator('#search').fill('WrenAI');
   await page.locator('button[data-view="list"]').click();
-  await expect(cards(page)).toHaveCount(1);
+  await expect(cards(page).first()).toHaveAttribute('data-id', 'wrenai');
+  await expect(page.locator('.resource-card[data-id="iceberg-analytics-mem0"]')).toBeVisible();
   await expect(page.locator('#search')).toHaveValue('WrenAI');
   await page.locator('#search').dispatchEvent('compositionstart');
   await page.locator('#search').fill('语义');
@@ -256,7 +289,7 @@ test('blocked browser storage leaves search and session favorites usable', async
     Storage.prototype.setItem = () => { throw new DOMException('Blocked', 'SecurityError'); };
   });
   await load(page, '?q=WrenAI');
-  await expect(cards(page)).toHaveCount(1);
+  await expect(cards(page).first()).toHaveAttribute('data-id', 'wrenai');
   await cards(page).first().locator('.save-button').click();
   await expect(page.locator('#toast')).toContainText('本次浏览仍可使用');
   await page.locator('#saved-view').click();
@@ -312,8 +345,7 @@ test('global command search crosses filters and keeps the original collection on
   await page.keyboard.press('Control+k');
   await expect(page.locator('#command-search')).toBeFocused();
   await page.locator('#command-search').fill('WrenAI');
-  await expect(page.locator('.command-result')).toHaveCount(1);
-  await expect(page.locator('.command-result strong')).toHaveText('WrenAI');
+  await expect(page.locator('.command-result strong').first()).toHaveText('WrenAI');
   await page.locator('#command-search').press('Enter');
   await expect(page.locator('#command-dialog')).not.toBeVisible();
   await expect(page.locator('#detail-title')).toHaveText('WrenAI');
@@ -369,7 +401,7 @@ test('recent browsing, reader size and related resources continue the reading jo
 test('tag facets and the mobile filter sheet preserve their values and fit the screen', async ({ page }) => {
   await load(page, '?q=WrenAI');
   await applyFacets(page, { section: 'open-source', topic: 'context', lang: 'en', status: 'active-project', tag: 'semantic-layer' });
-  await expect(cards(page)).toHaveCount(1);
+  await expect(page.locator('.resource-card[data-id="iceberg-analytics-mem0"]')).toBeVisible();
   await expect(cards(page).first()).toHaveAttribute('data-id', 'wrenai');
   await expect(page).toHaveURL(/tag=semantic-layer/);
   if (await page.locator('#filters-open').isVisible()) {

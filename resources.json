@@ -7478,7 +7478,8 @@
         "skills",
         "context",
         "training",
-        "workflow"
+        "workflow",
+        "self-evolution"
       ],
       "summary": "让 Agent 生成、校验和复用可执行技能，并学习何时压缩长程上下文，减少多阶段分析中的重复尝试和上下文用尽。",
       "use_case": "先选一个 DA-Code 或 ScienceAgentBench 任务复查评测链，再对照技能库开关与上下文配置。",
@@ -8119,7 +8120,8 @@
         "training",
         "execution",
         "verification",
-        "database"
+        "database",
+        "error-repair"
       ],
       "summary": "构造显式的失败查询和重试轨迹，让模型学习利用执行反馈修复 SQL。",
       "use_case": "从 BIRD 开发集评测开始，再检查模式链接、错误样本生成与重试数据的处理步骤。",
@@ -8800,7 +8802,8 @@
         "data-analysis",
         "multi-agent",
         "skills",
-        "workflow"
+        "workflow",
+        "self-evolution"
       ],
       "summary": "支持本地交互式工作簿分析，先让用户查看和调整计划，再并行处理多表并汇总结果。复杂操作可通过记录沉淀为可复用技能。",
       "use_case": "在样例 CSV 或工作簿上观察计划确认、执行自检、多表聚合和技能保存。",
@@ -9462,7 +9465,8 @@
         "schema-linking",
         "execution",
         "training",
-        "verification"
+        "verification",
+        "error-repair"
       ],
       "summary": "通过预计算的表列向量筛选模式，再用已经过执行反馈训练的 SQL 生成器检查并修正查询。",
       "use_case": "用 BIRD 或 Spider 开发集对照检索到的表列与执行结果，分别观察选表失败和修正失败。",
@@ -11859,7 +11863,8 @@
         "benchmark",
         "memory",
         "evaluation",
-        "data-engineering"
+        "data-engineering",
+        "self-evolution"
       ],
       "summary": "FDABench2 让 Agent 在同一数据空间接续处理一组任务，观察既有经验对过程复用、空间理解和数据变更后适应的影响。论文同时报告准确率、调用次数和成本。",
       "use_case": "比较无经验运行和使用相关经验运行，检验从历史任务留下的上下文或程序能否带来正迁移。",
@@ -12023,7 +12028,9 @@
         "memory",
         "retrieval",
         "failure-analysis",
-        "evaluation"
+        "evaluation",
+        "self-evolution",
+        "error-repair"
       ],
       "summary": "Qubot 每晚把人工发起且执行成功的查询去重，按采用情况等信号排序并生成可检索的意图描述。每周再从会话中找反复出现的重试，核对现有目录和技能后提出修改。",
       "date_evidence": "GitHub 工程博客署名文章标注 2026-12-22。",
@@ -12128,7 +12135,8 @@
         "text-to-sql",
         "verification",
         "evaluation",
-        "failure-analysis"
+        "failure-analysis",
+        "error-repair"
       ],
       "date_evidence": "arXiv 提交历史显示 v1 首次提交于 2026-12-23。",
       "evidence_url": "https://arxiv.org/abs/2612.38209",
@@ -12239,9 +12247,802 @@
       "verification_scope": "核对作者提供的编译器、题集和运行说明，未执行模型评测。",
       "added_on": "2026-12-25",
       "last_verified": "2026-12-25"
+    },
+    {
+      "id": "agno-dash-learning-loop",
+      "date": "2026-07-10",
+      "date_basis": "updated",
+      "title": "Dash",
+      "organization": "Agno",
+      "url": "https://github.com/agno-agi/dash",
+      "section": "open-source",
+      "language": "en",
+      "status": "active-project",
+      "tags": [
+        "self-evolution",
+        "memory",
+        "error-repair",
+        "text-to-sql",
+        "regression"
+      ],
+      "summary": "把核验过的查询与运行中学到的错误模式分开存放。另有改进脚本，从失败用例提出文件修改，复测发现原本通过的用例退步时，回滚本轮文件。",
+      "date_evidence": "固定提交于 2026-07-10T10:21:04Z 更新主模型、评测模型与测试预期。",
+      "evidence_url": "https://github.com/agno-agi/dash/commit/6d86fca8e85b17349238389f5fad92d15e8f633f",
+      "component_type": "agent",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/agno-agi/dash/blob/6d86fca8e85b17349238389f5fad92d15e8f633f/LICENSE",
+      "technical_material_url": "https://github.com/agno-agi/dash/blob/6d86fca8e85b17349238389f5fad92d15e8f633f/dash/settings.py",
+      "use_case": "生成示例数据、载入知识，先跑 smoke，再用 improve --rounds 1 --dry-run 查看失败归因与修改提案。用未参与提案的新问题回归。",
+      "caveat": "需要数据库和模型服务。dry-run 仍会执行测试和模型调用。冒烟测试依赖回答中的模式匹配，文件回滚也不等于数据库状态回滚。",
+      "reading_path": [
+        {
+          "title": "部署与生成样例",
+          "url": "https://github.com/agno-agi/dash/blob/6d86fca8e85b17349238389f5fad92d15e8f633f/README.md",
+          "focus": "按启动说明生成样例数据并加载知识。"
+        },
+        {
+          "title": "失败判定",
+          "url": "https://github.com/agno-agi/dash/blob/6d86fca8e85b17349238389f5fad92d15e8f633f/evals/smoke.py",
+          "focus": "检查哪些断言基于字符串或正则表达式。"
+        },
+        {
+          "title": "提案、重测与回滚",
+          "url": "https://github.com/agno-agi/dash/blob/6d86fca8e85b17349238389f5fad92d15e8f633f/evals/improve.py",
+          "focus": "对照允许修改的文件及通过转失败时的回滚逻辑。"
+        },
+        {
+          "title": "作者的系统设计说明",
+          "url": "https://www.agno.com/blog/systems-engineering",
+          "focus": "从类型错误追踪跨任务复用。"
+        }
+      ],
+      "verification_scope": "核对固定版本的学习配置、测试、改进流程与许可证。未启动服务。",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "thornbsj-dataagent-feedback",
+      "date": "2026-08-20",
+      "date_basis": "updated",
+      "title": "DataAgent · 自进化的多智能体数据分析系统",
+      "organization": "thornbsj",
+      "url": "https://github.com/thornbsj/DataAgent",
+      "section": "open-source",
+      "language": "zh",
+      "status": "active-project",
+      "tags": [
+        "self-evolution",
+        "memory",
+        "error-repair",
+        "multi-agent",
+        "evaluation"
+      ],
+      "summary": "任务结束后按评分标注正负经验，同时跟踪提示词修改提案。覆盖后的分数累计到至少五条时，程序比较前后均值，判定提案是否继续生效。",
+      "date_evidence": "项目初始代码提交于 2026-08-20T16:28:55Z，按代码入库日记录。",
+      "evidence_url": "https://github.com/thornbsj/DataAgent/commit/9b5004f0cde6fa5fcdba9862b5fac2f71d9706c8",
+      "component_type": "agent",
+      "license": "MIT",
+      "license_url": "https://github.com/thornbsj/DataAgent/blob/9b5004f0cde6fa5fcdba9862b5fac2f71d9706c8/LICENSE",
+      "technical_material_url": "https://github.com/thornbsj/DataAgent/blob/9b5004f0cde6fa5fcdba9862b5fac2f71d9706c8/src/core/memory/long_term.py",
+      "use_case": "顺着任务后处理追到提示词提案，核对触发提案的低分项与上线后整次评分是否可比。再固定同一批问题和评分维度做配对复测。",
+      "caveat": "项目文档要求高权限容器环境、PostgreSQL、Milvus 和模型服务。建议先读代码。不同题目或维度的均分变化不足以证明泛化收益。",
+      "reading_path": [
+        {
+          "title": "系统组成与依赖",
+          "url": "https://github.com/thornbsj/DataAgent/blob/9b5004f0cde6fa5fcdba9862b5fac2f71d9706c8/README.md",
+          "focus": "区分当题纠错、提案和长期记忆。"
+        },
+        {
+          "title": "任务后处理",
+          "url": "https://github.com/thornbsj/DataAgent/blob/9b5004f0cde6fa5fcdba9862b5fac2f71d9706c8/src/core/post_process.py",
+          "focus": "查看评分如何变成正负标记和后续分数。"
+        },
+        {
+          "title": "优化效果判定",
+          "url": "https://github.com/thornbsj/DataAgent/blob/9b5004f0cde6fa5fcdba9862b5fac2f71d9706c8/src/core/optimization.py",
+          "focus": "定位 evaluate_override_effectiveness 的样本门槛和比较方法。"
+        }
+      ],
+      "verification_scope": "核对固定提交的评估逻辑、记忆模块与 MIT 许可证，未部署。",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "iceberg-analytics-mem0",
+      "date": "2026-10-16",
+      "date_basis": "updated",
+      "title": "Agentic Analytics System",
+      "organization": "Jaehyeon Kim",
+      "url": "https://github.com/jaehyeon-kim/agentic-analytics-system",
+      "section": "open-source",
+      "language": "en",
+      "status": "active-project",
+      "tags": [
+        "memory",
+        "semantic-layer",
+        "mcp",
+        "evaluation",
+        "analytics"
+      ],
+      "summary": "把个人偏好、表结构检索和 SQL 执行放在不同组件中。Strands 编排层按需接入 Mem0 与 Valkey，WrenAI 处理语义查询，Trino 读取 Iceberg 数据。",
+      "date_evidence": "固定提交于 2026-10-16T03:13:20Z 更新样例数据生成器。配套技术文章发表于 7 月 18 日。",
+      "evidence_url": "https://github.com/jaehyeon-kim/agentic-analytics-system/commit/ff416bc41580a78f89df5f013b449168eed07483",
+      "license": "MIT",
+      "license_url": "https://github.com/jaehyeon-kim/agentic-analytics-system/blob/ff416bc41580a78f89df5f013b449168eed07483/LICENSE",
+      "component_type": "reference-implementation",
+      "technical_material_url": "https://github.com/jaehyeon-kim/agentic-analytics-system/blob/ff416bc41580a78f89df5f013b449168eed07483/README.md",
+      "use_case": "在相同数据上分别关闭和开启 --use-memory。第一次交代偏好，换新会话改写问题，记录检索到的定义以及实际计算结果。",
+      "caveat": "需要 Python 3.12、数据服务与模型。固定版本使用同一个示例用户标识。配套评测器由模型评最终文本，用户隔离和记忆命中需要另测。",
+      "reading_path": [
+        {
+          "title": "作者的架构实践",
+          "url": "https://jaehyeon.me/blog/2026-07-18-agentic-analytics-system/",
+          "focus": "查看语义层在模型与数据湖之间承担的职责。"
+        },
+        {
+          "title": "编排器",
+          "url": "https://github.com/jaehyeon-kim/agentic-analytics-system/blob/ff416bc41580a78f89df5f013b449168eed07483/src/agent/orchestrator.py",
+          "focus": "核对偏好写入、检索与用户标识。"
+        },
+        {
+          "title": "测试题",
+          "url": "https://github.com/jaehyeon-kim/agentic-analytics-system/blob/ff416bc41580a78f89df5f013b449168eed07483/evaluations/golden_test_suite.json",
+          "focus": "挑选正常和不可回答的问题。"
+        },
+        {
+          "title": "评测器",
+          "url": "https://github.com/jaehyeon-kim/agentic-analytics-system/blob/ff416bc41580a78f89df5f013b449168eed07483/evaluations/evaluate_semantics.py",
+          "focus": "检查评审模型能看到哪些证据。"
+        }
+      ],
+      "verification_scope": "核对固定版本的代码、测试题与许可证，未运行集群。",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "google-knowledge-catalog-self-learning",
+      "date": "2026-10-22",
+      "date_basis": "published",
+      "title": "Introducing new self-learning context enrichment in Knowledge Catalog",
+      "organization": "Google Cloud",
+      "url": "https://cloud.google.com/blog/products/data-analytics/knowledge-catalog-self-learning-context-enrichment-for-ai-agents",
+      "section": "architecture",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "self-evolution",
+        "context",
+        "trace",
+        "human-in-the-loop",
+        "regression"
+      ],
+      "summary": "从用户反复改写问题、列名歧义和缺失定义中找线索，向目录提出元数据修订。用独立题集检查候选版本，再决定自动发布或交给负责人复核。",
+      "use_case": "把用于生成修订的题和验收题分开，故意加入一个会破坏旧问题的定义，确认审核或回滚路径。",
+      "caveat": "发布时为预览功能。实操需要云项目、授权和信号源，删除操作要人工审核。",
+      "date_evidence": "Google Cloud 官方博客标注 October 22, 2026。",
+      "reading_path": [
+        {
+          "title": "任务配置",
+          "url": "https://docs.cloud.google.com/knowledge-catalog/docs/create-enrichment-tasks",
+          "focus": "对照 curation set、evaluation set 和自动发布设置。"
+        },
+        {
+          "title": "前置条件",
+          "url": "https://docs.cloud.google.com/knowledge-catalog/docs/configure-enrichment-prerequisites",
+          "focus": "核对数据集格式与权限。"
+        }
+      ],
+      "evidence_url": "https://cloud.google.com/blog/products/data-analytics/knowledge-catalog-self-learning-context-enrichment-for-ai-agents",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "datacope-codex-skill-transfer",
+      "date": "2026-07-10",
+      "date_basis": "published",
+      "title": "Can Skills Improve Codex’s Data Analysis Capabilities?",
+      "organization": "Ningyu Zhang",
+      "url": "https://huggingface.co/blog/Ningyu/skills-improve-codex-data-analysis",
+      "section": "architecture",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "self-evolution",
+        "skills",
+        "error-repair",
+        "evaluation"
+      ],
+      "summary": "用探索轨迹生成可复用技能，在留出任务中比较启用前后的回答。案例覆盖隐含分析约定、目标理解和复杂流程，适合检查技能究竟修正了哪一步。",
+      "use_case": "按失误类型保留一条原始轨迹和一条应用技能后的轨迹，再换数据或问题措辞检查规则能否迁移。",
+      "caveat": "作者发布的社区实验文章，样本有限且只运行一轮。不能据此推断长期线上表现。",
+      "date_evidence": "作者文章标注 Published July 10, 2026。",
+      "reading_path": [
+        {
+          "title": "生成与迭代步骤",
+          "url": "https://github.com/zjunlp/DataMind/blob/a814927159470ad1624602d233f57b7c0be5882e/datacope/general/README.md",
+          "focus": "核对探索、筛选和技能更新的输入输出。"
+        },
+        {
+          "title": "论文",
+          "url": "https://arxiv.org/abs/2606.06416",
+          "focus": "对照论文中验证器的任务假设。"
+        }
+      ],
+      "evidence_url": "https://huggingface.co/blog/Ningyu/skills-improve-codex-data-analysis",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "apex-data-agent-onboarding",
+      "date": "2026-12-21",
+      "date_basis": "published",
+      "title": "Can AI data agents learn your business?",
+      "organization": "Delphina",
+      "url": "https://delphina.ai/blog/can-ai-data-agents-learn-your-business",
+      "section": "evaluation",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "memory",
+        "benchmark",
+        "context",
+        "evaluation",
+        "reproducibility"
+      ],
+      "summary": "Apex 用虚构公司的 100 个问题检验 Agent 学到了多少业务定义。先让系统接触表、文档与查询历史，随后冻结配置，逐题开启新会话。",
+      "date_evidence": "Delphina 团队原文标注 Dec 21, 2026。",
+      "use_case": "按 v1.0.0 说明装入 DuckDB，先执行 gold check 核验参考值，再比较允许和禁止检索历史查询时的表现。",
+      "caveat": "评测题答案、裁判材料和评测仓库须与被测 Agent 隔离。自动评分和模拟答疑依赖模型服务。固定快照不能检验长期口径变化。",
+      "reading_path": [
+        {
+          "title": "固定版运行说明",
+          "url": "https://github.com/delphina-ai/apex-benchmark/blob/7040d39c7ded915e280434babc3467bd146266ff/README.md",
+          "focus": "核对数据加载、参考答案验证和测评隔离。"
+        },
+        {
+          "title": "公开数据",
+          "url": "https://huggingface.co/datasets/delphina-ai/apex-benchmark",
+          "focus": "下载时固定 v1.0.0 和所选引擎。"
+        }
+      ],
+      "evidence_url": "https://delphina.ai/blog/can-ai-data-agents-learn-your-business",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "guandata-personal-memory-controls",
+      "date": "2026-08-27",
+      "date_basis": "updated",
+      "title": "问数智能体",
+      "organization": "观远数据",
+      "url": "https://docs.guandata.com/product/chatbi/query-agent",
+      "section": "living-doc",
+      "language": "zh",
+      "status": "living-doc",
+      "tags": [
+        "memory",
+        "chatbi",
+        "governance",
+        "human-in-the-loop"
+      ],
+      "summary": "个性化记忆章节区分系统挖掘和回答时引用。用户和智能体的设置共同决定能否引用，用户还能逐条删除已保存的内容。",
+      "date_evidence": "官方文档标注更新于 2026-08-27 11:18:54。",
+      "use_case": "先保存一个虚构的偏好，关闭引用后另开对话，再依次恢复引用、删除该条并复测。分别检查存储状态和回答依据。",
+      "caveat": "文档说明关闭引用后仍可能挖掘记忆。体验需要 ChatBI 权限，未见公开模型实现或效果对照。",
+      "evidence_url": "https://docs.guandata.com/product/chatbi/query-agent",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "text-to-sql-memory-crystallization",
+      "date": "2026-08-07",
+      "date_basis": "published",
+      "title": "From Test-Time Scaling to Reusable Memory: Measuring Crystallization in Text-to-SQL",
+      "organization": "Jiaqian Wang et al. / 西安电子科技大学、上海交通大学",
+      "url": "https://arxiv.org/abs/2608.07213",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "memory",
+        "self-evolution",
+        "error-repair",
+        "text-to-sql",
+        "evaluation",
+        "reproducibility"
+      ],
+      "date_evidence": "arXiv 提交历史标注 v1 日期为 2026-08-07。",
+      "evidence_url": "https://arxiv.org/abs/2608.07213",
+      "summary": "将已验证的 SQL 修复经验按数据库保存，分别考查重做原题、同库新题首答，以及允许继续修复后的表现。本仓复算 1,382 对同库新题结果，记忆组比无记忆组多答对 60 次。",
+      "use_case": "区分原题复用和同库新题迁移。按库统计由错转对、由对转错，再检查继续修复后的差异。",
+      "caveat": "用公开标签做统计复算无需模型。重新生成查询要另备 BIRD 数据、权重和推理服务。",
+      "reading_path": [
+        {
+          "title": "本仓复算与分库结果",
+          "url": "https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/memory-transfer.md",
+          "focus": "先看首答、在线修复和逐库结果的不同分母。"
+        },
+        {
+          "title": "作者复算说明",
+          "url": "https://github.com/ai-jiaqian/text-to-sql-memory-crystallization/blob/0dc484c5d1654172a7bbd39785189f3c1b57356a/docs/REPRODUCIBILITY.md",
+          "focus": "区分完整统计和快速检查。"
+        },
+        {
+          "title": "作者统计脚本",
+          "url": "https://github.com/ai-jiaqian/text-to-sql-memory-crystallization/blob/0dc484c5d1654172a7bbd39785189f3c1b57356a/scripts/reproduce_paper.py",
+          "focus": "查看配对与两阶段重采样。"
+        },
+        {
+          "title": "逐题判定",
+          "url": "https://github.com/ai-jiaqian/text-to-sql-memory-crystallization/tree/0dc484c5d1654172a7bbd39785189f3c1b57356a/results/paired",
+          "focus": "按随机种子匹配 none 和 w0 两组。"
+        },
+        {
+          "title": "BIRD 数据与评测",
+          "url": "https://bird-bench.github.io/",
+          "focus": "核对数据版本、开发集与答案可见范围。"
+        }
+      ],
+      "verification_scope": "运行作者完整离线统计脚本并独立按库复算。未执行模型推理、数据库查询或重新判定答案。",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "realm-2026-merit-feedback-repair",
+      "date": "2026-10",
+      "date_basis": "published",
+      "title": "Causal Episodic Memory for Feedback-Driven Agent Repair",
+      "organization": "REALM 2026 · MERIT",
+      "url": "https://aclanthology.org/2026.realm-1.70/",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "error-repair",
+        "memory",
+        "text-to-sql",
+        "retrieval",
+        "evaluation"
+      ],
+      "date_evidence": "ACL Anthology 记录 REALM 工作坊论文集出版于 2026 年 10 月。",
+      "evidence_url": "https://aclanthology.org/2026.realm-1.70/",
+      "summary": "MERIT 从已经结束的任务里记录通过验证的修正和尝试失败的方向。按错误类型检索经验，排除当前任务和未来记录，观察题目顺序如何影响修复。",
+      "use_case": "固定初始预测和七次修复预算，切换无记忆、动态检索和按错误类型检索，再换三种题序。",
+      "paper": {
+        "venue": "REALM",
+        "edition": "2026",
+        "track": "Workshop · Proceedings",
+        "authors": [
+          "Khang Nhat Hoang Vo",
+          "Tam Minh",
+          "Anh Trac Duc Dinh",
+          "Thuyen Vinh Ha Bui",
+          "Tho Quan"
+        ],
+        "doi": "10.18653/2026.realm-1.70",
+        "dataset": "public",
+        "runtime": "local",
+        "verification": "materials"
+      },
+      "caveat": "默认评估器能确认结果是否正确。只有数据库报错可用时需另测。需 CUDA、模型、向量检索和基准数据，代码复用许可需另核。",
+      "reading_path": [
+        {
+          "title": "作者运行流程",
+          "url": "https://github.com/nhatkhangcs/merit/tree/842858f9ed479e99bcd1bec0bff41cb98011d402",
+          "focus": "区分标准答案反馈和仅数据库反馈。"
+        },
+        {
+          "title": "写入正负经验",
+          "url": "https://github.com/nhatkhangcs/merit/blob/842858f9ed479e99bcd1bec0bff41cb98011d402/merit/runner.py#L715-L771",
+          "focus": "检查何时允许把一次尝试写入经验库。"
+        },
+        {
+          "title": "检索与隔离",
+          "url": "https://github.com/nhatkhangcs/merit/blob/842858f9ed479e99bcd1bec0bff41cb98011d402/merit/retrieval.py#L718-L752",
+          "focus": "核对任务时间和数据库作用域。"
+        },
+        {
+          "title": "Spider",
+          "url": "https://github.com/taoyds/spider",
+          "focus": "获取数据并核对官方评测依赖。"
+        },
+        {
+          "title": "BIRD 数据与评测",
+          "url": "https://bird-bench.github.io/",
+          "focus": "核对数据版本、开发集与答案可见范围。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "emnlp-2026-evosql",
+      "date": "2026-10",
+      "date_basis": "published",
+      "title": "EvoSQL: Memory-Augmented Critic-Generator Co-Evolution for Text-to-SQL",
+      "organization": "EMNLP 2026 · Findings",
+      "url": "https://aclanthology.org/2026.findings-emnlp.717/",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "self-evolution",
+        "memory",
+        "error-repair",
+        "text-to-sql",
+        "evaluation"
+      ],
+      "date_evidence": "ACL Anthology 的 Findings of EMNLP 2026 论文集标注 2026 年 10 月。",
+      "evidence_url": "https://aclanthology.org/2026.findings-emnlp.717/",
+      "summary": "生成器和评审器对同一问题反复提出并检查 SQL。每轮结合执行信号与模型评价，保留有用候选供下一轮参考。",
+      "use_case": "固定题集和生成预算，对照只做自我修订与引入评审器，单列候选排序的贡献。",
+      "paper": {
+        "venue": "EMNLP",
+        "edition": "2026",
+        "track": "Findings",
+        "authors": [
+          "Jiawei Zhou",
+          "Jianwei Wang",
+          "Chenyu Zhou",
+          "Chaojian Shi",
+          "Ming Dong",
+          "Kai Wang"
+        ],
+        "doi": "10.18653/2026.findings-emnlp.717",
+        "dataset": "public",
+        "runtime": "local",
+        "verification": "materials"
+      },
+      "caveat": "候选记忆在同一问题的多轮推理中使用。运行说明依赖 Python 3.10、GPU、vLLM 和本地权重，额外微调需单列。",
+      "reading_path": [
+        {
+          "title": "作者运行说明",
+          "url": "https://github.com/valleysprings/EvoSQL/tree/a6d4f4fe4f4787bfa2dd1b99e64a769a87995326",
+          "focus": "先用 --limit 20 验证流程和输入。"
+        },
+        {
+          "title": "生成器自我修订",
+          "url": "https://github.com/valleysprings/EvoSQL/blob/a6d4f4fe4f4787bfa2dd1b99e64a769a87995326/src/variants/self_evolve.py",
+          "focus": "查看历史候选如何进入下一轮。"
+        },
+        {
+          "title": "生成与评审协作",
+          "url": "https://github.com/valleysprings/EvoSQL/blob/a6d4f4fe4f4787bfa2dd1b99e64a769a87995326/src/variants/co_evolve.py",
+          "focus": "核对反馈、重排与停止条件。"
+        },
+        {
+          "title": "BIRD 数据与评测",
+          "url": "https://bird-bench.github.io/",
+          "focus": "核对数据版本、开发集与答案可见范围。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "datacope-unsupervised-skill-discovery",
+      "date": "2026-06-04",
+      "date_basis": "published",
+      "title": "Unsupervised Skill Discovery for Agentic Data Analysis",
+      "organization": "Zhisong Qiu et al. / DataCOPE",
+      "url": "https://arxiv.org/abs/2606.06416",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "self-evolution",
+        "skills",
+        "data-science",
+        "evaluation",
+        "trace"
+      ],
+      "date_evidence": "arXiv 提交历史标注 v1 日期为 2026-06-04。",
+      "evidence_url": "https://arxiv.org/abs/2606.06416",
+      "summary": "DataCOPE 从未标注任务的多条探索轨迹中提炼可复用技能。报告任务按检查项覆盖度筛选，推理任务按答案一致性筛选，再将选中的经验写入技能文件。",
+      "use_case": "把探索题和留出题分开，比较不加载技能、加载初版技能和加载迭代版技能三种设置。",
+      "caveat": "答案一致时仍可能共同出错。需要模型访问，按所选执行器另配 Docker 或 DSGym 服务。",
+      "reading_path": [
+        {
+          "title": "论文任务与复现依赖",
+          "url": "https://github.com/zjunlp/DataMind/tree/a814927159470ad1624602d233f57b7c0be5882e/datacope",
+          "focus": "区分报告类和推理类任务。"
+        },
+        {
+          "title": "通用技能生成流程",
+          "url": "https://github.com/zjunlp/DataMind/blob/a814927159470ad1624602d233f57b7c0be5882e/datacope/general/README.md",
+          "focus": "追踪求解、筛选、技能更新与断点续跑。"
+        },
+        {
+          "title": "DABstep 数据集",
+          "url": "https://huggingface.co/datasets/adyen/DABstep",
+          "focus": "核对推理任务和数据文件。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "mlevolve-search-memory",
+      "date": "2026-06-04",
+      "date_basis": "published",
+      "title": "MLEvolve: A Self-Evolving Framework for Automated Machine Learning Algorithm Discovery",
+      "organization": "Shangheng Du et al. / MLEvolve",
+      "url": "https://arxiv.org/abs/2606.06473",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "self-evolution",
+        "memory",
+        "data-science",
+        "planning",
+        "evaluation"
+      ],
+      "date_evidence": "arXiv v1 提交于 2026-06-04，v2 修订于 2026-10-22。",
+      "evidence_url": "https://arxiv.org/abs/2606.06473",
+      "summary": "在机器学习实验搜索图中保存候选计划、代码、分数和失败标记。规划器结合关键词和向量检索，决定下一次实验应该复用或避开哪些做法。",
+      "use_case": "固定搜索预算，交叉开关冷启动先验和当前搜索中的经验检索，比较有效提交率与验证分数。",
+      "caveat": "需准备竞赛数据和推理端点，启用记忆还要嵌入模型。任务内的搜索历史不能直接证明跨任务迁移。",
+      "reading_path": [
+        {
+          "title": "作者启动说明",
+          "url": "https://github.com/InternScience/MLEvolve/tree/652b3896d340120c6029d8c4dbe9eb56208f8da6",
+          "focus": "查看单题运行与所需服务。"
+        },
+        {
+          "title": "记忆与冷启动配置",
+          "url": "https://github.com/InternScience/MLEvolve/blob/652b3896d340120c6029d8c4dbe9eb56208f8da6/config/config.yaml",
+          "focus": "分别设置 agent.use_global_memory 和 coldstart.use_coldstart。"
+        },
+        {
+          "title": "MLE-bench 数据准备",
+          "url": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md",
+          "focus": "按所选竞赛核对数据访问条件、下载目录和评分脚本。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "autoresearch-debug-consultant",
+      "date": "2026-08-11",
+      "date_basis": "published",
+      "title": "Recovering Wasted Compute in Autoresearch Agents",
+      "organization": "Au Kwok Chun et al.",
+      "url": "https://arxiv.org/abs/2608.10424",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "error-repair",
+        "memory",
+        "self-evolution",
+        "data-science",
+        "cost-control"
+      ],
+      "date_evidence": "arXiv v1 提交于 2026-08-11，v2 修订于 2026-10-26。",
+      "evidence_url": "https://arxiv.org/abs/2608.10424",
+      "summary": "在表格数据建模任务中，搜索分支崩溃后将错误提炼成约束，再提供给后续分支。通过仅记录和实际注入两种设置，检验重复失败是否减少。",
+      "use_case": "在 AIDE 上比较关闭、只记录、记录并注入三种配置。统计同类崩溃、有效实验数和总耗时。",
+      "caveat": "需要 Docker、模型 API 和竞赛数据。八步冒烟配置适合检查流程，完整对照另需固定时限。ML-Master 目录没有同等的全部对照配置。",
+      "reading_path": [
+        {
+          "title": "调试模块与对照配置",
+          "url": "https://github.com/tingtang2/autoresearch-compute-recovery/blob/f9eab61e1fd70b7eaf228f1624b45af2378048e5/debug_consultant/README.md",
+          "focus": "从 AIDE 的 dev-on 和 dev-off 启动说明入手。"
+        },
+        {
+          "title": "竞赛清单",
+          "url": "https://github.com/tingtang2/autoresearch-compute-recovery/blob/f9eab61e1fd70b7eaf228f1624b45af2378048e5/debug_consultant/competitions_9.txt",
+          "focus": "核对实验任务范围。"
+        },
+        {
+          "title": "MLE-bench 数据准备",
+          "url": "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md",
+          "focus": "按所选竞赛核对数据访问条件、下载目录和评分脚本。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "vldb-2026-safeql",
+      "date": "2026-08-10",
+      "title": "SafeQL: Search-based Refinement for Safe and Efficient LLM-based Text-to-SQL",
+      "organization": "PVLDB 19(9) · VLDB 2026",
+      "url": "https://www.vldb.org/pvldb/vol19/p2210-lee.pdf",
+      "tags": [
+        "error-repair",
+        "text-to-sql",
+        "execution",
+        "postgresql"
+      ],
+      "summary": "数据库发现列名等错误后，保留原查询结构，在受限空间内搜索替换项。可与把报错交还给模型重新生成整段 SQL 的做法对照。",
+      "use_case": "按三行示例复现错误列名，再加入两个拼写相近的候选，检查修正字段是否仍符合问题。",
+      "date_evidence": "日期取 arXiv v1 的 2026-08-10。正式论文载于 PVLDB 19(9)，页码 2210–2223。",
+      "evidence_url": "https://arxiv.org/abs/2608.09260",
+      "paper": {
+        "venue": "VLDB",
+        "edition": "2026",
+        "track": "PVLDB 19(9)",
+        "authors": [
+          "Geonho Lee",
+          "Min-Soo Kim"
+        ],
+        "doi": "10.14778/3819518.3819545",
+        "dataset": "sample",
+        "runtime": "local",
+        "verification": "materials"
+      },
+      "caveat": "文档示例使用 Docker、PostgreSQL 17 和扩展。局部修正后仍要核对结果语义。",
+      "reading_path": [
+        {
+          "title": "作者示例与启动命令",
+          "url": "https://github.com/Geonho-Lee/SafeQL/tree/8604d983420da96dccab7f170c203bc083706af6",
+          "focus": "从建表、插入三行样本和调用 safeql 开始。"
+        },
+        {
+          "title": "搜索与改写代码",
+          "url": "https://github.com/Geonho-Lee/SafeQL/tree/8604d983420da96dccab7f170c203bc083706af6/src/safeql",
+          "focus": "检查数据库反馈如何缩小搜索范围。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "kdd-2026-errorllm",
+      "date": "2026-08-08",
+      "title": "ErrorLLM: Modeling SQL Errors for Text-to-SQL Refinement",
+      "organization": "KDD 2026 · Research",
+      "url": "https://arxiv.org/abs/2603.03742",
+      "tags": [
+        "error-repair",
+        "text-to-sql",
+        "verification",
+        "training"
+      ],
+      "summary": "先用规则定位显式错误，再用学习到的错误类别识别可执行查询里的隐性偏差。定位后决定是否修订，降低反复重写正确 SQL 的风险。",
+      "use_case": "把原本正确的查询单独成组，统计误报、实际触发改写和最终改错三种情况。",
+      "date_evidence": "按 ACM 论文 DOI 的出版元数据记录 2026-08-08，arXiv 初稿为 2026-03-04。",
+      "evidence_url": "https://doi.org/10.1145/3770855.3818164",
+      "paper": {
+        "venue": "KDD",
+        "edition": "2026",
+        "track": "Research",
+        "authors": [
+          "Zijin Hong",
+          "Hao Chen",
+          "Zheng Yuan",
+          "Qinggang Zhang",
+          "Luyao Zhuang",
+          "Qing Liao",
+          "Feiran Huang",
+          "Yangqiu Song",
+          "Xiao Huang"
+        ],
+        "doi": "10.1145/3770855.3818164",
+        "dataset": "public",
+        "runtime": "api",
+        "verification": "materials"
+      },
+      "caveat": "需 BIRD、模型权重和模型 API。作者说明一键脚本与可直接使用的权重仍在完善。",
+      "reading_path": [
+        {
+          "title": "训练与推理入口",
+          "url": "https://github.com/DEEP-PolyU/ErrorLLM/tree/1b42860278fab7ee389395bf0ca5836b5716d57c",
+          "focus": "核对 CodeS、ELECTRA 及训练和开发集的准备方式。"
+        },
+        {
+          "title": "评测实现",
+          "url": "https://github.com/DEEP-PolyU/ErrorLLM/blob/1b42860278fab7ee389395bf0ca5836b5716d57c/src/evaluation.py",
+          "focus": "查看改写前后的执行比较。"
+        },
+        {
+          "title": "BIRD 数据与评测",
+          "url": "https://bird-bench.github.io/",
+          "focus": "核对下载版本与评测协议。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "bird-onprem-repair-comparison",
+      "date": "2026-06-29",
+      "title": "How far do on-premises open LLMs get on Text-to-SQL? A cross-family size and technique frontier on BIRD",
+      "organization": "Vladimir Beskorovainyi",
+      "url": "https://arxiv.org/abs/2606.29733",
+      "tags": [
+        "error-repair",
+        "text-to-sql",
+        "evaluation",
+        "reproducibility"
+      ],
+      "summary": "用同一 BIRD 开发集对照本地模型和多种推理策略。执行引导的纠错仅在初稿执行失败或超时时触发，最多追加两轮，因而会漏掉能执行的逻辑错误。",
+      "use_case": "用作者逐题表比较基础流程和纠错流程，按题号统计两边各自独有的正确结果。",
+      "date_evidence": "arXiv v1 提交于 2026-06-29，v2 修订于 2026-10-18。",
+      "evidence_url": "https://arxiv.org/abs/2606.29733",
+      "caveat": "以 v0.3.0 更正后的评测为准。两组是独立运行，两边结果不同不能全部归因于重写。离线统计不需要模型，重跑推理另需数据和权重。",
+      "reading_path": [
+        {
+          "title": "更正说明与配置",
+          "url": "https://github.com/beskvladimir-create/nl2sql-onprem-bench/tree/cfc57842ec08119bf6d25efde8027df13ee52036",
+          "focus": "对照新旧评测口径和失败处理。"
+        },
+        {
+          "title": "逐题判定 CSV",
+          "url": "https://github.com/beskvladimir-create/nl2sql-onprem-bench/blob/cfc57842ec08119bf6d25efde8027df13ee52036/results/official_rescoring/official_per_item.csv",
+          "focus": "先用相同模型和题号匹配两组。"
+        },
+        {
+          "title": "离线复算脚本",
+          "url": "https://github.com/beskvladimir-create/nl2sql-onprem-bench/blob/cfc57842ec08119bf6d25efde8027df13ee52036/analysis/paper_numbers.py",
+          "focus": "按文档准备 Python 依赖，可用 --no-figures 跳过绘图。"
+        },
+        {
+          "title": "BIRD 数据与评测",
+          "url": "https://bird-bench.github.io/",
+          "focus": "核对下载版本与评测协议。"
+        }
+      ],
+      "date_basis": "published",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-12-25-memory-and-repair",
+      "title": "自我进化、记忆与错误修复",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-12-25",
+      "window_start": "2026-06-04",
+      "previous_as_of": "2026-12-25",
+      "base_commit": "d8fc8b02c82529dc6688184cb3948cb05622bf1d",
+      "previous_total": 376,
+      "added_total": 16,
+      "updated_total": 7,
+      "added_ids": [
+        "agno-dash-learning-loop",
+        "thornbsj-dataagent-feedback",
+        "iceberg-analytics-mem0",
+        "google-knowledge-catalog-self-learning",
+        "datacope-codex-skill-transfer",
+        "apex-data-agent-onboarding",
+        "guandata-personal-memory-controls",
+        "text-to-sql-memory-crystallization",
+        "realm-2026-merit-feedback-repair",
+        "emnlp-2026-evosql",
+        "datacope-unsupervised-skill-discovery",
+        "mlevolve-search-memory",
+        "autoresearch-debug-consultant",
+        "vldb-2026-safeql",
+        "kdd-2026-errorllm",
+        "bird-onprem-repair-comparison"
+      ],
+      "updated_ids": [
+        "kdd-evods-self-evolving-data-science-agent",
+        "cikm-tabclaw-interactive-spreadsheet-agent",
+        "aaai-retrysql-self-correcting-query-generation",
+        "eacl-lite-sql-execution-guided-self-correction",
+        "intentguard-sql-recovery",
+        "github-qubot-learning-loops",
+        "fdabench2-data-agent-learning"
+      ],
+      "review_note": "按原始日期补录 9 篇附代码的论文、3 个开源项目与 4 份工程和评测资料。7 条已有资料补充主题标签。实跑作者的离线统计脚本，另按数据库复算同库新题的记忆迁移效果。"
+    },
     {
       "id": "2026-12-25-query-verification",
       "title": "查询校验、执行恢复与经验复用",

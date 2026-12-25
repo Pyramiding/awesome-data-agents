@@ -51,11 +51,13 @@ export const TAG_LABELS = {
   'cost-control': '成本控制', 'read-only': '只读', 'context-as-code': '上下文即代码',
   'self-hosted': '自托管', 'metric-contract': '指标契约', multimodal: '多模态', slides: '讲义',
   transcript: '实录', video: '视频', 'video-page': '视频入口', api: 'API', chatbi: 'ChatBI',
-  competition: '竞赛', tianchi: '阿里云天池', datafuntalk: 'DataFunTalk'
+  competition: '竞赛', tianchi: '阿里云天池', datafuntalk: 'DataFunTalk',
+  'self-evolution': '自我进化', 'error-repair': '错误修复'
 };
 
 // Editorial navigation lenses. A resource can belong to more than one topic.
 export const TOPICS = [
+  { id: 'learning', label: '进化与纠错', en: 'LEARNING', icon: 'history', description: '追踪错误如何修复、经验何时写入，以及新任务能否从中受益。', tags: ['self-evolution', 'memory', 'error-repair'] },
   { id: 'context', label: '语义与上下文', en: 'CONTEXT', icon: 'layers', description: '指标、本体、元数据与记忆，先让 Agent 理解业务。', tags: ['semantic-layer', 'ontology', 'context', 'context-graph', 'memory', 'context-as-code', 'semantic-model', 'semantic-catalog', 'semantic-view', 'knowledge-graph', 'enterprise-context', 'context-model', 'catalog', 'metrics', 'metric-contract', 'retrieval', 'rag', 'schema', 'knowledge-engineering'] },
   { id: 'analysis', label: '问数与分析', en: 'ANALYSIS', icon: 'chart', description: '从自然语言问数到 SQL、分析、图表与报告交付。', tags: ['text-to-sql', 'sql', 'analytics', 'chatbi', 'data-science', 'visualization', 'report', 'reporting', 'notebook', 'dashboard', 'insight-discovery', 'root-cause-analysis', 'data-assistant', 'qsql', 'semantic-sql', 'data-apps'] },
   { id: 'execution', label: '执行与编排', en: 'RUNTIME', icon: 'code', description: '任务规划、工具执行、隔离环境与失败恢复。', tags: ['execution', 'planning', 'task-planning', 'workflow', 'multi-agent', 'sandbox', 'skills', 'data-engineering', 'python', 'harness', 'agent-loop', 'orchestration', 'orchestrator', 'runtime', 'automation', 'recovery', 'dag', 'typed-dag', 'pipeline', 'supervisor', 'tool-routing'] },

@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://pyramiding.github.io/awesome-data-agents/data-agent-system-map-v2.png">
   <link rel="canonical" href="https://pyramiding.github.io/awesome-data-agents/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <script src="./assets/theme.js?v=7"></script>
-  <link rel="stylesheet" href="./assets/styles.css?v=7">
+  <script src="./assets/theme.js?v=8"></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=8">
   <title>Awesome Data Agents · 工程资料库</title>
 </head>
 <body>
@@ -89,9 +89,18 @@
         <div class="library-main">
           <nav class="collection-tabs" aria-label="资料视图"><button type="button" data-collection="all" aria-pressed="true">全部资料</button><button id="latest-toggle" type="button" data-collection="latest" aria-pressed="false">本轮补录 <span id="latest-count">—</span></button><button type="button" data-collection="saved" aria-pressed="false">我的收藏 <span class="collection-count"></span></button><button id="recent-view" type="button" data-collection="recent" aria-pressed="false">最近浏览 <span id="recent-count">0</span></button></nav>
           <nav class="catalog-shortcuts" aria-label="专题直达">
+            <a class="text-link" href="./?topic=learning#library">自我进化、记忆与错误修复 <svg class="icon small" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="text-link" href="./?type=evaluation&amp;tag=competition#library">竞赛与赛后方案 <svg class="icon small" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="text-link" href="./?type=talk&amp;tag=datafuntalk#library">DataFunTalk 讲义与实录 <svg class="icon small" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </nav>
+          <section id="learning-guide" class="learning-guide" aria-labelledby="learning-title" hidden>
+            <div class="learning-links">
+              <h3 id="learning-title">上次的纠错，能帮到下一个问题吗？</h3>
+              <a href="https://github.com/Pyramiding/awesome-data-agents/blob/main/AGENT_LEARNING.md" target="_blank" rel="noopener noreferrer">专题导读 <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg></a>
+              <a href="https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/memory-transfer.md" target="_blank" rel="noopener noreferrer">复算 1,382 对结果 <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
+            <div id="learning-tags" role="group" aria-label="按学习机制筛选"></div>
+          </section>
           <search id="batch-controls" class="batch-controls" aria-label="按更新批次筛选" hidden>
             <div class="batch-picker">
               <label for="batch-filter">历史批次</label>
@@ -173,6 +182,6 @@
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <noscript><div class="noscript-note">请启用 JavaScript 使用搜索与筛选，也可以直接阅读 <a href="https://github.com/Pyramiding/awesome-data-agents">GitHub 资料总览</a>。</div></noscript>
-  <script type="module" src="./assets/app.js?v=7"></script>
+  <script type="module" src="./assets/app.js?v=8"></script>
 </body>
 </html>

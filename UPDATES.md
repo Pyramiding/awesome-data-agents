@@ -4,6 +4,16 @@
 
 按批次查看新增资料、条目修订和核验说明。每个资料批次都有固定的网页版链接。条目沿用原始发布、会议场次或版本日期，站点改版也在这里留档。
 
+## 2026-12-25 自我进化、记忆与错误修复
+
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-memory-and-repair#library) · [按机制筛选](https://pyramiding.github.io/awesome-data-agents/?topic=learning#library) · [专题导读](AGENT_LEARNING.md) · [离线复算](reproductions/memory-transfer.md)
+
+按主题补录 6 月 4 日至 12 月 21 日的公开资料，保留来源日期。新增 **16 条**，总数从 **376 条增至 392 条**。另为 EvoDS、TabClaw、RetrySQL、LitE-SQL、IntentGuard、Qubot 和 FDABench2 补充标签，批次页可同时查看这 7 条记录。
+
+- **9 篇论文**均附作者代码。SafeQL 和 ErrorLLM 关注当前查询，MERIT 和 Memory Crystallization 关注后续任务，DataCOPE 把多次探索提炼成技能。专题页分别标明输入数据、可复用结果和推理条件。
+- **3 个开源项目**分别追踪 Dash 的回归与回滚、DataAgent 的正负经验写入、Mem0 接入分析系统后的用户隔离。**4 份工程与评测资料**覆盖 Google 目录修订、DataCOPE 实践、观远个人记忆设置和 Apex 冻结配置后的新题测试。
+- **实跑范围**为作者公开结果的离线统计和本仓独立分库复算。未重新调用模型、执行整套基准或部署这三个项目。
+
 ## 2026-12-25 查询校验、执行恢复与经验复用
 
 [查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification#library) · [只看这批论文](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification&type=research#library) · [项目练习](PROJECT_GUIDE.md#从问数到验收)

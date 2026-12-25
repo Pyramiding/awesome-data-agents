@@ -2,6 +2,8 @@
 
 [项目练习](PROJECT_GUIDE.md#从问数到验收) · [设计评审模板](DESIGN_REVIEW.md) · [实录与讲义](TALKS.md) · [执行与评测资料](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-18-agent-execution-eval#library) · [查询校验与恢复](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification#library)
 
+想知道同一次修复能否帮到下一题，可继续读[自我进化、记忆与错误修复](AGENT_LEARNING.md)。[复算记录](reproductions/memory-transfer.md)分别报告同库新题的首答表现和另一组实验中允许重试后的最终表现。
+
 先用两个 SQLite 例子找出查询里不容易察觉的错误，再看改写策略能修正多少条、少回答多少条、额外用了多少次调用。样例数据均为虚构，无需模型或云服务。
 
 ## 三条查询结果相同，怎样找出漏写的条件

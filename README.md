@@ -6,9 +6,9 @@
 
 A curated guide to Data Agent architectures, implementations, research, competitions, and talks, with Chinese reading notes and links to original sources.
 
-**376 条资料** · `91` 架构与实践 · `42` 公开实现 · `45` 分享与议程 · `132` 研究 · `37` 持续文档 · `29` 评测
+**392 条资料** · `93` 架构与实践 · `45` 公开实现 · `45` 分享与议程 · `141` 研究 · `38` 持续文档 · `30` 评测
 
-**资料截止：2026-12-25（Asia/Shanghai）** · [本批新增 9 条、更新 2 条](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification#library) · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
+**资料截止：2026-12-25（Asia/Shanghai）** · [本批新增 16 条、补标 7 条](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-memory-and-repair#library) · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
 
 ![Data Agent 系统参考图。身份、权限、预算和审计贯穿上下文检索、工具执行与结果验证。运行记录经评测与人工审核后用于改进。](data-agent-system-map-v2.png)
 
@@ -26,6 +26,7 @@ A curated guide to Data Agent architectures, implementations, research, competit
 | 找讲义、实录与工程案例 | [公开分享](TALKS.md) · [DataFunTalk](TALKS.md#datafuntalk-讲义与图文实录) · [国内案例](#国内工程案例与项目文档) · [海外案例](#海外工程案例与项目文档) |
 | 找论文、数据和复现入口 | [论文目录](PAPERS.md) · [本仓实跑记录](#论文筛选与本仓实跑) · [评测基准](#benchmark-选择指南) |
 | 验证 Agent 的执行和修复 | [执行与评测实战](AGENT_PRACTICE.md) · [漏筛反例](examples/filter-counterexample.sql) · [IntentGuard 复算](reproductions/intentguard.md) |
+| 让 Agent 从错误中学习 | [自我进化、记忆与错误修复](AGENT_LEARNING.md) · [按机制筛选](https://pyramiding.github.io/awesome-data-agents/?topic=learning#library) · [分库复算](reproductions/memory-transfer.md) |
 | 看竞赛、数据与获奖方案 | [KDD Cup 与阿里云天池](#竞赛与赛后方案) |
 | 回查收录批次 | [更新记录与网页版批次链接](UPDATES.md) |
 
@@ -201,7 +202,9 @@ Trace → Evals → 回归 → 反馈/记忆
 
 ### 执行与评测实战
 
-**SQL 查出的数字对了，筛选条件就一定写全了吗？** 用两组 SQLite 样例复现漏筛和关联重复计数，再用 IntentGuard 的公开记录区分改对、仍然答错和转为澄清或放弃三种结果。 [专题导读](AGENT_PRACTICE.md) · [逐题复算](reproductions/intentguard.md) · [本批 4 篇论文](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification&type=research#library)
+**SQL 查出的数字对了，筛选条件就一定写全了吗？** 用两组 SQLite 样例复现漏筛和关联重复计数，再用 IntentGuard 的公开记录区分改对、仍然答错和转为澄清或放弃三种结果。 [专题导读](AGENT_PRACTICE.md) · [逐题复算](reproductions/intentguard.md) · [查询校验专题 4 篇论文](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification&type=research#library)
+
+**记住修复经验，下一题就能答对吗？** 在 [Memory Crystallization](https://arxiv.org/abs/2608.07213) 公开的 1,382 对同库新题记录中，加入记忆后有 127 次由错转对、67 次由对转错，首答准确率净增 4.34 个百分点。另一组允许重试的实验中，最终准确率差异未达到统计显著。 [离线复算与分库结果](reproductions/memory-transfer.md) · [如何设计对照实验](AGENT_LEARNING.md#如何验证经验真的有用)
 
 ### 竞赛与赛后方案
 
@@ -221,7 +224,9 @@ Trace → Evals → 回归 → 反馈/记忆
 
 ## 增量更新
 
-**12 月 25 日** · 从 [DataEase 关联指南](https://github.com/dataease/dataease/blob/7417798d5bb1f59103f23d446154e0d435dafb5e/core/core-backend/src/main/resources/ai/prompts/dataset-sql-guide/join.md) 看如何避免重复计数，从 [GitHub Qubot](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/) 看如何把反复重试变成目录修订。 [项目练习](PROJECT_GUIDE.md#从问数到验收) · [网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification#library) · [完整更新记录](UPDATES.md)
+**12 月 25 日 · 自我进化、记忆与错误修复** · 新增 9 篇论文、3 个开源项目和 4 份工程与评测资料。沿着一次 SQL 修复，追踪经验如何写入、何时调用、何时撤回。 [专题导读](AGENT_LEARNING.md) · [网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-memory-and-repair#library)
+
+**12 月 25 日 · 查询校验与执行恢复** · 从 [DataEase 关联指南](https://github.com/dataease/dataease/blob/7417798d5bb1f59103f23d446154e0d435dafb5e/core/core-backend/src/main/resources/ai/prompts/dataset-sql-guide/join.md) 看如何避免重复计数，从 [GitHub Qubot](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/) 看如何把反复重试变成目录修订。 [项目练习](PROJECT_GUIDE.md#从问数到验收) · [网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification#library) · [完整更新记录](UPDATES.md)
 
 <a name="11-月工程落地与开源实现补录"></a>
 <a name="2026-11-30可跟做的工程分享与开源实现"></a>
