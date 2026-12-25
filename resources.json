@@ -141,7 +141,8 @@
       "tags": [
         "planning",
         "analytics",
-        "agent-loop"
+        "agent-loop",
+        "task-planning"
       ],
       "summary": "从问答模式扩展到多步探索、假设验证和结构化解释。"
     },
@@ -1137,7 +1138,8 @@
         "text-to-sql",
         "python",
         "mcp",
-        "apache-2.0"
+        "apache-2.0",
+        "tool-use"
       ],
       "summary": "Spring AI Alibaba Graph驱动的SQL/Python/报告应用；本轮补齐架构、三类知识配置与任务级Python沙箱阅读路线，明确人工计划反馈、执行重试与API鉴权的实现边界。",
       "date_evidence": "将原索引未附证据的2026-09-20更新日期改为可核验的GitHub 1.0.0-rc7 published_at 2026-07-29T15:44:52Z；文档按2026-11-05 main快照另行核验，不宣称本日新release。",
@@ -2402,7 +2404,8 @@
         "fabric",
         "runtime",
         "planning",
-        "release-management"
+        "release-management",
+        "task-planning"
       ],
       "summary": "通过标准与预览运行时理解编排、路由和查询生成的发布边界，可借鉴升级验证、回归评测和生产变更流程。",
       "date_evidence": "页面底部标注 Last updated on 2026-10-13。",
@@ -2697,7 +2700,8 @@
         "semantic-layer",
         "lineage",
         "data-engineering",
-        "governance"
+        "governance",
+        "tool-use"
       ],
       "summary": "v2.10.1 将 job/run 访问描述改为 Owner 目标与共享列举策略，授权宿主需处理 JOBS_LISTING、RUNS_LISTING；移除未使用的全文文档助手，但保留 llms.txt 搜索与单页读取。此前 Mesh 发现、超时处理和环境授权仍按对应配置使用。",
       "date_evidence": "GitHub v2.10.1 published_at 为 2026-11-03T16:45:17Z，release 正文标题却写 2026-11-02；索引按可核验的公开发布时间记为11月3日，并保留差异。",
@@ -2800,7 +2804,8 @@
         "database",
         "execution",
         "authentication",
-        "observability"
+        "observability",
+        "tool-use"
       ],
       "summary": "v1.16.0 增加通过 MCP 提供 Skills 和动态 UI 资源，并修复 BigQuery protected 写入模式：非 SELECT 若无法证明目标属于当前会话临时数据集则拒绝执行；仍需区分开发期通用 SQL 工具与生产定制工具。",
       "date_evidence": "v1.16.0 published_at 为 2026-11-05T19:56:15Z，即 Asia/Shanghai 2026-11-06 03:56:15；按本仓 release 日期规则保留 UTC 日期 2026-11-05，changelog 也标注 2026-11-05。",
@@ -6114,7 +6119,8 @@
         "multi-agent",
         "workflow",
         "visualization",
-        "sql"
+        "sql",
+        "task-planning"
       ],
       "summary": "由会话、上下文、规划到编译执行组织数据分析，工作空间隔离数据源、会话与产物。固定版本附中文启动说明、样例和可对照的分析报告。",
       "date_evidence": "官方 releases.atom 记录 v0.0.2.beta 发布于 2026-11-27T10:03:52Z。",
@@ -8265,7 +8271,8 @@
         "structured-output",
         "tool-calling",
         "text-to-sql",
-        "evaluation"
+        "evaluation",
+        "tool-use"
       ],
       "summary": "在小模型上比较受约束生成对 JSON、工具调用和 SQL 等输出的影响，给出不同任务和解码策略的基线及可检查约束。",
       "use_case": "选择 SQL 或工具调用子集，分别对照约束满足情况和任务结果，再查看生成耗时。",
@@ -9091,7 +9098,8 @@
         "training",
         "multi-hop",
         "context",
-        "reinforcement-learning"
+        "reinforcement-learning",
+        "task-planning"
       ],
       "summary": "高层规划器保留问题和子目标，低层检索执行器在独立上下文里查证并回传简短结果，减少原始文档挤占规划上下文。",
       "use_case": "从公开多跳问题中选样本，检查规划、取证和短结果回传如何分开，并对照完整文档提示的行为。",
@@ -9308,7 +9316,8 @@
         "data-science",
         "tool-use",
         "planning",
-        "evaluation"
+        "evaluation",
+        "task-planning"
       ],
       "summary": "离线测评工具调用、工作流依赖、编程与数学等能力，包含数据科学与机器学习编码任务。",
       "use_case": "用 AXLearn 公开评测路径先检查工具规划和调用结果，再查看数据科学题目与实际可运行子集。",
@@ -9600,7 +9609,8 @@
         "tool-use",
         "benchmark",
         "multi-agent",
-        "data-analysis"
+        "data-analysis",
+        "task-planning"
       ],
       "summary": "由规划器把地理空间问题拆成子目标，再分给文本、地图 API 和视觉等模块读取数据、计算并整合答案。",
       "use_case": "先跑作者使用模拟客户端的本地测试，再选择公开题集对照规划与真实地图工具调用。",
@@ -9637,7 +9647,9 @@
         "multi-agent",
         "schema-linking",
         "execution",
-        "verification"
+        "verification",
+        "task-planning",
+        "tool-use"
       ],
       "summary": "通过三个角色分别筛选数据库模式、拆解问题和修正执行失败的查询。作者同时给出模型接口和本地 SQL-Llama 路线。",
       "use_case": "先用 SQLite 示例观察查询生成、执行报错与修订，再按 README 对照 BIRD 或 Spider 的执行结果。",
@@ -11357,7 +11369,10 @@
         "slides",
         "video",
         "data-analysis",
-        "evaluation"
+        "evaluation",
+        "multi-agent",
+        "task-planning",
+        "tool-use"
       ],
       "material_type": [
         "slides",
@@ -11747,7 +11762,8 @@
         "execution",
         "observability",
         "memory",
-        "permissions"
+        "permissions",
+        "tool-use"
       ],
       "summary": "ADK 实验用 BigQueryToolset 探查模式和查询公开数据，部署后验证跨会话记忆，并用 Cloud Trace 查看工具调用及延迟。",
       "use_case": "比较本地和部署后执行，检查服务账号权限，并查看跨会话状态与工具调用轨迹。",
@@ -12789,7 +12805,8 @@
         "memory",
         "data-science",
         "planning",
-        "evaluation"
+        "evaluation",
+        "task-planning"
       ],
       "date_evidence": "arXiv v1 提交于 2026-06-04，v2 修订于 2026-10-22。",
       "evidence_url": "https://arxiv.org/abs/2606.06473",
@@ -13944,9 +13961,686 @@
       ],
       "added_on": "2026-12-25",
       "last_verified": "2026-12-25"
+    },
+    {
+      "id": "aliyun-yaochi-coordinator-critic",
+      "section": "architecture",
+      "date": "2026-02-06",
+      "date_basis": "published",
+      "title": "从登顶 BIRD-CRITIC 榜单到亮相国际顶会，瑶池 Data Agent 的性能与体验双突破",
+      "organization": "阿里云开发者社区 · 瑶池 Data Agent",
+      "url": "https://developer.aliyun.com/article/1710941",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "multi-agent",
+        "task-planning",
+        "tool-use",
+        "text-to-sql"
+      ],
+      "summary": "规划器先探查元数据和取值分布，执行校验角色再生成 SQL、检查结果是否确定并评估执行风险。",
+      "use_case": "挑一个含糊的筛选条件，先写出规划器要回传的证据，再列出执行前仍需澄清的问题。",
+      "caveat": "文章介绍设计与榜单表现，未据此重现服务端流程。",
+      "date_evidence": "文章署名区标注 2026-02-06。",
+      "evidence_url": "https://developer.aliyun.com/article/1710941",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "tencent-tcdataagent-parallel-retrieval",
+      "section": "architecture",
+      "date": "2026-10-10",
+      "date_basis": "published",
+      "title": "腾讯云数据智能体 TCDataAgent 升级：大数据平台不只“给人用”，也要“给Agent用”",
+      "organization": "腾讯云开发者社区 · 小腾资讯君",
+      "url": "https://developer.cloud.tencent.com/article/2757873",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "multi-agent",
+        "task-planning",
+        "tool-use",
+        "retrieval",
+        "evaluation"
+      ],
+      "summary": "规划器拆分任务后，检索角色并行查询知识库、图谱和数据库。分析角色核对证据并决定是否补查，报告和评估分开完成。",
+      "use_case": "对同一结论保留各路来源。模拟图谱与 SQL 结果矛盾，检查由谁要求补查、谁负责阻止发布。",
+      "caveat": "这是平台架构介绍，未提供按分支拆分的公开实验结果。",
+      "date_evidence": "文章发布于 2026-10-10。",
+      "evidence_url": "https://developer.cloud.tencent.com/article/2757873",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "aliyun-aidbs-followup-replanning",
+      "section": "architecture",
+      "date": "2026-12-08",
+      "date_basis": "published",
+      "title": "复杂数据分析要保准确率，阿里云 AIDBS Data Agent 在追问变化中把任务做对",
+      "organization": "阿里云开发者社区 · AIDBS",
+      "url": "https://developer.aliyun.com/article/1795563",
+      "language": "zh",
+      "status": "published",
+      "tags": [
+        "task-planning",
+        "tool-use",
+        "text-to-sql",
+        "python",
+        "verification"
+      ],
+      "summary": "把追问中的条件变化放回分析计划，再用 SQL 与 Python 验收关键步骤。读案例时可沿着一次条件修改检查后续产物。",
+      "use_case": "固定数据和问题，只在第二轮修改时间范围，检查旧的分组、图表和解释是否一起更新。",
+      "caveat": "产品文章中的评测和服务能力由发布方描述，文中流程不含完整运行环境。",
+      "date_evidence": "文章页标注 2026-12-08。",
+      "evidence_url": "https://developer.aliyun.com/article/1795563",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "databricks-genie-tabpfn-workflow",
+      "section": "architecture",
+      "date": "2026-05-21",
+      "date_basis": "published",
+      "title": "From \"What Happened?\" to \"What Will Happen?\"",
+      "organization": "Databricks · Genie / TabPFN",
+      "url": "https://www.databricks.com/blog/what-happened-what-will-happen",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "multi-agent",
+        "tool-use",
+        "task-planning",
+        "prediction",
+        "evaluation"
+      ],
+      "summary": "Genie 查询数据，必要时轮询结果，再把训练样本交给 TabPFN 预测。配套代码分别检查工具调用、训练数据和预测质量。",
+      "use_case": "在同一条预测任务上，分别测试同步返回、延迟就绪、顺序颠倒和漏掉预测。",
+      "caveat": "本仓只运行固定版本的 tool_workflow 函数，未调用线上 Genie、模型服务或完整评估器。",
+      "date_evidence": "Databricks 技术博客标注 2026-05-21。",
+      "evidence_url": "https://www.databricks.com/blog/what-happened-what-will-happen",
+      "reading_path": [
+        {
+          "title": "环境与示例数据",
+          "url": "https://github.com/databricks-industry-solutions/tabpfn-databricks/blob/8ce39d6fc6ca432703e763f934a1c45083c6a757/agent/README.md",
+          "focus": "对照准备数据和配置服务的步骤。"
+        },
+        {
+          "title": "协作流程与评测项",
+          "url": "https://github.com/databricks-industry-solutions/tabpfn-databricks/blob/8ce39d6fc6ca432703e763f934a1c45083c6a757/agent/multiagent/README.md",
+          "focus": "从查询和轮询追到预测与独立评分。"
+        },
+        {
+          "title": "端到端评分源码",
+          "url": "https://github.com/databricks-industry-solutions/tabpfn-databricks/blob/8ce39d6fc6ca432703e763f934a1c45083c6a757/agent/multiagent/agent_server/evaluate_e2e.py",
+          "focus": "查 tool_workflow 实际读取了哪些字段。"
+        },
+        {
+          "title": "本仓五条合成轨迹",
+          "url": "https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/agent-coordination.md",
+          "focus": "对照工具名覆盖、先后顺序和返回状态。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "jd-joydataagent-sopplan",
+      "section": "open-source",
+      "date": "2026-02-12",
+      "date_basis": "updated",
+      "title": "JoyDataAgent · 从 TableRAG 到 SOPPlan",
+      "organization": "京东 · JoyAgent JDGenie",
+      "url": "https://github.com/jd-opensource/joyagent-jdgenie/tree/2417e0b8b636d941ad5fb14c59b20dddfef5375d",
+      "language": "zh",
+      "status": "active-project",
+      "tags": [
+        "multi-agent",
+        "task-planning",
+        "tool-use",
+        "text-to-sql",
+        "workflow"
+      ],
+      "summary": "先用 DGP 整理数据描述，再由 TableRAG 选表和字段。诊断分析可以自主拆解，也可以按预定义步骤推进。",
+      "use_case": "给定同一问题和相同数据，比较 Plan&Solve 与 SOPPlan 何时补查、能否跳过步骤、如何组织报告。",
+      "caveat": "固定在 data_agent 分支。需先准备模型、运行环境和数据治理配置。",
+      "date_evidence": "data_agent 分支在 2026-02-12 更新 DataAgent 专项文档。",
+      "evidence_url": "https://github.com/jd-opensource/joyagent-jdgenie/commit/2417e0b8b636d941ad5fb14c59b20dddfef5375d",
+      "reading_path": [
+        {
+          "title": "问数与诊断设计",
+          "url": "https://github.com/jd-opensource/joyagent-jdgenie/blob/2417e0b8b636d941ad5fb14c59b20dddfef5375d/README_DataAgent.md",
+          "focus": "从选表召回读到诊断计划与多角色分工。"
+        },
+        {
+          "title": "部署步骤",
+          "url": "https://github.com/jd-opensource/joyagent-jdgenie/blob/2417e0b8b636d941ad5fb14c59b20dddfef5375d/Deploy.md",
+          "focus": "先核对 Java、Python、前端及模型服务依赖。"
+        }
+      ],
+      "component_type": "agent",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/jd-opensource/joyagent-jdgenie/blob/2417e0b8b636d941ad5fb14c59b20dddfef5375d/LICENSE",
+      "technical_material_url": "https://github.com/jd-opensource/joyagent-jdgenie/blob/2417e0b8b636d941ad5fb14c59b20dddfef5375d/README_DataAgent.md",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "aws-data-explorer-graph",
+      "section": "open-source",
+      "date": "2026-06-05",
+      "date_basis": "updated",
+      "title": "Data Explorer Agent · LangGraph 分工与并行分析",
+      "organization": "AWS Samples",
+      "url": "https://github.com/aws-samples/sample-agentcore-for-data-analysis-agent",
+      "language": "en",
+      "status": "active-project",
+      "tags": [
+        "multi-agent",
+        "task-planning",
+        "tool-use",
+        "orchestration",
+        "supervisor"
+      ],
+      "summary": "主管把分析请求编码为 ConductAnalysis，分发到独立子图，再根据返回结果决定追加任务或结束。图文档列出状态字段、节点与迭代上限。",
+      "use_case": "沿着一次并行派发，标记子任务能读的上下文和必须回传的结果，区分路由指令与数据工具。",
+      "caveat": "运行完整样例依赖 AWS 账号、AgentCore 和 Bedrock。部署会产生费用。",
+      "date_evidence": "项目首次提交日期为 2026-06-05。",
+      "evidence_url": "https://github.com/aws-samples/sample-agentcore-for-data-analysis-agent/commit/bf6ee941126d8d781f56a027b6dd7dde4fc923e2",
+      "reading_path": [
+        {
+          "title": "部署与组件",
+          "url": "https://github.com/aws-samples/sample-agentcore-for-data-analysis-agent/blob/bf6ee941126d8d781f56a027b6dd7dde4fc923e2/README.md",
+          "focus": "核对服务、权限和区域要求。"
+        },
+        {
+          "title": "状态图、节点与配置",
+          "url": "https://github.com/aws-samples/sample-agentcore-for-data-analysis-agent/blob/bf6ee941126d8d781f56a027b6dd7dde4fc923e2/docs/guides/agent-graph.md",
+          "focus": "查 ConductAnalysis、AnalysisComplete 和并行度限制。"
+        }
+      ],
+      "component_type": "reference-implementation",
+      "license": "MIT-0",
+      "license_url": "https://github.com/aws-samples/sample-agentcore-for-data-analysis-agent/blob/bf6ee941126d8d781f56a027b6dd7dde4fc923e2/LICENSE",
+      "technical_material_url": "https://github.com/aws-samples/sample-agentcore-for-data-analysis-agent/blob/bf6ee941126d8d781f56a027b6dd7dde4fc923e2/docs/guides/agent-graph.md",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "aws-deep-insight-eval-harness",
+      "section": "open-source",
+      "date": "2026-12-09",
+      "date_basis": "updated",
+      "title": "Deep Insight · 计划审批、调用追踪与版本对照",
+      "organization": "AWS Samples",
+      "url": "https://github.com/aws-samples/sample-deep-insight",
+      "language": "en",
+      "status": "active-project",
+      "tags": [
+        "multi-agent",
+        "task-planning",
+        "tool-use",
+        "observability",
+        "evaluation"
+      ],
+      "summary": "用户审批计划后，主管调度不同角色执行。操作台能追到每次调用及产物，评测工具按规则比较修改前后的运行结果。",
+      "use_case": "先看一个任务的人工审批，再看自动评测怎样处理这一步。对比两版的文件、失败步骤和消耗。",
+      "caveat": "规则评分可以离线检查部分产物，实际运行分析链仍依赖云资源。自动批准无法评估人工纠偏质量。",
+      "date_evidence": "2026-12-09 合入基线版与候选版对照评测。",
+      "evidence_url": "https://github.com/aws-samples/sample-deep-insight/commit/169b1b7288eaf6048dad5065d2600dc9d4844798",
+      "reading_path": [
+        {
+          "title": "计划审批",
+          "url": "https://github.com/aws-samples/sample-deep-insight/blob/169b1b7288eaf6048dad5065d2600dc9d4844798/docs/features/hitl-workflow/README.md",
+          "focus": "检查人工介入点。"
+        },
+        {
+          "title": "逐步调用记录",
+          "url": "https://github.com/aws-samples/sample-deep-insight/blob/169b1b7288eaf6048dad5065d2600dc9d4844798/docs/features/ops-dashboard/agent-trace.md",
+          "focus": "定位生成代码、输出文件和执行次序。"
+        },
+        {
+          "title": "评测配置与结果",
+          "url": "https://github.com/aws-samples/sample-deep-insight/blob/169b1b7288eaf6048dad5065d2600dc9d4844798/eval-harness/README.md",
+          "focus": "核对对照条件及评分覆盖范围。"
+        }
+      ],
+      "component_type": "agent",
+      "license": "MIT-0",
+      "license_url": "https://github.com/aws-samples/sample-deep-insight/blob/169b1b7288eaf6048dad5065d2600dc9d4844798/LICENSE",
+      "technical_material_url": "https://github.com/aws-samples/sample-deep-insight/blob/169b1b7288eaf6048dad5065d2600dc9d4844798/eval-harness/README.md",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "bytebase-dbhub-mcp-tools",
+      "section": "open-source",
+      "date": "2026-12-25",
+      "date_basis": "updated",
+      "title": "DBHub · MCP 数据库工具与参数化查询",
+      "organization": "Bytebase",
+      "url": "https://github.com/bytebase/dbhub",
+      "language": "en",
+      "status": "active-project",
+      "tags": [
+        "tool-use",
+        "mcp",
+        "database",
+        "observability"
+      ],
+      "summary": "通过 search_objects 逐步发现对象，也可只暴露参数化查询工具。Workbench 便于检查工具请求、参数和回执。",
+      "use_case": "用同一只读样例库比较通用 SQL 与固定参数两种接口，分别记录选错工具、填错参数和返回空集的次数。",
+      "caveat": "工具层需要独立配置数据库权限。日期取配置加载改动对应的提交，部署时应自行固定版本。",
+      "date_evidence": "2026-12-25 的提交调整配置加载准备流程。",
+      "evidence_url": "https://github.com/bytebase/dbhub/commit/c8ed7cff5c13d39fc986ce7a119b001c774f82ab",
+      "reading_path": [
+        {
+          "title": "启动与 Workbench",
+          "url": "https://github.com/bytebase/dbhub/blob/c8ed7cff5c13d39fc986ce7a119b001c774f82ab/README.md",
+          "focus": "核对连接方式和默认工具。"
+        },
+        {
+          "title": "对象检索",
+          "url": "https://dbhub.ai/docs/tools/search-objects",
+          "focus": "由项目文档进入元数据检索说明。"
+        },
+        {
+          "title": "自定义工具",
+          "url": "https://dbhub.ai/docs/tools/custom-tools",
+          "focus": "阅读参数化 SQL 的注册方式。"
+        }
+      ],
+      "component_type": "component",
+      "license": "MIT",
+      "license_url": "https://github.com/bytebase/dbhub/blob/c8ed7cff5c13d39fc986ce7a119b001c774f82ab/LICENSE",
+      "technical_material_url": "https://github.com/bytebase/dbhub/blob/c8ed7cff5c13d39fc986ce7a119b001c774f82ab/README.md",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "analyst-agent-tool-ablations",
+      "section": "evaluation",
+      "date": "2026-12-18",
+      "date_basis": "updated",
+      "title": "Analyst Agent · 文档检索和 SQL 修复的配对消融",
+      "organization": "PriyankaSIRIKONDA",
+      "url": "https://github.com/PriyankaSIRIKONDA/analyst-agent",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "tool-use",
+        "text-to-sql",
+        "evaluation",
+        "error-repair"
+      ],
+      "summary": "作者发布了演示集和 BIRD 子集的完整流程、关闭文档检索、关闭修复六份结果。本仓复算后发现，BIRD 关闭修复前后都对 80 题，却有 12 题对错互换。",
+      "use_case": "把每道题的对错变化与完整流程是否触发工具交叉统计，优先回看未调用工具却改变结果的样本。",
+      "caveat": "仅复算已发布判定，未执行 SQL 或重跑模型。不同运行之间还有采样和上下文变化，不能据此认定因果。",
+      "date_evidence": "2026-12-18 合入本地模型与 MLflow 相关更新。",
+      "evidence_url": "https://github.com/PriyankaSIRIKONDA/analyst-agent/commit/0fc49da47a812bb043e82d9fd5548c3bfb28c259",
+      "reading_path": [
+        {
+          "title": "任务和排除规则",
+          "url": "https://github.com/PriyankaSIRIKONDA/analyst-agent/blob/0fc49da47a812bb043e82d9fd5548c3bfb28c259/README.md",
+          "focus": "核对 BIRD 子集和参考查询超时项。"
+        },
+        {
+          "title": "公开运行结果",
+          "url": "https://github.com/PriyankaSIRIKONDA/analyst-agent/tree/0fc49da47a812bb043e82d9fd5548c3bfb28c259/results",
+          "focus": "按两组数据和三种配置配对。"
+        },
+        {
+          "title": "作者统计程序",
+          "url": "https://github.com/PriyankaSIRIKONDA/analyst-agent/blob/0fc49da47a812bb043e82d9fd5548c3bfb28c259/eval/analyze.py",
+          "focus": "按题目 ID 对齐后做配对重采样。"
+        },
+        {
+          "title": "本仓离线复算",
+          "url": "https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/agent-coordination.md",
+          "focus": "查看四组列联计数、置信区间与工具触发数。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "naacl-2025-mact-table-planning",
+      "section": "research",
+      "date": "2025-04",
+      "date_basis": "published",
+      "title": "Efficient Multi-Agent Collaboration with Tool Use for Online Planning in Complex Table Question Answering",
+      "organization": "Findings of NAACL 2025 · MACT",
+      "url": "https://aclanthology.org/2025.findings-naacl.54/",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "multi-agent",
+        "task-planning",
+        "tool-use",
+        "table-qa"
+      ],
+      "summary": "规划角色依据中间结果决定下一步，编程角色负责把表格操作写成代码。可以分别替换两个角色的模型，观察协作对复杂问答的影响。",
+      "use_case": "先按样例格式跑一个表格问题。固定编程模型，只改变规划策略，比较正确率、工具调用轮数和无效动作。",
+      "caveat": "回补 2025 年会议论文。完整数据需分任务准备，使用本地编程模型需配置推理服务。",
+      "date_evidence": "ACL Anthology 收录于 2025 年 4 月 NAACL Findings。",
+      "evidence_url": "https://aclanthology.org/2025.findings-naacl.54/",
+      "reading_path": [
+        {
+          "title": "MACT 代码与命令",
+          "url": "https://github.com/boschresearch/MACT/blob/1aeba16eaa0ae33e1e9d10596cf05bb684279ef7/README.md",
+          "focus": "核对输入字段、模型接口和各数据集的评分方法。"
+        },
+        {
+          "title": "问答实验入口",
+          "url": "https://github.com/boschresearch/MACT/blob/1aeba16eaa0ae33e1e9d10596cf05bb684279ef7/code/tqa.py",
+          "focus": "先检查规划角色和代码模型的参数。"
+        },
+        {
+          "title": "题目样例",
+          "url": "https://github.com/boschresearch/MACT/blob/1aeba16eaa0ae33e1e9d10596cf05bb684279ef7/datasets_examples/tat.jsonl",
+          "focus": "先核对表格、问题与参考答案的嵌套格式。"
+        },
+        {
+          "title": "DataBench",
+          "url": "https://huggingface.co/datasets/cardiffnlp/databench",
+          "focus": "按作者的输入约定转换公开数据。"
+        },
+        {
+          "title": "ACL 官方视频入口",
+          "url": "https://aclanthology.org/2025.findings-naacl.54.mp4",
+          "focus": "会议页提供的视频链接，配合论文方法与附录阅读。"
+        }
+      ],
+      "paper": {
+        "venue": "NAACL",
+        "edition": "2025",
+        "track": "Findings",
+        "authors": [
+          "Wei Zhou",
+          "Mohsen Mesgar",
+          "Annemarie Friedrich",
+          "Heike Adel"
+        ],
+        "doi": "10.18653/v1/2025.findings-naacl.54",
+        "dataset": "public",
+        "runtime": "local-or-api",
+        "verification": "materials"
+      },
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "acl-2026-mata-table-scheduler",
+      "section": "research",
+      "date": "2026-07",
+      "date_basis": "published",
+      "title": "MATA: Multi-Agent Framework for Reliable and Flexible Table Question Answering",
+      "organization": "Findings of ACL 2026 · MATA",
+      "url": "https://aclanthology.org/2026.findings-acl.1672/",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "multi-agent",
+        "task-planning",
+        "tool-use",
+        "table-qa",
+        "cost-control"
+      ],
+      "summary": "同一张表可以走多条推理路径。调度器与置信检查器帮助选择候选答案，控制还要调用多少次模型。",
+      "use_case": "先固定精炼次数和模型，再单独开关调度器。逐题记录正确性、昂贵调用次数与提前停止位置。",
+      "caveat": "本地示例使用 Ollama 并执行生成的 Python，建议隔离运行。训练材料的外部网盘访问权限需单独确认。",
+      "date_evidence": "ACL Anthology 收录于 2026 年 7 月 ACL Findings。",
+      "evidence_url": "https://aclanthology.org/2026.findings-acl.1672/",
+      "reading_path": [
+        {
+          "title": "本地推理与调度开关",
+          "url": "https://github.com/AIDASLab/MATA/blob/6712ad8c21a81b6a3d828d5493b6e461c0de93ed/README.md",
+          "focus": "配置模型与权重，检查 Use_Scheduler 和 N 是否同时改变。"
+        },
+        {
+          "title": "实验代码",
+          "url": "https://github.com/AIDASLab/MATA/tree/6712ad8c21a81b6a3d828d5493b6e461c0de93ed/experiments",
+          "focus": "阅读各路径与基线的运行说明。"
+        },
+        {
+          "title": "检查器权重",
+          "url": "https://huggingface.co/snu-aidas/MATA_confidence_checker",
+          "focus": "记录下载版本和推理配置。"
+        },
+        {
+          "title": "作者提供的训练数据入口",
+          "url": "https://drive.google.com/drive/folders/1LmwlqBv8eiS1AhqBWCqS_r4TJX0kwJb_?usp=sharing",
+          "focus": "作者说明列出的调度器与置信检查器训练材料。"
+        }
+      ],
+      "paper": {
+        "venue": "ACL",
+        "edition": "2026",
+        "track": "Findings",
+        "authors": [
+          "Sieun Hyeon",
+          "Jusang Oh",
+          "Sunghwan Steve Cho",
+          "Jaeyoung Do"
+        ],
+        "doi": "10.18653/v1/2026.findings-acl.1672",
+        "dataset": "sample",
+        "runtime": "local",
+        "verification": "materials"
+      },
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "acl-2026-dataseer-manager",
+      "section": "research",
+      "date": "2026-07",
+      "date_basis": "published",
+      "title": "DataSeer: A Manager-Centric Collaborative Multi-Agent Framework with Multi-Branch Reasoning for Automated Insight Discovery",
+      "organization": "Findings of ACL 2026 · DataSeer",
+      "url": "https://aclanthology.org/2026.findings-acl.787/",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "multi-agent",
+        "task-planning",
+        "memory",
+        "data-analysis"
+      ],
+      "summary": "管理角色用双层记忆维护跨轮上下文，规划器讨论子目标，执行器边探索边评估。多条分支的发现最终汇总。",
+      "use_case": "读多分支实验时，把额外采样预算和角色分工分开，检查汇总环节如何处理重复发现与矛盾证据。",
+      "caveat": "本轮核实到论文原文，未确认配套代码与可下载实验包。按方法阅读。",
+      "date_evidence": "ACL Anthology 收录于 2026 年 7 月 ACL Findings。",
+      "evidence_url": "https://aclanthology.org/2026.findings-acl.787/",
+      "reading_path": [
+        {
+          "title": "论文全文",
+          "url": "https://aclanthology.org/2026.findings-acl.787.pdf",
+          "focus": "对照 Manager、Planner 与 Executor 各自维护的状态。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "av-sql-agentic-views",
+      "section": "research",
+      "date": "2026-04-08",
+      "date_basis": "published",
+      "title": "AV-SQL: Decomposing Complex Text-to-SQL Queries with Agentic Views",
+      "organization": "Minh Tam Pham et al.",
+      "url": "https://arxiv.org/abs/2604.07041",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "multi-agent",
+        "task-planning",
+        "text-to-sql"
+      ],
+      "summary": "将大模式分片交给视图生成角色，产出公共表表达式（CTE），再由规划、生成和修订角色组装 SQL。中间视图让错误可以分段检查。",
+      "use_case": "先检查每个 CTE 的粒度与连接键，再对照最终 SQL。将错误定位到视图遗漏、组合错误或修订引入的变化。",
+      "caveat": "作者给出的 Spider 2.0-Snow 日志可单独查阅。重跑云端评测还需要相应数据库服务和权限。",
+      "date_evidence": "arXiv 记录首版提交于 2026-04-08。",
+      "evidence_url": "https://arxiv.org/abs/2604.07041",
+      "reading_path": [
+        {
+          "title": "项目结构与实验命令",
+          "url": "https://github.com/pminhtam/AV-SQL/blob/84e276d70b981bd17f0ceada91aba843ee960066/README.md",
+          "focus": "分别查看 Spider、BIRD 与 Spider 2.0 的评测入口。"
+        },
+        {
+          "title": "视图生成",
+          "url": "https://github.com/pminhtam/AV-SQL/blob/84e276d70b981bd17f0ceada91aba843ee960066/av_sql/cte_agent.py",
+          "focus": "追踪模式切片怎样变成中间查询。"
+        },
+        {
+          "title": "规划与修订",
+          "url": "https://github.com/pminhtam/AV-SQL/blob/84e276d70b981bd17f0ceada91aba843ee960066/av_sql/sql_agent.py",
+          "focus": "核对规划器与修订器分别接收什么。"
+        },
+        {
+          "title": "预处理数据",
+          "url": "https://huggingface.co/datasets/griffith-bigdata/av_sql_preprocessed_data",
+          "focus": "匹配数据版本和评测方言。"
+        },
+        {
+          "title": "Spider 2.0-Snow 示例轨迹",
+          "url": "https://huggingface.co/datasets/griffith-bigdata/av_sql_logs",
+          "focus": "从已发布的运行记录检查各阶段。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "urbands-graph-agent-plans",
+      "section": "research",
+      "date": "2026-07-29",
+      "date_basis": "published",
+      "title": "UrbanDS: A Graph-Guided LLM Multi-Agent System for Data-Intensive Urban Tasks",
+      "organization": "Zhilun Zhou et al.",
+      "url": "https://arxiv.org/abs/2607.26724",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "multi-agent",
+        "task-planning",
+        "data-science",
+        "memory"
+      ],
+      "summary": "画像和关系角色先构建数据集图，规划器沿图选数据并分派任务，多个执行角色共享进度与中间结果。",
+      "use_case": "选择一个跨数据集任务，追踪数据选择、依赖关系、共享结果和最终交付。单独记录预处理的花费。",
+      "caveat": "需配置推理接口并预先建图。数据分析任务与建模任务的验收指标不同。",
+      "date_evidence": "arXiv 记录首版提交于 2026-07-29。",
+      "evidence_url": "https://arxiv.org/abs/2607.26724",
+      "reading_path": [
+        {
+          "title": "配置与建图步骤",
+          "url": "https://github.com/zhou-zl18/UrbanDS/blob/12719bfdbd8271297a8f2d9d517d78a62433f4e9/README.md",
+          "focus": "按说明先构建数据集图，再运行评测。"
+        },
+        {
+          "title": "UrbanDSBench 任务和数据",
+          "url": "https://github.com/zhou-zl18/UrbanDS/tree/12719bfdbd8271297a8f2d9d517d78a62433f4e9/UrbanDSBench",
+          "focus": "分开查看 data_analysis 与 data_modeling。"
+        },
+        {
+          "title": "批量评测程序",
+          "url": "https://github.com/zhou-zl18/UrbanDS/blob/12719bfdbd8271297a8f2d9d517d78a62433f4e9/run_urbandsbench.py",
+          "focus": "检查任务选择、并发与输出目录。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "aidabench-analytics-tool-deliverables",
+      "section": "research",
+      "date": "2026-02-27",
+      "date_basis": "published",
+      "title": "AIDABench: AI Data Analytics Benchmark",
+      "organization": "Yibo Yang et al.",
+      "url": "https://arxiv.org/abs/2603.15636",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "tool-use",
+        "evaluation",
+        "python",
+        "visualization"
+      ],
+      "summary": "在统一工具环境里让模型读取异构文件并执行 Python。问答、数据可视化和文件生成分别验收，能区分算对数字与交付正确文件。",
+      "use_case": "先选一个文件生成任务，检查工具执行成功后交付物能否读取，再与相同输入下的问答评分对照。",
+      "caveat": "需要隔离执行生成代码，部分评分依赖外部模型。它衡量交付能力，未单独控制智能体数量。",
+      "date_evidence": "arXiv 记录首版提交于 2026-02-27。",
+      "evidence_url": "https://arxiv.org/abs/2603.15636",
+      "reading_path": [
+        {
+          "title": "安装、下载与运行",
+          "url": "https://github.com/MichaelYang-lyx/AIDABench/blob/6dd420687db8bf8d10a9fe5e1cc5b751fe7ba043/README.md",
+          "focus": "按三类任务分别配置评估器。"
+        },
+        {
+          "title": "AIDA 数据集",
+          "url": "https://huggingface.co/datasets/MichaelYang-lyx/AIDA",
+          "focus": "核对输入文件和任务分组。"
+        },
+        {
+          "title": "评估入口",
+          "url": "https://github.com/MichaelYang-lyx/AIDABench/blob/6dd420687db8bf8d10a9fe5e1cc5b751fe7ba043/evaluation/run.py",
+          "focus": "核对 QA、可视化与生成文件的评分分支。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-12-25-agent-coordination",
+      "title": "多智能体协作、任务规划与工具调用",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-12-25",
+      "window_start": "2025-04-01",
+      "previous_as_of": "2026-12-25",
+      "base_commit": "bdfe175827a944c6641e2cd606386f84379cea5e",
+      "previous_total": 410,
+      "added_total": 15,
+      "updated_total": 14,
+      "added_ids": [
+        "aliyun-yaochi-coordinator-critic",
+        "tencent-tcdataagent-parallel-retrieval",
+        "aliyun-aidbs-followup-replanning",
+        "databricks-genie-tabpfn-workflow",
+        "jd-joydataagent-sopplan",
+        "aws-data-explorer-graph",
+        "aws-deep-insight-eval-harness",
+        "bytebase-dbhub-mcp-tools",
+        "analyst-agent-tool-ablations",
+        "naacl-2025-mact-table-planning",
+        "acl-2026-mata-table-scheduler",
+        "acl-2026-dataseer-manager",
+        "av-sql-agentic-views",
+        "urbands-graph-agent-plans",
+        "aidabench-analytics-tool-deliverables"
+      ],
+      "updated_ids": [
+        "databricks-genie-agent-mode",
+        "fabric-data-agent-runtime",
+        "naacl-mmau-agent-tool-planning-benchmark",
+        "mlevolve-search-memory",
+        "wsdm-coda-context-decoupled-retrieval-agent",
+        "coling-mac-sql-multi-agent-query-generation",
+        "eacl-mapagent-geospatial-tool-routing",
+        "openjiuwen-dataswarm-beta-data-analysis",
+        "ijcai-structurebench-structured-generation",
+        "kddcup-2026-data-agents-presentations",
+        "google-adk-stateful-data-science-agent",
+        "google-mcp-toolbox-databases",
+        "spring-ai-alibaba-dataagent",
+        "dbt-mcp-server"
+      ],
+      "review_note": "新增 6 篇论文、4 个开源项目、4 篇工程文章与 1 份公开评测，另为 14 条资料补标。复算两组数据的工具消融结果，并用 5 条合成轨迹检查预测流程的单项评分。"
+    },
     {
       "id": "2026-12-25-rl-trajectories-rewards",
       "title": "强化学习、轨迹优化与奖励模型",

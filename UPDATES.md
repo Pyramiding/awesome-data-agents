@@ -4,6 +4,18 @@
 
 按批次查看新增资料、条目修订和核验说明。每个资料批次都有固定的网页版链接。条目沿用原始发布、会议场次或版本日期，站点改版也在这里留档。
 
+## 2026-12-25 多智能体协作、任务规划与工具调用
+
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-agent-coordination#library) · [专题筛选](https://pyramiding.github.io/awesome-data-agents/?topic=coordination#library) · [专题导读](AGENT_COORDINATION.md) · [实测记录](reproductions/agent-coordination.md)
+
+索引从 **410 条增至 425 条**。新增 15 条，另为 14 条已有资料补充标签，含 KDD Cup 赛后分享、MAC-SQL、MapAgent 和数据库工具。网页版批次展示本次涉及的 29 条资料，专题覆盖历次收录的 66 条。
+
+- **6 篇论文。** 回补 NAACL 2025 的 MACT，加入 ACL 2026 的 MATA 与 DataSeer，以及 AV-SQL、UrbanDS 和 AIDABench。除 DataSeer 外均附作者代码与数据或样例入口。外部数据下载权限与完整实验未逐项验证。
+- **4 个开源项目。** 京东 JoyDataAgent 对照自主规划与预设流程，AWS Data Explorer 展示并行子图，Deep Insight 展示审批和评测，DBHub 提供参数化工具。按固定提交标注日期和许可。
+- **4 篇工程文章与 1 份评测。** 阿里云两篇分别讨论执行校验和追问处理，腾讯云介绍并行检索，Databricks 串联取数与预测。另收录 Analyst Agent 的工具消融结果。
+
+离线复算了两组数据的四次配对比较，并运行了 Databricks 示例中的单个评分函数。两项均未调用模型或云服务。 [程序与统计口径](reproductions/agent-coordination.md)
+
 ## 2026-12-25 强化学习、轨迹优化与奖励模型
 
 [查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-rl-trajectories-rewards#library) · [按机制筛选](https://pyramiding.github.io/awesome-data-agents/?topic=training#library) · [专题导读](AGENT_TRAINING.md) · [可复现实验](reproductions/agent-rewards.md)

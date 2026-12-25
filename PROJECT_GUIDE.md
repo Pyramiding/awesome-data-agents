@@ -8,10 +8,13 @@
 
 11 月初对 WrenAI、DB-GPT、MCP Toolbox、Data Formulator、Jupyter AI 和 Vanna 的复核覆盖版本与许可证，项目部署与运行待验证。 [更新记录](UPDATES.md)
 
+[协作与规划专题](AGENT_COORDINATION.md) 将计划、实际调用与最终产物分开验收。工具定义可从 [DBHub](https://github.com/bytebase/dbhub/blob/c8ed7cff5c13d39fc986ce7a119b001c774f82ab/README.md) 入手，版本对照可读 [Deep Insight 评测说明](https://github.com/aws-samples/sample-deep-insight/blob/169b1b7288eaf6048dad5065d2600dc9d4844798/eval-harness/README.md)。
+
 ## 按任务选择起点
 
 | 目标 | 可先研究 | 第一轮验证应看到什么 |
 |---|---|---|
+| 验证多角色分工和工具依赖 | [京东 JoyDataAgent](https://github.com/jd-opensource/joyagent-jdgenie/blob/2417e0b8b636d941ad5fb14c59b20dddfef5375d/README_DataAgent.md) · [AWS Data Explorer](https://github.com/aws-samples/sample-agentcore-for-data-analysis-agent/blob/bf6ee941126d8d781f56a027b6dd7dde4fc923e2/docs/guides/agent-graph.md) | 用同一问题比较预设计划和自主分支，记录每次交接。先跟做[两项离线实测](reproductions/agent-coordination.md) |
 | 自建 SQL / 指标分析 Agent | Datus Agent（完整实现）或 BSL（语义组件） | 业务口径可检索，查询走语义工具，错误可复现 |
 | 为现有 Agent 提供数据库工具 | MCP Toolbox for Databases | 参数化工具、连接与认证、调用轨迹 |
 | 数据模型开发、修改与诊断 | dbt MCP + dbt Agent Skills | 先读上下文，再编译、测试和评审变更 |

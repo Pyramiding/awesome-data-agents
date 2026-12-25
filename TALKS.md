@@ -4,7 +4,7 @@
 
 **资料截止：2026-12-25。** 每条导读标明可访问的材料和建议关注的技术细节。阅读视频时，可优先使用已记录的时间点或文字实录。
 
-[按问题找分享](#先按问题选择) · [强化学习与轨迹优化](#强化学习与轨迹优化) · [DataFunTalk](#datafuntalk-讲义与图文实录) · [竞赛讲义与回放](#竞赛讲义与回放) · [公开实录与幻灯片](#公开实录与幻灯片)
+[按问题找分享](#先按问题选择) · [多智能体协作与工具调用](#多智能体协作与工具调用) · [强化学习与轨迹优化](#强化学习与轨迹优化) · [DataFunTalk](#datafuntalk-讲义与图文实录) · [竞赛讲义与回放](#竞赛讲义与回放) · [公开实录与幻灯片](#公开实录与幻灯片)
 
 ## 先按问题选择
 
@@ -16,6 +16,17 @@
 | 怎样把判断与证据留给下一次任务？ | Build 3 AI Harnesses | 为一个指标写定义、检查与证据记录，再实现实际生效的门禁和失效检查 |
 | 怎样让上下文成为团队可维护的资产？ | Atlan Context Conference | 区分已确认指标、推断、人工审核与版本变更 |
 | 怎样开始配置一个托管分析 Agent？ | 火山引擎培训页 + 对应版本文档 | 先核对版本形态、可检索资产和工具开关，再验证实际调用身份 |
+
+## 多智能体协作与工具调用
+
+| 公开材料 | 具体看什么 |
+|---|---|
+| [MACT 会议视频](https://aclanthology.org/2025.findings-naacl.54.mp4) · [论文](https://aclanthology.org/2025.findings-naacl.54/) · [样例](https://github.com/boschresearch/MACT/blob/1aeba16eaa0ae33e1e9d10596cf05bb684279ef7/datasets_examples/tat.jsonl) | 把规划者选择动作和编程者执行动作分开记录，检查每次追加调用的依据 |
+| [KDD Cup 讲义与回放](https://dataagent.top/presentations) · [美团复盘](https://tech.meituan.com/2026/08/13/KDD-2026-meituan-papers.html) · [冠军方案运行说明](https://github.com/zhezh/kddcup2026_champion/blob/bdc874fc4260e3565ae0dce041728fdf5b376709/README.md) | 对照视频理解、文档处理与 SQL / Python 工具的分工，区分单题协作和多题并发 |
+| [瑶池执行校验](https://developer.aliyun.com/article/1710941) · [AIDBS 追问](https://developer.aliyun.com/article/1795563) · [TCDataAgent 并行检索](https://developer.cloud.tencent.com/article/2757873) | 三篇中文工程文章。重点看追问何时让计划失效、不同来源的结果由谁复核 |
+| [Databricks 预测工作流](https://www.databricks.com/blog/what-happened-what-will-happen) · [评分源码](https://github.com/databricks-industry-solutions/tabpfn-databricks/blob/8ce39d6fc6ca432703e763f934a1c45083c6a757/agent/multiagent/agent_server/evaluate_e2e.py) | 将文章中的流程与评分条件一一对照，再试[五条合成轨迹](reproductions/agent-coordination.md) |
+
+[专题导读](AGENT_COORDINATION.md) · [按协作机制筛选](https://pyramiding.github.io/awesome-data-agents/?topic=coordination#library)
 
 ## 强化学习与轨迹优化
 

@@ -6,9 +6,9 @@
 
 A curated guide to Data Agent architectures, implementations, research, competitions, and talks, with Chinese reading notes and links to original sources.
 
-**410 条资料** · `97` 架构与实践 · `47` 公开实现 · `46` 分享与议程 · `151` 研究 · `38` 持续文档 · `31` 评测
+**425 条资料** · `101` 架构与实践 · `51` 公开实现 · `46` 分享与议程 · `157` 研究 · `38` 持续文档 · `32` 评测
 
-**资料截止：2026-12-25（Asia/Shanghai）** · [本批新增 18 条、补标 9 条](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-rl-trajectories-rewards#library) · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
+**资料截止：2026-12-25（Asia/Shanghai）** · [本批新增 15 条、补标 14 条](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-agent-coordination#library) · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
 
 ![Data Agent 系统参考图。身份、权限、预算和审计贯穿上下文检索、工具执行与结果验证。运行记录经评测与人工审核后用于改进。](data-agent-system-map-v2.png)
 
@@ -26,6 +26,7 @@ A curated guide to Data Agent architectures, implementations, research, competit
 | 找讲义、实录与工程案例 | [公开分享](TALKS.md) · [DataFunTalk](TALKS.md#datafuntalk-讲义与图文实录) · [国内案例](#国内工程案例与项目文档) · [海外案例](#海外工程案例与项目文档) |
 | 找论文、数据和复现入口 | [论文目录](PAPERS.md) · [本仓实跑记录](#论文筛选与本仓实跑) · [评测基准](#benchmark-选择指南) |
 | 验证 Agent 的执行和修复 | [执行与评测实战](AGENT_PRACTICE.md) · [漏筛反例](examples/filter-counterexample.sql) · [IntentGuard 复算](reproductions/intentguard.md) |
+| 拆分任务并核对工具调用 | [多智能体协作、任务规划与工具调用](AGENT_COORDINATION.md) · [按机制筛选](https://pyramiding.github.io/awesome-data-agents/?topic=coordination#library) · [两项离线实测](reproductions/agent-coordination.md) |
 | 训练分析 Agent 并验证奖励 | [强化学习、轨迹优化与奖励模型](AGENT_TRAINING.md) · [按训练机制筛选](https://pyramiding.github.io/awesome-data-agents/?topic=training#library) · [两个 CPU 实验](reproductions/agent-rewards.md) |
 | 让 Agent 从错误中学习 | [自我进化、记忆与错误修复](AGENT_LEARNING.md) · [按机制筛选](https://pyramiding.github.io/awesome-data-agents/?topic=learning#library) · [分库复算](reproductions/memory-transfer.md) |
 | 看竞赛、数据与获奖方案 | [KDD Cup 与阿里云天池](#竞赛与赛后方案) |
@@ -226,6 +227,8 @@ Trace → Evals → 回归 → 反馈/记忆
 | 生产分析问题的成本质量权衡 | [ClickHouse Agentic Analytics Benchmark](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist) | 通过率、成本、时延与轮次预算 | 模型和工具配置会显著影响横向比较 |
 
 ## 增量更新
+
+**12 月 25 日 · 多智能体协作、任务规划与工具调用** · 在 148 道 BIRD 配对题上，关闭 SQL 修复前后均答对 80 题，却有 12 题对错发生变化。沿着这些题回查工具何时真正被调用，再用五条合成轨迹检查预测前数据是否就绪。 [专题导读](AGENT_COORDINATION.md) · [复算结果](reproductions/agent-coordination.md) · [网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-agent-coordination#library)
 
 **12 月 25 日 · 强化学习、轨迹优化与奖励模型** · 从 [Zuora 的轨迹回放](https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/) 到 [Agent Lightning 的角色训练](https://github.com/microsoft/agent-lightning/blob/6db3c73dc0af2e50fe80e56873a57c1703f1b2a7/docs/how-to/train-sql-agent.md)，跟踪一条分析轨迹怎样进入训练，以及如何验证收益。 [专题导读](AGENT_TRAINING.md) · [网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-rl-trajectories-rewards#library)
 

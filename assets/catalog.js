@@ -47,7 +47,7 @@ export const TAG_LABELS = {
   'data-engineering': '数据工程', 'data-science': '数据科学', 'text-to-sql': 'Text-to-SQL',
   'human-in-the-loop': '人工介入', observability: '可观测性', trace: '轨迹', lineage: '血缘',
   regression: '回归', visualization: '可视化', 'data-quality': '数据质量', metrics: '指标',
-  'task-planning': '任务规划', planning: '规划', execution: '执行', identity: '身份',
+  'task-planning': '任务规划', 'tool-use': '工具调用', planning: '规划', execution: '执行', identity: '身份',
   'cost-control': '成本控制', 'read-only': '只读', 'context-as-code': '上下文即代码',
   'self-hosted': '自托管', 'metric-contract': '指标契约', multimodal: '多模态', slides: '讲义',
   transcript: '实录', video: '视频', 'video-page': '视频入口', api: 'API', chatbi: 'ChatBI',
@@ -59,6 +59,7 @@ export const TAG_LABELS = {
 
 // Editorial navigation lenses. A resource can belong to more than one topic.
 export const TOPICS = [
+  { id: 'coordination', label: '协作与规划', en: 'COORDINATION', icon: 'layers', description: '拆分任务、调度智能体，核对工具调用顺序与交付结果。', tags: ['multi-agent', 'task-planning', 'tool-use'] },
   { id: 'training', label: '训练与奖励', en: 'TRAINING', icon: 'flask', description: '筛选训练轨迹，比较可验证奖励与奖励模型，复查策略更新。', tags: ['reinforcement-learning', 'trajectory-optimization', 'reward-model', 'verifiable-reward'] },
   { id: 'learning', label: '进化与纠错', en: 'LEARNING', icon: 'history', description: '追踪错误如何修复、经验何时写入，以及新任务能否从中受益。', tags: ['self-evolution', 'memory', 'error-repair'] },
   { id: 'context', label: '语义与上下文', en: 'CONTEXT', icon: 'layers', description: '指标、本体、元数据与记忆，先让 Agent 理解业务。', tags: ['semantic-layer', 'ontology', 'context', 'context-graph', 'memory', 'context-as-code', 'semantic-model', 'semantic-catalog', 'semantic-view', 'knowledge-graph', 'enterprise-context', 'context-model', 'catalog', 'metrics', 'metric-contract', 'retrieval', 'rag', 'schema', 'knowledge-engineering'] },

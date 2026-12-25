@@ -29,6 +29,32 @@ test.beforeEach(async ({ page }) => {
   page.on('pageerror', error => { throw error; });
 });
 
+test('coordination guide preserves tool filters and opens both offline checks', async ({ page }) => {
+  await load(page);
+  await page.getByRole('link', { name: '多智能体协作、任务规划与工具调用' }).click();
+  const guide = page.locator('#coordination-guide');
+  await expect(guide).toBeVisible();
+  await expect(page.locator('#training-guide')).toBeHidden();
+  await expect(guide.getByRole('link', { name: '专题导读' })).toHaveAttribute('href', /AGENT_COORDINATION\.md$/);
+  await expect(guide.getByRole('link', { name: '工具消融与顺序实测' })).toHaveAttribute('href', /agent-coordination\.md$/);
+  for (const [name, tag] of [['多智能体', 'multi-agent'], ['任务规划', 'task-planning'], ['工具调用', 'tool-use']]) {
+    await guide.getByRole('button', { name }).click();
+    expect(new URL(page.url()).searchParams.get('tag')).toBe(tag);
+    const count = data.resources.filter(r => r.tags.includes(tag)).length;
+    await expect(page.locator('#results-heading strong')).toHaveText(String(count));
+  }
+  for (const [type, id] of [['evaluation', 'analyst-agent-tool-ablations'], ['architecture', 'databricks-genie-tabpfn-workflow']]) {
+    await load(page, '?batch=2026-12-25-agent-coordination&topic=coordination&tag=tool-use&type=' + type + '#library');
+    await page.reload();
+    await expect(guide.getByRole('button', { name: '工具调用' })).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('.resource-card[data-id="' + id + '"] .resource-title').click();
+    await expect(page.locator('#detail-body a[href$="reproductions/agent-coordination.md"]').first()).toBeVisible();
+    await page.locator('#close-dialog').click();
+  }
+  await page.locator('#clear-filters').click();
+  await expect(guide).toBeHidden();
+});
+
 test('training filters distinguish reward models, rules and the scored example', async ({ page }) => {
   await load(page);
   await page.getByRole('link', { name: '强化学习、轨迹优化与奖励模型' }).click();
