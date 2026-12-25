@@ -7109,7 +7109,8 @@
         "training",
         "workflow",
         "analytics",
-        "visualization"
+        "visualization",
+        "trajectory-optimization"
       ],
       "summary": "以分阶段的轨迹训练让模型逐步学习执行取数、变换、分析和报告任务，再整合成从原始数据到研究报告的工作流。",
       "use_case": "以作者的小型贷款分析样例做起，核对输入、代码和报告。进一步比较训练数据与推理产物的差异。",
@@ -7184,7 +7185,8 @@
         "training",
         "workflow",
         "trace",
-        "data-science"
+        "data-science",
+        "trajectory-optimization"
       ],
       "summary": "展示用执行结果引导树搜索，合成 Data Agent 的工作轨迹。系统界面把任务组织、轨迹探索和导出串起来，展示用于微调或作为推理示例的两条路径。",
       "use_case": "用作者的单条轨迹样例核对任务输入、执行结果和可复用产物，再区分训练与上下文示例的用途。",
@@ -7379,7 +7381,8 @@
         "data-science",
         "evaluation",
         "statistics",
-        "verification"
+        "verification",
+        "verifiable-reward"
       ],
       "summary": "针对分类、回归与时间序列，分别测预测建模表现及按指定步骤执行的程度。论文覆盖 6,300 项任务，作者提供可运行的公开子集。",
       "use_case": "用同一数据文件分别检查模型指标和步骤遵循，再看哪类错误在只测结果时容易遗漏。",
@@ -7417,7 +7420,10 @@
         "evaluation",
         "training",
         "verification",
-        "trace"
+        "trace",
+        "reward-model",
+        "trajectory-optimization",
+        "reinforcement-learning"
       ],
       "summary": "在 Agent 分析过程中主动调用工具核对数据和 Python 环境。评分将正确步骤、能补救的数据对齐问题、无法挽回的错误区分开，用于候选轨迹重排和强化学习。",
       "use_case": "从作者评测说明中的预测样例开始，分别检查 DABStep 和 ScienceAgentBench 轨迹里每一步的评分，再观察候选答案重排如何变化。",
@@ -7635,7 +7641,9 @@
         "database",
         "text-to-sql",
         "benchmark",
-        "execution"
+        "execution",
+        "reinforcement-learning",
+        "trajectory-optimization"
       ],
       "summary": "以轨迹为单位隔离有状态 SQL 执行，允许同一轨迹保留数据库变化，并用四阶段训练稳定调试和生成行为。",
       "use_case": "先下载评测集，复查开源模型的单任务输入、工具执行和评分，再按训练文档对照 SQLite 沙箱的状态隔离。",
@@ -7883,7 +7891,8 @@
         "tabular",
         "reasoning",
         "training",
-        "evaluation"
+        "evaluation",
+        "trajectory-optimization"
       ],
       "summary": "把表格推理拆成可检查的中间步骤，发布两阶段训练与轨迹评测材料，便于比较表格推理策略。",
       "use_case": "查看数据切分和示例轨迹，按作者脚本分别检查步骤格式与最终结果。",
@@ -8121,7 +8130,8 @@
         "execution",
         "verification",
         "database",
-        "error-repair"
+        "error-repair",
+        "trajectory-optimization"
       ],
       "summary": "构造显式的失败查询和重试轨迹，让模型学习利用执行反馈修复 SQL。",
       "use_case": "从 BIRD 开发集评测开始，再检查模式链接、错误样本生成与重试数据的处理步骤。",
@@ -9030,7 +9040,9 @@
         "tool-use",
         "data-analysis",
         "training",
-        "execution"
+        "execution",
+        "reinforcement-learning",
+        "trajectory-optimization"
       ],
       "summary": "把复杂表格问题拆成计划、代码执行和反思迭代，使用监督轨迹和强化学习训练小模型调用工具、核对数字和修正分析。",
       "use_case": "先用公开模型及评测切分走一条表格分析链路，核对中间代码与最后答案，再根据作者数据对照训练过程。",
@@ -9078,7 +9090,8 @@
         "orchestration",
         "training",
         "multi-hop",
-        "context"
+        "context",
+        "reinforcement-learning"
       ],
       "summary": "高层规划器保留问题和子目标，低层检索执行器在独立上下文里查证并回传简短结果，减少原始文档挤占规划上下文。",
       "use_case": "从公开多跳问题中选样本，检查规划、取证和短结果回传如何分开，并对照完整文档提示的行为。",
@@ -13000,9 +13013,984 @@
       "status": "published",
       "added_on": "2026-12-25",
       "last_verified": "2026-12-25"
+    },
+    {
+      "id": "aws-zuora-rl-trace-replay",
+      "section": "architecture",
+      "date": "2026-12-22",
+      "date_basis": "published",
+      "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
+      "organization": "AWS × Zuora",
+      "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reinforcement-learning",
+        "trajectory-optimization",
+        "verifiable-reward",
+        "sql",
+        "trace",
+        "regression"
+      ],
+      "summary": "异常分析 Agent 回看面板、查数并分级。查询目录等工具回放录制的响应，SQL 则在冻结的数据快照上重新执行，让新策略有机会尝试不同写法。",
+      "use_case": "对照原模型、仅调提示词、仅做多轮强化学习和两者结合。分开读 3,098 条训练任务、1,000 次留出回放和线上影子评测。",
+      "caveat": "事件级别以原生产 Agent 的判断为参照。作者未开放这些会话与快照，P2 召回口径也包含预测为 P3 或 P4 的情况。",
+      "date_evidence": "AWS 机器学习博客署名文章标注 22 DEC 2026。",
+      "evidence_url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+      "reading_path": [
+        {
+          "title": "SageMaker 多轮训练文档",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-mtrl-assets.html",
+          "focus": "独立的第三个 SQL 样例展示任务元数据、期望输出与奖励配置。"
+        },
+        {
+          "title": "服务发布说明",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/multi-turn-reinforcement-learning-on-sagemaker-ai/",
+          "focus": "区分服务能力与 Zuora 自建的回放环境。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "snowflake-prism-ds-trajectory-selection",
+      "section": "architecture",
+      "date": "2026-05-07",
+      "date_basis": "published",
+      "title": "Building Reliable Data Science Agents with DARE-Bench and PRISM-DS",
+      "organization": "Snowflake",
+      "url": "https://www.snowflake.com/en/blog/engineering/dare-bench-llm-data-science-workflows/",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reinforcement-learning",
+        "trajectory-optimization",
+        "verifiable-reward",
+        "data-science",
+        "training"
+      ],
+      "summary": "对执行通过的分析轨迹采用最快、全部、最优或两条有效轨迹等筛选法。进入 GRPO 阶段后，按是否遵循指定流程和预测模型表现分别计分。",
+      "use_case": "固定候选池和训练 token 数，比较不同筛法。将遵循指令与预测质量分栏，防止把预测更准当作满足了所有分析约束。",
+      "caveat": "论文共 6,300 项任务。公开子集为训练 4,274 项、评测 324 项。作者公开的评测入口无法替代全量训练。",
+      "date_evidence": "Snowflake 工程博客标注 May 7, 2026。",
+      "evidence_url": "https://www.snowflake.com/en/blog/engineering/dare-bench-llm-data-science-workflows/",
+      "reading_path": [
+        {
+          "title": "评测入口与公开范围",
+          "url": "https://github.com/Snowflake-Labs/dare-bench/blob/7b9a09889186399ab006f786dc316a718cae1e11/README.md",
+          "focus": "对照两张任务分布表，核对完整规模与公开规模。"
+        },
+        {
+          "title": "公开训练集",
+          "url": "https://huggingface.co/datasets/Snowflake/dare-bench",
+          "focus": "按任务类型抽样，避免混合两个评分目标。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "snowflake-hybridresearcher-rl",
+      "section": "architecture",
+      "date": "2026-10-26",
+      "date_basis": "published",
+      "title": "HybridResearcher: Bridging the Structured-Unstructured Boundary for Deep Research Agents",
+      "organization": "Snowflake AI Research",
+      "url": "https://www.snowflake.com/en/blog/engineering/hybridresearcher-deep-research-agents/",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reinforcement-learning",
+        "trajectory-optimization",
+        "tool-use",
+        "sql",
+        "retrieval"
+      ],
+      "summary": "为 SQL 查询和网页检索互相提供线索的任务构造多轮训练。无效或重复的工具调用会提前终止并得零分，最终回答交给五票裁判。",
+      "use_case": "分别统计先查表和先检索两种方向的通过率，再比较去掉提前终止规则后的重复调用次数和轨迹长度。",
+      "caveat": "文中的 pass@8 衡量多次尝试的覆盖率。未核实有可直接重跑的完整训练代码。",
+      "date_evidence": "Snowflake 工程博客标注 Oct 26, 2026。",
+      "evidence_url": "https://www.snowflake.com/en/blog/engineering/hybridresearcher-deep-research-agents/",
+      "reading_path": [
+        {
+          "title": "作者论文",
+          "url": "https://arxiv.org/abs/2610.24899",
+          "focus": "核对混合任务的构造、筛选和训练消融。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "thinking-machines-revisql-training",
+      "section": "architecture",
+      "date": "2026-08-27",
+      "date_basis": "published",
+      "title": "Putting Task Expertise into RL Achieves State-of-the-Art Performance on Text-to-SQL",
+      "organization": "Thinking Machines × UIUC × Bridgewater AIA Labs",
+      "url": "https://thinkingmachines.ai/news/putting-task-expertise-into-rl/",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reinforcement-learning",
+        "verifiable-reward",
+        "text-to-sql",
+        "data-quality",
+        "training"
+      ],
+      "summary": "研究团队先校订问题、证据和参考 SQL，再为执行结果吻合的候选增加等价性检查与证据约束，降低碰巧答对的奖励。",
+      "use_case": "固定已核验的 BIRD-Platinum 拆分，分别开关等价性检查和证据奖励。比较发现反例后有多少候选被降分。",
+      "caveat": "旧文件 bird-plat-2.5k-v1.json 是核验前的候选集合。正式拆分有 2,088 条训练题、374 条验证题。训练需 Tinker 等服务，原数据库另备。",
+      "date_evidence": "合作团队原文标注 Aug 27, 2026。",
+      "evidence_url": "https://thinkingmachines.ai/news/putting-task-expertise-into-rl/",
+      "reading_path": [
+        {
+          "title": "ReViSQL 论文",
+          "url": "https://arxiv.org/abs/2603.20004",
+          "focus": "核对策略训练与数据修订各自的贡献。"
+        },
+        {
+          "title": "数据版本说明",
+          "url": "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/README.md",
+          "focus": "先检查核验前与核验后文件的用途。"
+        },
+        {
+          "title": "已核验拆分",
+          "url": "https://github.com/uiuc-kang-lab/ReViSQL/tree/9fac371aa22019e9912dcbd6572e8fe8194d352a/data",
+          "focus": "读取 bird-verified-train.json 与 bird-verified-val.json。"
+        },
+        {
+          "title": "训练入口",
+          "url": "https://github.com/uiuc-kang-lab/ReViSQL/blob/9fac371aa22019e9912dcbd6572e8fe8194d352a/scripts/train.py",
+          "focus": "核对所需服务和奖励配置。"
+        },
+        {
+          "title": "BIRD 数据与评测",
+          "url": "https://bird-bench.github.io/",
+          "focus": "按训练、开发与保留评测数据拆分，核对数据库版本。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "agent-lightning-spider-v0",
+      "section": "open-source",
+      "date": "2026-09-14",
+      "date_basis": "updated",
+      "title": "Agent Lightning · Spider SQL",
+      "organization": "Microsoft",
+      "url": "https://github.com/microsoft/agent-lightning",
+      "language": "en",
+      "status": "active-project",
+      "tags": [
+        "reinforcement-learning",
+        "trajectory-optimization",
+        "verifiable-reward",
+        "text-to-sql",
+        "multi-agent",
+        "training"
+      ],
+      "summary": "通过调用轨迹选取参与训练的角色。写入与重写 SQL 的步骤可以共享策略，检查步骤可单独纳入。最终查询与参考结果的执行匹配产生二值奖励。",
+      "use_case": "固定 Spider 题集，先只优化写入和重写，再纳入检查角色。区分训练了哪几个步骤与哪些步骤有独立的评分。",
+      "caveat": "示例按 v0.x 分支固定，当前主线已重构。训练需适配的模型与加速设备，单次调用需模型服务。",
+      "date_evidence": "固定 v0.x 分支的 2026-09-14 VERL 训练修订。此日期为代码提交日。",
+      "evidence_url": "https://github.com/microsoft/agent-lightning/commit/6db3c73dc0af2e50fe80e56873a57c1703f1b2a7",
+      "reading_path": [
+        {
+          "title": "Spider 样例",
+          "url": "https://github.com/microsoft/agent-lightning/blob/6db3c73dc0af2e50fe80e56873a57c1703f1b2a7/examples/spider/README.md",
+          "focus": "先核对示例依赖和入口。"
+        },
+        {
+          "title": "奖励与执行",
+          "url": "https://github.com/microsoft/agent-lightning/blob/6db3c73dc0af2e50fe80e56873a57c1703f1b2a7/examples/spider/sql_agent.py",
+          "focus": "从 evaluate_query 追到执行结果匹配。"
+        },
+        {
+          "title": "训练脚本",
+          "url": "https://github.com/microsoft/agent-lightning/blob/6db3c73dc0af2e50fe80e56873a57c1703f1b2a7/examples/spider/train_sql_agent.py",
+          "focus": "定位模型、批量与训练选项。"
+        },
+        {
+          "title": "角色选择教程",
+          "url": "https://github.com/microsoft/agent-lightning/blob/6db3c73dc0af2e50fe80e56873a57c1703f1b2a7/docs/how-to/train-sql-agent.md",
+          "focus": "对照 agent_match 为 write 和包含检查角色两种设置。"
+        },
+        {
+          "title": "Spider 数据集",
+          "url": "https://yale-lily.github.io/spider",
+          "focus": "核对数据库路径和评测划分。"
+        }
+      ],
+      "component_type": "framework",
+      "license": "MIT",
+      "license_url": "https://github.com/microsoft/agent-lightning/blob/6db3c73dc0af2e50fe80e56873a57c1703f1b2a7/LICENSE",
+      "technical_material_url": "https://github.com/microsoft/agent-lightning/blob/6db3c73dc0af2e50fe80e56873a57c1703f1b2a7/examples/spider/sql_agent.py",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "enumgrpo-query-cost",
+      "section": "open-source",
+      "date": "2026-09-30",
+      "date_basis": "updated",
+      "title": "EnumGRPO",
+      "organization": "Lunyiu Nie et al.",
+      "url": "https://github.com/Flitternie/EnumGRPO",
+      "language": "en",
+      "status": "active-project",
+      "tags": [
+        "reinforcement-learning",
+        "trajectory-optimization",
+        "verifiable-reward",
+        "cost-control",
+        "sql",
+        "planning"
+      ],
+      "summary": "同一问题枚举多个查询计划，将正确性、行级和单元格 F1 与组内相对成本一起计分。对比不同执行结果，更新经验池，模型权重保持不变。",
+      "use_case": "默认每题五次采样。固定其中四条轨迹，换入一条高成本轨迹，观察其他计划的归一化成本和排名是否随之改变。",
+      "caveat": "需 DuckDB 数据和模型端点。固定版本的 40 条学习题与 80 条评测题题号无交集。只核对了题号，未运行推理。",
+      "date_evidence": "作者 2026-09-30 的提交重新组织了实验入口。",
+      "evidence_url": "https://github.com/Flitternie/EnumGRPO/commit/16210e6d511ebd7282a3c9d2209774792a12b808",
+      "reading_path": [
+        {
+          "title": "作者论文",
+          "url": "https://arxiv.org/abs/2606.03152",
+          "focus": "区分上下文经验更新与参数训练。"
+        },
+        {
+          "title": "运行与实验说明",
+          "url": "https://github.com/Flitternie/EnumGRPO/blob/16210e6d511ebd7282a3c9d2209774792a12b808/README.md",
+          "focus": "准备 DuckDB 数据文件与模型服务。"
+        },
+        {
+          "title": "默认奖励配置",
+          "url": "https://github.com/Flitternie/EnumGRPO/blob/16210e6d511ebd7282a3c9d2209774792a12b808/learning/config.yaml",
+          "focus": "核对质量权重与组内 token、步数的归一化。"
+        },
+        {
+          "title": "SWAN 样本与库",
+          "url": "https://github.com/Flitternie/EnumGRPO/tree/16210e6d511ebd7282a3c9d2209774792a12b808/swan",
+          "focus": "对照 learning.jsonl、evaluation.jsonl 和 database.zip。"
+        },
+        {
+          "title": "冻结经验池",
+          "url": "https://github.com/Flitternie/EnumGRPO/tree/16210e6d511ebd7282a3c9d2209774792a12b808/artifacts/experiences",
+          "focus": "先固定经验版本，再比较查询开销。"
+        }
+      ],
+      "component_type": "agent",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/Flitternie/EnumGRPO/blob/16210e6d511ebd7282a3c9d2209774792a12b808/LICENSE",
+      "technical_material_url": "https://github.com/Flitternie/EnumGRPO/blob/16210e6d511ebd7282a3c9d2209774792a12b808/learning/config.yaml",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "envcommons-dabstep-reward",
+      "section": "evaluation",
+      "date": "2026-07-22",
+      "date_basis": "updated",
+      "title": "DABStep · OpenReward environment",
+      "organization": "EnvCommons",
+      "url": "https://github.com/EnvCommons/DABStep",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "verifiable-reward",
+        "trajectory-optimization",
+        "data-science",
+        "sandbox",
+        "evaluation"
+      ],
+      "summary": "把多步数据分析封装成独立环境。Agent 用终端探索文件，隐藏的终止工具归一化最终答案，按数值、列表和类别等匹配规则给 0 或 1 分。",
+      "use_case": "同一道题保留不同工具轨迹，改变数字分隔符和回答包装，检查二值奖励判断的是答案还是排版。",
+      "caveat": "使用服务需要 OpenReward 访问权限。环境说明列出 ORLv1。终答正确并不能证明每一步正确。",
+      "date_evidence": "2026-07-22 固定提交将答案判定迁移到 terminal 工具。",
+      "evidence_url": "https://github.com/EnvCommons/DABStep/commit/eb41445948f7b6421292ca13b6255e807d2a57e3",
+      "reading_path": [
+        {
+          "title": "任务拆分与规则",
+          "url": "https://github.com/EnvCommons/DABStep/blob/eb41445948f7b6421292ca13b6255e807d2a57e3/README.md",
+          "focus": "查看 72 道简单题和 378 道困难题。"
+        },
+        {
+          "title": "终止与评分实现",
+          "url": "https://github.com/EnvCommons/DABStep/blob/eb41445948f7b6421292ca13b6255e807d2a57e3/dabstep.py",
+          "focus": "检查匹配失败与运行异常如何得到零分。"
+        },
+        {
+          "title": "原始任务",
+          "url": "https://huggingface.co/datasets/adyen/DABstep",
+          "focus": "核对原任务数据与本实现的环境差别。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "fzu-jd-agentic-rl-sql",
+      "section": "talk",
+      "date": "2026-04-02",
+      "date_basis": "event",
+      "title": "面向复杂SQL与数据分析任务的 Agentic RL：框架设计、性能优化与产业落地",
+      "organization": "福州大学 × 京东智能城市研究院 · 潘哲逸",
+      "url": "https://ccds.fzu.edu.cn/info/1150/11664.htm",
+      "language": "zh",
+      "status": "agenda",
+      "tags": [
+        "reinforcement-learning",
+        "text-to-sql",
+        "data-analysis",
+        "cost-control"
+      ],
+      "summary": "报告预告围绕复杂问数任务中的逻辑错误、长上下文成本和分布式强化学习。",
+      "use_case": "可据此追踪国内工程团队的研究方向，结合可运行项目核对训练与推理成本。",
+      "caveat": "仅核对到校方通知和报告摘要，未核实完整回放、讲义或代码。",
+      "date_evidence": "校方通知于 2026-03-20 发布，报告时间为 2026-04-02。",
+      "evidence_url": "https://ccds.fzu.edu.cn/info/1150/11664.htm",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "gradesql-outcome-reward",
+      "section": "research",
+      "date": "2026-06-29",
+      "date_basis": "published",
+      "title": "Test-Time Verification for Text-to-SQL via Outcome Reward Models",
+      "organization": "SURGeLLM · ACL 2026 Workshop",
+      "url": "https://arxiv.org/abs/2606.30851",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reward-model",
+        "text-to-sql",
+        "reranking",
+        "evaluation",
+        "reproducibility"
+      ],
+      "summary": "用执行标签训练结果奖励模型（ORM）。在相同候选 SQL 中比较模型打分、多数票和可执行性。平衡版训练集的正负行数相等，同题下仍有重复候选。",
+      "use_case": "先按问题和表结构分组，再对 SQL 原文去重。本仓统计 30,686 行平衡版样本得到 19,603 个不同的同题候选。",
+      "caveat": "公开代码与数据沿用早期 GradeSQL 项目。去重按文本进行，不判断语义等价。复算未测试模型效果。",
+      "date_evidence": "arXiv 首版为 2026-06-29，IBM Research 另列 7 月的研讨会信息。",
+      "evidence_url": "https://arxiv.org/abs/2606.30851",
+      "reading_path": [
+        {
+          "title": "本仓数据核对",
+          "url": "https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/agent-rewards.md",
+          "focus": "对照两版训练集的题组交集和标签分布。"
+        },
+        {
+          "title": "研讨会出处",
+          "url": "https://research.ibm.com/publications/test-time-verification-for-text-to-sql-via-outcome-reward-models",
+          "focus": "核对 Workshop 身份。"
+        },
+        {
+          "title": "GradeSQL 代码",
+          "url": "https://github.com/sisinflab/GradeSQL/blob/9b59d6ca2f5944d22f6d375e097779163c99da21/README.md",
+          "focus": "先看训练、推理和重排需要的模型环境。"
+        },
+        {
+          "title": "平衡版",
+          "url": "https://huggingface.co/datasets/sisinflab-ai/GradeSQL-training-dataset-bird-balanced",
+          "focus": "核对正负样本与 SQL 重复。"
+        },
+        {
+          "title": "非平衡版",
+          "url": "https://huggingface.co/datasets/sisinflab-ai/GradeSQL-training-dataset-bird-unbalanced",
+          "focus": "核对两份训练集题目是否一致。"
+        },
+        {
+          "title": "7B 结果奖励模型",
+          "url": "https://huggingface.co/sisinflab-ai/GradeSQL-7B-ORM-Bird",
+          "focus": "固定候选集后做排序实验。"
+        }
+      ],
+      "verification_scope": "核实两个固定版本的训练文件，按原始行与同题唯一 SQL 两种单位计算。未训练或调用奖励模型。",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "emnlp-2026-v-tabler1-pgpo",
+      "section": "research",
+      "date": "2026-10",
+      "date_basis": "published",
+      "title": "Anchored Reasoning on Tables: Bridging the Verifiability Gap in Multimodal Reinforcement Learning",
+      "organization": "Findings of EMNLP 2026 · V-tableR1",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2306/",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reinforcement-learning",
+        "reward-model",
+        "table-reasoning",
+        "process-supervision",
+        "reproducibility"
+      ],
+      "summary": "给表格推理步骤标注单元格坐标，过程评估模型预测证据质量。奖励函数用两个阈值调节答对时的加分，格式分单独计算。",
+      "use_case": "固定答案，改变过程分、单元格锚点和答案正确性。比较刚好达到 0.5 或 0.8 前后的奖励。",
+      "caveat": "本仓用合成输入指定过程分。完整训练需要表格图像、人工核验标注、评估模型和加速设备。",
+      "date_evidence": "ACL Anthology 收录于 2026 年 10 月 EMNLP Findings。",
+      "evidence_url": "https://aclanthology.org/2026.findings-emnlp.2306/",
+      "reading_path": [
+        {
+          "title": "训练与样本格式",
+          "url": "https://github.com/JiangYubo4399/V-tableR1/blob/48f249a42276e0aea204ab046f6cd7f1e17f1ab0/README.md",
+          "focus": "区分数据构造、评估模型训练和策略优化。"
+        },
+        {
+          "title": "评分函数",
+          "url": "https://github.com/JiangYubo4399/V-tableR1/blob/48f249a42276e0aea204ab046f6cd7f1e17f1ab0/recipe/v_table_r1/reward.py",
+          "focus": "查 compute_score 传入 process_score 时的分支。"
+        },
+        {
+          "title": "过程标签构造",
+          "url": "https://github.com/JiangYubo4399/V-tableR1/blob/48f249a42276e0aea204ab046f6cd7f1e17f1ab0/recipe/v_table_r1/critic_data.py",
+          "focus": "比较坐标、数值与关键步骤缺失三类扰动。"
+        }
+      ],
+      "paper": {
+        "venue": "EMNLP",
+        "edition": "2026",
+        "track": "Findings",
+        "authors": [
+          "Yubo Jiang",
+          "Yitong An",
+          "Fengying Xie",
+          "Zhiguo Jiang",
+          "Haopeng Zhang"
+        ],
+        "doi": "10.18653/2026.findings-emnlp.2306",
+        "dataset": "sample",
+        "runtime": "local",
+        "verification": "partial-run",
+        "report_url": "https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/agent-rewards.md",
+        "report_summary": "固定过程分，运行作者评分函数的 12 个边界用例。未调用视觉模型或训练策略。"
+      },
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "sigmod-2026-reward-sql",
+      "section": "research",
+      "date": "2026-06-02",
+      "date_basis": "event",
+      "title": "Reward-SQL: Boosting Text-to-SQL via Stepwise Execution-Aware Reasoning and Process-Supervised Rewards",
+      "organization": "SIGMOD 2026 · Research-13",
+      "url": "https://arxiv.org/abs/2505.04671",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reward-model",
+        "reinforcement-learning",
+        "trajectory-optimization",
+        "text-to-sql",
+        "process-supervision"
+      ],
+      "summary": "以公共表表达式分步构造 SQL，用中间执行信号监督过程奖励模型（PRM）。同一个评分器可以参与策略训练，也可以在推理时挑选候选。",
+      "use_case": "先冻结生成器比较 Best-of-N，再固定推理预算比较 GRPO。将搜索带来的收益与策略更新分开。",
+      "caveat": "作者实现早于论文 v3，权重入口需另外核对。训练脚本默认多卡。",
+      "date_evidence": "SIGMOD 研究日程将报告列在 6 月 2 日的 Research-13。预印本于 2025 年首发，2026 年 6 月 12 日修订。",
+      "evidence_url": "https://sigmodconf.hosting.acm.org/2026/sigmod_program_detailed.shtml",
+      "reading_path": [
+        {
+          "title": "作者代码与数据说明",
+          "url": "https://github.com/ruc-datalab/RewardSQL/blob/5717414da1574261c128d4b0ed1e9336e7a85da0/README.md",
+          "focus": "核对早期代码与论文版本。"
+        },
+        {
+          "title": "PRM 接口",
+          "url": "https://github.com/ruc-datalab/RewardSQL/blob/5717414da1574261c128d4b0ed1e9336e7a85da0/evaluation/prm_api.py",
+          "focus": "追踪单步分数如何汇总。"
+        },
+        {
+          "title": "候选选择",
+          "url": "https://github.com/ruc-datalab/RewardSQL/blob/5717414da1574261c128d4b0ed1e9336e7a85da0/evaluation/evaluate_bestofN.sh",
+          "focus": "核对采样数量和评测入口。"
+        },
+        {
+          "title": "强化学习脚本",
+          "url": "https://github.com/ruc-datalab/RewardSQL/blob/5717414da1574261c128d4b0ed1e9336e7a85da0/verl/scripts/run_grpo.sh",
+          "focus": "检查训练并行与运行路径。"
+        },
+        {
+          "title": "BIRD 数据与评测",
+          "url": "https://bird-bench.github.io/",
+          "focus": "按训练、开发与保留评测数据拆分，核对数据库版本。"
+        }
+      ],
+      "paper": {
+        "venue": "SIGMOD",
+        "edition": "2026",
+        "track": "Research-13",
+        "authors": [
+          "Yuxin Zhang",
+          "Meihao Fan",
+          "Ju Fan",
+          "Mingyang Yi",
+          "Yuyu Luo",
+          "Guoliang Li",
+          "Bin Wu",
+          "Wenchao Zhou"
+        ],
+        "doi": "10.1145/3802105",
+        "dataset": "public",
+        "runtime": "local",
+        "verification": "materials"
+      },
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "caper-clause-level-prm",
+      "section": "research",
+      "date": "2026-06-02",
+      "date_basis": "published",
+      "title": "CAPER: Clause-Aligned Process Supervision for Text-to-SQL",
+      "organization": "Lujie Ban et al.",
+      "url": "https://arxiv.org/abs/2606.03327",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reward-model",
+        "reinforcement-learning",
+        "text-to-sql",
+        "process-supervision"
+      ],
+      "summary": "按 SQL 子句组织监督信号。通过语法树上的反事实干预定位首次出错的子句，减少只看整条查询结果时的归因困难。",
+      "use_case": "对同一问题只改动一个子句，检查首错定位。分开比较过程模型的判断和加入执行奖励后的策略表现。",
+      "caveat": "需自己整理过程标注文件、模型与数据库。训练脚本含作者环境路径，启用 GRPO 前应核对执行奖励开关。",
+      "date_evidence": "arXiv 首版日期为 2026-06-02。",
+      "evidence_url": "https://arxiv.org/abs/2606.03327",
+      "reading_path": [
+        {
+          "title": "项目说明",
+          "url": "https://github.com/banrichard/RL-NL2SQL/blob/878e8e25aa108691bb0cb1972f2176ffdaf384e3/README.md",
+          "focus": "核对训练数据的准备条件。"
+        },
+        {
+          "title": "奖励实现",
+          "url": "https://github.com/banrichard/RL-NL2SQL/blob/878e8e25aa108691bb0cb1972f2176ffdaf384e3/algorithm/reward_func.py",
+          "focus": "检查过程分数与执行反馈的组合。"
+        },
+        {
+          "title": "奖励模型训练",
+          "url": "https://github.com/banrichard/RL-NL2SQL/blob/878e8e25aa108691bb0cb1972f2176ffdaf384e3/scripts/rm_train.sh",
+          "focus": "核对输入格式和模型路径。"
+        },
+        {
+          "title": "策略训练",
+          "url": "https://github.com/banrichard/RL-NL2SQL/blob/878e8e25aa108691bb0cb1972f2176ffdaf384e3/scripts/grpo.sh",
+          "focus": "查看 GRPO 条件。"
+        },
+        {
+          "title": "BIRD 数据与评测",
+          "url": "https://bird-bench.github.io/",
+          "focus": "按训练、开发与保留评测数据拆分，核对数据库版本。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "acl-2026-mtsql-r1",
+      "section": "research",
+      "date": "2026-07",
+      "date_basis": "published",
+      "title": "MTSQL-R1: Towards Long-Horizon Multi-Turn Text-to-SQL via Agentic Training",
+      "organization": "ACL 2026 · MTSQL-R1",
+      "url": "https://aclanthology.org/2026.acl-long.1563/",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reinforcement-learning",
+        "trajectory-optimization",
+        "verifiable-reward",
+        "text-to-sql",
+        "multi-turn"
+      ],
+      "summary": "先用含工具调用的轨迹做监督微调，再按难度训练多轮策略。将执行匹配与生成、验证、上下文连贯性等规则分量结合。",
+      "use_case": "固定同一组对话，对比终局奖励与逐轮奖励。分开统计单轮正确率和整段对话全部正确的比例。",
+      "caveat": "训练需准备数据库、Parquet、verl 和 GPU。CoSQL 与 SParC 的测试集受限，可先用开发集。",
+      "date_evidence": "ACL Anthology 标注 2026 年 7 月主会长文。",
+      "evidence_url": "https://aclanthology.org/2026.acl-long.1563/",
+      "reading_path": [
+        {
+          "title": "作者运行说明",
+          "url": "https://github.com/taichengguo/MTSQL-R1/blob/a720f970c4308980812d830bd60f1d69f2ab57fa/README.md",
+          "focus": "按两个阶段核对数据和环境。"
+        },
+        {
+          "title": "逐轮奖励",
+          "url": "https://github.com/taichengguo/MTSQL-R1/blob/a720f970c4308980812d830bd60f1d69f2ab57fa/verl/utils/reward_score/text2sql_process.py",
+          "focus": "跟踪各项分数进入 compute_score 的条件。"
+        },
+        {
+          "title": "训练入口",
+          "url": "https://github.com/taichengguo/MTSQL-R1/blob/a720f970c4308980812d830bd60f1d69f2ab57fa/run_train_text2sql_process.sh",
+          "focus": "检查权重和数据路径。"
+        },
+        {
+          "title": "CoSQL",
+          "url": "https://yale-lily.github.io/cosql",
+          "focus": "准备多轮训练与开发数据。"
+        },
+        {
+          "title": "SParC",
+          "url": "https://yale-lily.github.io/sparc",
+          "focus": "按会话拆分，避免相邻轮泄漏。"
+        },
+        {
+          "title": "4B 模型",
+          "url": "https://huggingface.co/taicheng/MTSQL-R1-CoSQL-4B",
+          "focus": "核对对应任务与权重。"
+        },
+        {
+          "title": "ACL 官方视频入口",
+          "url": "https://aclanthology.org/2026.acl-long.1563.mp4",
+          "focus": "会议页提供的视频链接，配合论文方法与附录阅读。"
+        }
+      ],
+      "paper": {
+        "venue": "ACL",
+        "edition": "2026",
+        "track": "Long Papers",
+        "authors": [
+          "Taicheng Guo",
+          "Hai Wang",
+          "Chaochun Liu",
+          "Mohsen Golalikhani",
+          "Xin Chen",
+          "Xiangliang Zhang",
+          "Chandan K. Reddy"
+        ],
+        "doi": "10.18653/v1/2026.acl-long.1563",
+        "dataset": "public",
+        "runtime": "local",
+        "verification": "materials"
+      },
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "icml-2026-mars-sql",
+      "section": "research",
+      "date": "2026-07",
+      "date_basis": "published",
+      "title": "MARS-SQL: A Multi-Agent Reinforcement Learning Framework For Text-To-SQL",
+      "organization": "ICML 2026 · PMLR 306",
+      "url": "https://proceedings.mlr.press/v306/yang26dh.html",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reinforcement-learning",
+        "trajectory-optimization",
+        "text-to-sql",
+        "multi-agent"
+      ],
+      "summary": "分开做表结构匹配、交互式查询生成和结果选择。生成角色在多轮数据库执行中学习，验证角色再从候选轨迹中作选择。",
+      "use_case": "固定候选总数，分别变更单条轨迹轮数与最后的选择器。报告候选里有正确答案和最终选中正确答案两项指标。",
+      "caveat": "需准备 BIRD 数据库与 GPU。比较不同轮数的模型时还要记录实际执行次数。",
+      "date_evidence": "PMLR 第 306 卷给出 ICML 2026 年 7 月会期与论文页码。",
+      "evidence_url": "https://proceedings.mlr.press/v306/yang26dh.html",
+      "reading_path": [
+        {
+          "title": "生成与评测流程",
+          "url": "https://github.com/YangHaolin0526/MARS-SQL/blob/0ece2afaba42b66ec99c8cbc3252ea091f1ba4c0/README.md",
+          "focus": "区分训练端和候选选择端。"
+        },
+        {
+          "title": "训练配置",
+          "url": "https://github.com/YangHaolin0526/MARS-SQL/blob/0ece2afaba42b66ec99c8cbc3252ea091f1ba4c0/Mars-train/README.md",
+          "focus": "核对 DB_PATH、模型与数据目录。"
+        },
+        {
+          "title": "五轮模型",
+          "url": "https://huggingface.co/Yanghl0526/Qwen-SQL-7B-bird_5turns_80step",
+          "focus": "固定模型检查轮数差异。"
+        },
+        {
+          "title": "BIRD 数据与评测",
+          "url": "https://bird-bench.github.io/",
+          "focus": "按训练、开发与保留评测数据拆分，核对数据库版本。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "acl-2026-mixture-of-minds",
+      "section": "research",
+      "date": "2026-07",
+      "date_basis": "published",
+      "title": "Mixture-of-Minds: Multi-Agent Reinforcement Learning for Table Understanding",
+      "organization": "ACL 2026 · Mixture-of-Minds",
+      "url": "https://aclanthology.org/2026.acl-long.112/",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reinforcement-learning",
+        "trajectory-optimization",
+        "multi-agent",
+        "table-reasoning"
+      ],
+      "summary": "把表格任务拆成规划、代码和回答三个角色。按下游代码分支的正确率给前面的计划打分，逐阶段训练后再生成下一批候选。",
+      "use_case": "比较计划通过率、有效代码比例与最终答对率。检查筛选脚本中平均正确率大于 0.1 的条件会排除哪些难题。",
+      "caveat": "样例依赖多卡训练环境、verl 与 vLLM。固定上游模型后再比较分支采样量。",
+      "date_evidence": "ACL Anthology 2026 年 7 月长文。",
+      "evidence_url": "https://aclanthology.org/2026.acl-long.112/",
+      "reading_path": [
+        {
+          "title": "分阶段训练",
+          "url": "https://github.com/Tonyzhou98/mixture-of-minds/blob/bf25c899238078cbb544d14f1e41b1e168e4546b/README.md",
+          "focus": "核对三个角色的训练顺序。"
+        },
+        {
+          "title": "计划筛选",
+          "url": "https://github.com/Tonyzhou98/mixture-of-minds/blob/bf25c899238078cbb544d14f1e41b1e168e4546b/datasets/plan_agent_grpo_data_generation.py",
+          "focus": "先过滤再选最高均分，按代码条件核对分母。"
+        },
+        {
+          "title": "训练与评测数据",
+          "url": "https://github.com/Tonyzhou98/mixture-of-minds/tree/bf25c899238078cbb544d14f1e41b1e168e4546b/datasets",
+          "focus": "区分 TableInstruct 与 TableBench、FinQA 的用途。"
+        },
+        {
+          "title": "ACL 官方视频入口",
+          "url": "https://aclanthology.org/2026.acl-long.112.mp4",
+          "focus": "会议页提供的视频链接，配合论文方法与附录阅读。"
+        }
+      ],
+      "paper": {
+        "venue": "ACL",
+        "edition": "2026",
+        "track": "Long Papers",
+        "authors": [
+          "Yuhang Zhou",
+          "Mingrui Zhang",
+          "Ke Li",
+          "Mingyi Wang",
+          "Qiao Liu",
+          "Qifei Wang",
+          "Jiayi Liu",
+          "Fei Liu",
+          "Serena Li",
+          "Weiwei LI",
+          "Mingze Gao",
+          "Abhishek Kumar",
+          "Xiangjun Fan",
+          "Zhuokai Zhao",
+          "Lizhu Zhang"
+        ],
+        "doi": "10.18653/v1/2026.acl-long.112",
+        "dataset": "public",
+        "runtime": "local",
+        "verification": "materials"
+      },
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "acl-2026-foreagent",
+      "section": "research",
+      "date": "2026-07",
+      "date_basis": "published",
+      "title": "Can We Predict Before Executing Machine Learning Agents?",
+      "organization": "ACL 2026 · ForeAgent",
+      "url": "https://aclanthology.org/2026.acl-long.182/",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "trajectory-optimization",
+        "data-science",
+        "reranking",
+        "cost-control"
+      ],
+      "summary": "把机器学习实验轨迹组成可比较的方案，先用模型预测优劣，再实际运行选中的实验。可减少昂贵的训练尝试。",
+      "use_case": "固定候选池，在相同执行预算下比较随机选择与预测后选择。分别记录成对判断准确率、真实分数与总耗时。",
+      "caveat": "轨迹预选使用模型判断。重跑竞赛实验还需 MLE-bench 与相应数据权限。论文样本量和公开版本需分别核对。",
+      "date_evidence": "ACL Anthology 2026 年 7 月长文。",
+      "evidence_url": "https://aclanthology.org/2026.acl-long.182/",
+      "reading_path": [
+        {
+          "title": "成对排序入口",
+          "url": "https://github.com/zjunlp/predict-before-execute/blob/c4d52cf99bd870d830b456ac7c0684aec1aef375/grade/README.md",
+          "focus": "比较成对判断与组内排序。"
+        },
+        {
+          "title": "公开偏好样本",
+          "url": "https://huggingface.co/datasets/zjunlp/PredictBeforeExecute",
+          "focus": "先记下下载版本与行数。"
+        },
+        {
+          "title": "实验环境",
+          "url": "https://github.com/zjunlp/predict-before-execute/blob/c4d52cf99bd870d830b456ac7c0684aec1aef375/mle-bench/README.md",
+          "focus": "确认执行条件和依赖。"
+        },
+        {
+          "title": "ACL 官方视频入口",
+          "url": "https://aclanthology.org/2026.acl-long.182.mp4",
+          "focus": "会议页提供的视频链接，配合论文方法与附录阅读。"
+        }
+      ],
+      "paper": {
+        "venue": "ACL",
+        "edition": "2026",
+        "track": "Long Papers",
+        "authors": [
+          "Jingsheng Zheng",
+          "Jintian Zhang",
+          "Yujie Luo",
+          "Yuren Mao",
+          "Yunjun Gao",
+          "Lun Du",
+          "Huajun Chen",
+          "Ningyu Zhang"
+        ],
+        "doi": "10.18653/v1/2026.acl-long.182",
+        "dataset": "public",
+        "runtime": "service",
+        "verification": "materials"
+      },
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "spreadsheet-rl-workbook-rewards",
+      "section": "research",
+      "date": "2026-05-21",
+      "date_basis": "published",
+      "title": "Spreadsheet-RL: Advancing Large Language Model Agents on Realistic Spreadsheet Tasks via Reinforcement Learning",
+      "organization": "Banghao Chi et al.",
+      "url": "https://arxiv.org/abs/2605.22642",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reinforcement-learning",
+        "verifiable-reward",
+        "trajectory-optimization",
+        "spreadsheet",
+        "tool-use"
+      ],
+      "summary": "多轮编辑表格后重算工作簿。12 月更新的评测器在值匹配之外，还检查指定单元格是否有公式，以及填充和字体的 RGB 颜色。",
+      "use_case": "比较 values_only 和 three_check。设计一个直接写入正确数值的工作簿，再测试写了错误公式却碰巧得到相同数字的情况。",
+      "caveat": "基础版数据可公开读取。作者另列的 Verified 版本在核验时返回 HTTP 401。完整评测需 Windows Excel 服务，公式存在性无法证明逻辑正确。",
+      "date_evidence": "arXiv 首版为 2026-05-21。固定项目说明记录 12 月 22 日的评测器和数据更新。",
+      "evidence_url": "https://arxiv.org/abs/2605.22642",
+      "reading_path": [
+        {
+          "title": "训练与工作簿评测",
+          "url": "https://github.com/Spreadsheet-RL/Spreadsheet-RL/blob/1f482b0d10c36665b9a373682f49819d3f0ffdaa/README.md",
+          "focus": "对照两种终态验证方式。"
+        },
+        {
+          "title": "公开基础数据集",
+          "url": "https://huggingface.co/datasets/Spreadsheet-RL/Spreadsheet-RL",
+          "focus": "记录具体版本和目标区域，基础版与作者提及的 Verified 版本分开使用。"
+        },
+        {
+          "title": "4B 权重",
+          "url": "https://huggingface.co/Spreadsheet-RL/Spreadsheet-RL-4B",
+          "focus": "核对工具配置及模型的匹配关系。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "harnesssql-agent-rollouts",
+      "section": "research",
+      "date": "2026-10-08",
+      "date_basis": "published",
+      "title": "HarnessSQL: Harness-Native Training for SQL Agents in Realistic Database Environments",
+      "organization": "Haolin Yang et al.",
+      "url": "https://arxiv.org/abs/2610.12274",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "reinforcement-learning",
+        "trajectory-optimization",
+        "verifiable-reward",
+        "text-to-sql",
+        "sandbox"
+      ],
+      "summary": "让轨迹采集、监督微调与在线强化学习共享工具环境。按样本隔离数据库会话，用隐藏参考结果核对提交的 SQL。",
+      "use_case": "先逐题回放参考查询，把环境自身无法通过的题单列。只把确认通过的轨迹交给监督微调，再比较强化学习前后表现。",
+      "caveat": "作者提供数据构建与训练脚本，需另备数据库、生成轨迹并配置训练服务。参考查询回放只验证环境。",
+      "date_evidence": "arXiv 首版为 2026-10-08，v3 更新于 10 月 14 日。",
+      "evidence_url": "https://arxiv.org/abs/2610.12274",
+      "reading_path": [
+        {
+          "title": "环境准备",
+          "url": "https://github.com/YangHaolin0526/HarnessSQL/blob/1749042ef9c719968a948c5776ead62e4ae7c097/README.md",
+          "focus": "核对 Spider 2.0 任务与数据库转换。"
+        },
+        {
+          "title": "轨迹转训练样本",
+          "url": "https://github.com/YangHaolin0526/HarnessSQL/blob/1749042ef9c719968a948c5776ead62e4ae7c097/trajectories/build_sft_from_dsh.py",
+          "focus": "核实保留条件和工具调用的序列化。"
+        },
+        {
+          "title": "参考查询回放",
+          "url": "https://github.com/YangHaolin0526/HarnessSQL/blob/1749042ef9c719968a948c5776ead62e4ae7c097/training/rl/scripts/replay_all_oracles.py",
+          "focus": "先检验环境基线。"
+        },
+        {
+          "title": "强化学习说明",
+          "url": "https://github.com/YangHaolin0526/HarnessSQL/blob/1749042ef9c719968a948c5776ead62e4ae7c097/docs/rl.md",
+          "focus": "对照奖励条件和隔离会话。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-12-25-rl-trajectories-rewards",
+      "title": "强化学习、轨迹优化与奖励模型",
+      "kind": "thematic-enrichment",
+      "as_of": "2026-12-25",
+      "window_start": "2026-04-02",
+      "previous_as_of": "2026-12-25",
+      "base_commit": "8f86cde629409d4c1e6798e875af3233ad0a2f31",
+      "previous_total": 392,
+      "added_total": 18,
+      "updated_total": 9,
+      "added_ids": [
+        "aws-zuora-rl-trace-replay",
+        "snowflake-prism-ds-trajectory-selection",
+        "snowflake-hybridresearcher-rl",
+        "thinking-machines-revisql-training",
+        "agent-lightning-spider-v0",
+        "enumgrpo-query-cost",
+        "envcommons-dabstep-reward",
+        "fzu-jd-agentic-rl-sql",
+        "gradesql-outcome-reward",
+        "emnlp-2026-v-tabler1-pgpo",
+        "sigmod-2026-reward-sql",
+        "caper-clause-level-prm",
+        "acl-2026-mtsql-r1",
+        "icml-2026-mars-sql",
+        "acl-2026-mixture-of-minds",
+        "acl-2026-foreagent",
+        "spreadsheet-rl-workbook-rewards",
+        "harnesssql-agent-rollouts"
+      ],
+      "updated_ids": [
+        "kdd-dataprm-process-reward-data-analysis",
+        "neurips-bird-rl-stateful-sql-agents",
+        "wsdm-tablemind-programmatic-table-agent",
+        "wsdm-coda-context-decoupled-retrieval-agent",
+        "icml-deepanalyze-autonomous-data-science",
+        "pvldb-toffee-data-agent-trajectory-demo",
+        "aaai-retrysql-self-correcting-query-generation",
+        "www-star-structured-table-reasoning",
+        "iclr-darebench-data-science-fidelity"
+      ],
+      "review_note": "新增 10 篇附代码的论文、2 个开源实现、1 个评测环境、4 篇工程文章与 1 则国内报告议程。9 条旧资料补标。离线核对 GradeSQL 两版训练集，运行 V-tableR1 评分函数的 12 个用例。"
+    },
     {
       "id": "2026-12-25-memory-and-repair",
       "title": "自我进化、记忆与错误修复",

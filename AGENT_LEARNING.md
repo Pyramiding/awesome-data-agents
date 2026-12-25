@@ -1,6 +1,6 @@
 # Data Agent 自我进化、记忆与错误修复
 
-[返回总览](README.md) · [专题资料库](https://pyramiding.github.io/awesome-data-agents/?topic=learning#library) · [执行与评测实战](AGENT_PRACTICE.md) · [复算记录](reproductions/memory-transfer.md)
+[返回总览](README.md) · [专题资料库](https://pyramiding.github.io/awesome-data-agents/?topic=learning#library) · [执行与评测实战](AGENT_PRACTICE.md) · [强化学习与奖励模型](AGENT_TRAINING.md) · [复算记录](reproductions/memory-transfer.md)
 
 **上次改对的 SQL，下一次该不该用？** 先看一个反例，再选论文或项目。若只想验证记忆的收益，直接从[逐题结果和复算命令](reproductions/memory-transfer.md#如何复算)开始，无需模型密钥。
 

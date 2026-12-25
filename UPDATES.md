@@ -4,6 +4,17 @@
 
 按批次查看新增资料、条目修订和核验说明。每个资料批次都有固定的网页版链接。条目沿用原始发布、会议场次或版本日期，站点改版也在这里留档。
 
+## 2026-12-25 强化学习、轨迹优化与奖励模型
+
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-rl-trajectories-rewards#library) · [按机制筛选](https://pyramiding.github.io/awesome-data-agents/?topic=training#library) · [专题导读](AGENT_TRAINING.md) · [可复现实验](reproductions/agent-rewards.md)
+
+按原始日期补录 4 月 2 日至 12 月 22 日的 **18 条**资料，索引从 **392 条增至 410 条**。另为 DataPRM、BIRD-RL、TableMind、CoDA、DeepAnalyze、TOFFEE、RetrySQL、STaR 与 DARE-Bench 共 9 条已有资料补充标签。
+
+- **10 篇论文均附作者代码。** 从 GradeSQL 的终答重排、CAPER 与 Reward-SQL 的过程监督，到多角色训练、表格编辑和实验轨迹优选。附三篇 ACL 主会论文的视频入口。
+- **2 个开源实现和 1 个评测环境。** Agent Lightning 示例固定在 v0.x 分支，EnumGRPO 有 SWAN 数据和经验池。DABStep 的托管评测实现另列服务条件。
+- **4 篇工程文章和 1 则报告议程。** Zuora 介绍查询回放，ReViSQL 团队核对参考答案，Snowflake 分别讨论分析轨迹筛选和跨工具训练。京东智能城市研究院的报告只核实到摘要。
+- **实跑范围。** 核对两份 GradeSQL 训练文件的题组与标签，调用 V-tableR1 固定版本评分函数 12 次。未重新训练模型、运行完整基准或重放企业环境。
+
 ## 2026-12-25 自我进化、记忆与错误修复
 
 [查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-memory-and-repair#library) · [按机制筛选](https://pyramiding.github.io/awesome-data-agents/?topic=learning#library) · [专题导读](AGENT_LEARNING.md) · [离线复算](reproductions/memory-transfer.md)

@@ -48,6 +48,8 @@ GitHub Actions 的 `Validate catalog and browser` 对推送、PR 和手动触发
 
 资料类型保持原来的六类。工程主题由 `TOPICS` 中的标签映射推导。一条资料可以属于多个主题，主题数量不能相加当作总数。
 
+[训练与奖励专题](https://pyramiding.github.io/awesome-data-agents/?topic=training#library) 支持强化学习、轨迹优化、奖励模型、可验证奖励四种筛选。选择[已实跑部分步骤的论文](https://pyramiding.github.io/awesome-data-agents/?topic=training&type=research&verification=partial-run#library)可以从详情进入评分实验。
+
 [进化与纠错专题](https://pyramiding.github.io/awesome-data-agents/?topic=learning#library) 汇集带有 `self-evolution`、`memory` 或 `error-repair` 标签的条目。专题按钮复用技术标签筛选，切换时保留资料类型、搜索词和批次。选「全部机制」只清空标签。
 
 类型与主题可以交叉筛选。侧栏类型数量保留其他筛选条件、忽略当前类型；主题数量保留其他条件、忽略当前主题。因此它们表示可切换到的结果数，不是固定的全站统计。

@@ -52,11 +52,14 @@ export const TAG_LABELS = {
   'self-hosted': '自托管', 'metric-contract': '指标契约', multimodal: '多模态', slides: '讲义',
   transcript: '实录', video: '视频', 'video-page': '视频入口', api: 'API', chatbi: 'ChatBI',
   competition: '竞赛', tianchi: '阿里云天池', datafuntalk: 'DataFunTalk',
-  'self-evolution': '自我进化', 'error-repair': '错误修复'
+  'self-evolution': '自我进化', 'error-repair': '错误修复',
+  'reinforcement-learning': '强化学习', 'trajectory-optimization': '轨迹优化',
+  'reward-model': '奖励模型', 'verifiable-reward': '可验证奖励'
 };
 
 // Editorial navigation lenses. A resource can belong to more than one topic.
 export const TOPICS = [
+  { id: 'training', label: '训练与奖励', en: 'TRAINING', icon: 'flask', description: '筛选训练轨迹，比较可验证奖励与奖励模型，复查策略更新。', tags: ['reinforcement-learning', 'trajectory-optimization', 'reward-model', 'verifiable-reward'] },
   { id: 'learning', label: '进化与纠错', en: 'LEARNING', icon: 'history', description: '追踪错误如何修复、经验何时写入，以及新任务能否从中受益。', tags: ['self-evolution', 'memory', 'error-repair'] },
   { id: 'context', label: '语义与上下文', en: 'CONTEXT', icon: 'layers', description: '指标、本体、元数据与记忆，先让 Agent 理解业务。', tags: ['semantic-layer', 'ontology', 'context', 'context-graph', 'memory', 'context-as-code', 'semantic-model', 'semantic-catalog', 'semantic-view', 'knowledge-graph', 'enterprise-context', 'context-model', 'catalog', 'metrics', 'metric-contract', 'retrieval', 'rag', 'schema', 'knowledge-engineering'] },
   { id: 'analysis', label: '问数与分析', en: 'ANALYSIS', icon: 'chart', description: '从自然语言问数到 SQL、分析、图表与报告交付。', tags: ['text-to-sql', 'sql', 'analytics', 'chatbi', 'data-science', 'visualization', 'report', 'reporting', 'notebook', 'dashboard', 'insight-discovery', 'root-cause-analysis', 'data-assistant', 'qsql', 'semantic-sql', 'data-apps'] },

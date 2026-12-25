@@ -2,9 +2,9 @@
 
 [返回总览](README.md) · [项目资料路线](PROJECT_GUIDE.md) · [机器索引](resources.json) · [更新记录](UPDATES.md)
 
-**资料截止：2026-12-01。** 每条导读标明可访问的材料和建议关注的技术细节。阅读视频时，可优先使用已记录的时间点或文字实录。
+**资料截止：2026-12-25。** 每条导读标明可访问的材料和建议关注的技术细节。阅读视频时，可优先使用已记录的时间点或文字实录。
 
-[按问题找分享](#先按问题选择) · [DataFunTalk](#datafuntalk-讲义与图文实录) · [竞赛讲义与回放](#竞赛讲义与回放) · [公开实录与幻灯片](#公开实录与幻灯片)
+[按问题找分享](#先按问题选择) · [强化学习与轨迹优化](#强化学习与轨迹优化) · [DataFunTalk](#datafuntalk-讲义与图文实录) · [竞赛讲义与回放](#竞赛讲义与回放) · [公开实录与幻灯片](#公开实录与幻灯片)
 
 ## 先按问题选择
 
@@ -16,6 +16,18 @@
 | 怎样把判断与证据留给下一次任务？ | Build 3 AI Harnesses | 为一个指标写定义、检查与证据记录，再实现实际生效的门禁和失效检查 |
 | 怎样让上下文成为团队可维护的资产？ | Atlan Context Conference | 区分已确认指标、推断、人工审核与版本变更 |
 | 怎样开始配置一个托管分析 Agent？ | 火山引擎培训页 + 对应版本文档 | 先核对版本形态、可检索资产和工具开关，再验证实际调用身份 |
+
+## 强化学习与轨迹优化
+
+[专题导读与代码](AGENT_TRAINING.md) · [网页筛选](https://pyramiding.github.io/awesome-data-agents/?topic=training#library)
+
+| 想解决的问题 | 一手资料 | 阅读提示 |
+| --- | --- | --- |
+| 如何重放一条新的 SQL？ | [AWS × Zuora 技术文章](https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/) | 区分录制的工具响应、冻结的数据库和线上影子评测。 |
+| 有了执行反馈还要核对什么？ | [Thinking Machines 与 ReViSQL 团队](https://thinkingmachines.ai/news/putting-task-expertise-into-rl/) | 查看参考 SQL、问题与外部证据的修订，再读训练配置。 |
+| 多条有效轨迹如何取舍？ | [PRISM-DS](https://www.snowflake.com/en/blog/engineering/dare-bench-llm-data-science-workflows/) · [HybridResearcher](https://www.snowflake.com/en/blog/engineering/hybridresearcher-deep-research-agents/) | 分开看监督样本筛选和强化学习时的提前终止。 |
+| 哪些步骤应参与训练？ | [MTSQL-R1](https://aclanthology.org/2026.acl-long.1563/) · [Mixture-of-Minds](https://aclanthology.org/2026.acl-long.112/) · [ForeAgent](https://aclanthology.org/2026.acl-long.182/) | ACL 论文页附官方视频入口，分别关注逐轮反馈、分阶段训练和执行前优选。 |
+| 国内有哪些相关交流？ | [福州大学报告通知](https://ccds.fzu.edu.cn/info/1150/11664.htm) | 2026-04-02，京东智能城市研究院潘哲逸。仅有议程与摘要。 |
 
 ## DataFunTalk 讲义与图文实录
 

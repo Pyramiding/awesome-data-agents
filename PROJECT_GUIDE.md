@@ -19,6 +19,7 @@
 | Notebook 数据科学与可视分析 | Jupyter AI / Data Formulator | 单元格、运行输出或分析分支可审阅与继续执行 |
 | 自动实验与模型改进 | R&D-Agent | 假设、实验代码、实际测量与反馈完整闭环 |
 | 数据工程能力验收 | ADE-bench | 固定环境中的任务通过率、成本、运行时和失败记录 |
+| 训练 SQL Agent 与评估轨迹 | [Agent Lightning、EnumGRPO 与 DABStep](AGENT_TRAINING.md#三条实现路线) | 指出哪个角色参与更新、相对成本怎样变化、最终答案由谁判分 |
 | 从已完成任务提取经验 | [Dash、DataAgent 与 Mem0 接入示例](AGENT_LEARNING.md#三个开源项目) | 找到经验写入点，验证新会话能否读到、旧规则如何撤回、不同用户是否隔离 |
 | 查询校验、失败恢复与策略对照 | [Data Agent 执行与评测实战](AGENT_PRACTICE.md) | 一条查询结果有误的可复查轨迹，以及模型、工具和预算一致的对照 |
 

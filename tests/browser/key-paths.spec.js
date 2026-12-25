@@ -29,6 +29,34 @@ test.beforeEach(async ({ page }) => {
   page.on('pageerror', error => { throw error; });
 });
 
+test('training filters distinguish reward models, rules and the scored example', async ({ page }) => {
+  await load(page);
+  await page.getByRole('link', { name: '强化学习、轨迹优化与奖励模型' }).click();
+  const guide = page.locator('#training-guide');
+  await expect(guide).toBeVisible();
+  await expect(page.locator('#learning-guide')).toBeHidden();
+  await expect(guide.getByRole('link', { name: '专题导读' })).toHaveAttribute('href', /AGENT_TRAINING\.md$/);
+  await expect(guide.getByRole('link', { name: '数据与评分实测' })).toHaveAttribute('href', /agent-rewards\.md$/);
+  const group = ['reinforcement-learning', 'trajectory-optimization', 'reward-model', 'verifiable-reward'];
+  for (const tag of [...group, '']) {
+    const button = guide.locator('[data-mechanism="' + tag + '"]');
+    await button.click();
+    const expected = data.resources.filter(r => tag ? r.tags.includes(tag) : r.tags.some(t => group.includes(t)));
+    await expect(page.locator('#results-heading strong')).toHaveText(String(expected.length));
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    expect(new URL(page.url()).searchParams.get('tag') || '').toBe(tag);
+  }
+  await load(page, '?topic=training&type=research&tag=reward-model&verification=partial-run#library');
+  await page.reload();
+  await expect(guide.getByRole('button', { name: '奖励模型' })).toHaveAttribute('aria-pressed', 'true');
+  const example = page.locator('.resource-card[data-id="emnlp-2026-v-tabler1-pgpo"]');
+  await example.locator('.resource-title').click();
+  await expect(page.locator('#detail-body a[href$="reproductions/agent-rewards.md"]').first()).toBeVisible();
+  await page.locator('#close-dialog').click();
+  await page.locator('#clear-filters').click();
+  await expect(guide).toBeHidden();
+});
+
 test('learning guide shares mechanism, type and batch filters', async ({ page }) => {
   await load(page);
   const guide = page.locator('#learning-guide');

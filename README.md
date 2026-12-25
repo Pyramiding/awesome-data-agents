@@ -6,9 +6,9 @@
 
 A curated guide to Data Agent architectures, implementations, research, competitions, and talks, with Chinese reading notes and links to original sources.
 
-**392 条资料** · `93` 架构与实践 · `45` 公开实现 · `45` 分享与议程 · `141` 研究 · `38` 持续文档 · `30` 评测
+**410 条资料** · `97` 架构与实践 · `47` 公开实现 · `46` 分享与议程 · `151` 研究 · `38` 持续文档 · `31` 评测
 
-**资料截止：2026-12-25（Asia/Shanghai）** · [本批新增 16 条、补标 7 条](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-memory-and-repair#library) · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
+**资料截止：2026-12-25（Asia/Shanghai）** · [本批新增 18 条、补标 9 条](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-rl-trajectories-rewards#library) · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
 
 ![Data Agent 系统参考图。身份、权限、预算和审计贯穿上下文检索、工具执行与结果验证。运行记录经评测与人工审核后用于改进。](data-agent-system-map-v2.png)
 
@@ -26,6 +26,7 @@ A curated guide to Data Agent architectures, implementations, research, competit
 | 找讲义、实录与工程案例 | [公开分享](TALKS.md) · [DataFunTalk](TALKS.md#datafuntalk-讲义与图文实录) · [国内案例](#国内工程案例与项目文档) · [海外案例](#海外工程案例与项目文档) |
 | 找论文、数据和复现入口 | [论文目录](PAPERS.md) · [本仓实跑记录](#论文筛选与本仓实跑) · [评测基准](#benchmark-选择指南) |
 | 验证 Agent 的执行和修复 | [执行与评测实战](AGENT_PRACTICE.md) · [漏筛反例](examples/filter-counterexample.sql) · [IntentGuard 复算](reproductions/intentguard.md) |
+| 训练分析 Agent 并验证奖励 | [强化学习、轨迹优化与奖励模型](AGENT_TRAINING.md) · [按训练机制筛选](https://pyramiding.github.io/awesome-data-agents/?topic=training#library) · [两个 CPU 实验](reproductions/agent-rewards.md) |
 | 让 Agent 从错误中学习 | [自我进化、记忆与错误修复](AGENT_LEARNING.md) · [按机制筛选](https://pyramiding.github.io/awesome-data-agents/?topic=learning#library) · [分库复算](reproductions/memory-transfer.md) |
 | 看竞赛、数据与获奖方案 | [KDD Cup 与阿里云天池](#竞赛与赛后方案) |
 | 回查收录批次 | [更新记录与网页版批次链接](UPDATES.md) |
@@ -200,6 +201,8 @@ Trace → Evals → 回归 → 反馈/记忆
 
 三个样例的运行记录列出固定版本、命令、实际输出与测试范围。 [PrepBench 评测输入](reproductions/prepbench.md) · [AutoDDG 本地描述生成](reproductions/autoddg.md) · [QuWARTS 文档抽取与查询](reproductions/quwarts.md) · [网页版样例筛选](https://pyramiding.github.io/awesome-data-agents/?type=research&verification=sample-run#library)
 
+**训练集正负样本各一半，每道题的候选也平衡吗？** GradeSQL 平衡版原有 2,642 个正负等量的题组，按同题 SQL 原文去重后，其中 1,334 组仍然等量。再看 V-tableR1 的 12 个评分用例，检查过程分跨过阈值时，正确答案能多拿多少分。 [复算命令与结果](reproductions/agent-rewards.md) · [工程实践与会议视频](TALKS.md#强化学习与轨迹优化)
+
 ### 执行与评测实战
 
 **SQL 查出的数字对了，筛选条件就一定写全了吗？** 用两组 SQLite 样例复现漏筛和关联重复计数，再用 IntentGuard 的公开记录区分改对、仍然答错和转为澄清或放弃三种结果。 [专题导读](AGENT_PRACTICE.md) · [逐题复算](reproductions/intentguard.md) · [查询校验专题 4 篇论文](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification&type=research#library)
@@ -223,6 +226,8 @@ Trace → Evals → 回归 → 反馈/记忆
 | 生产分析问题的成本质量权衡 | [ClickHouse Agentic Analytics Benchmark](https://clickhouse.com/blog/agentic-analytics-benchmark-data-agent-mnist) | 通过率、成本、时延与轮次预算 | 模型和工具配置会显著影响横向比较 |
 
 ## 增量更新
+
+**12 月 25 日 · 强化学习、轨迹优化与奖励模型** · 从 [Zuora 的轨迹回放](https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/) 到 [Agent Lightning 的角色训练](https://github.com/microsoft/agent-lightning/blob/6db3c73dc0af2e50fe80e56873a57c1703f1b2a7/docs/how-to/train-sql-agent.md)，跟踪一条分析轨迹怎样进入训练，以及如何验证收益。 [专题导读](AGENT_TRAINING.md) · [网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-rl-trajectories-rewards#library)
 
 **12 月 25 日 · 自我进化、记忆与错误修复** · 新增 9 篇论文、3 个开源项目和 4 份工程与评测资料。沿着一次 SQL 修复，追踪经验如何写入、何时调用、何时撤回。 [专题导读](AGENT_LEARNING.md) · [网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-memory-and-repair#library)
 
