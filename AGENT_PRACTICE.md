@@ -1,8 +1,24 @@
 # Data Agent 执行与评测实战
 
-[项目指南](PROJECT_GUIDE.md) · [设计评审模板](DESIGN_REVIEW.md) · [本批资料](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-18-agent-execution-eval#library)
+[项目练习](PROJECT_GUIDE.md#从问数到验收) · [设计评审模板](DESIGN_REVIEW.md) · [实录与讲义](TALKS.md) · [执行与评测资料](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-18-agent-execution-eval#library) · [查询校验与恢复](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification#library)
 
-从一个查询能执行、结果却出错的公开样例起步。先记录错误产生的环节，再设计工具反馈和修复策略，最后用成对实验检验效果。
+先用两个 SQLite 例子找出查询里不容易察觉的错误，再看改写策略能修正多少条、少回答多少条、额外用了多少次调用。样例数据均为虚构，无需模型或云服务。
+
+## 三条查询结果相同，怎样找出漏写的条件
+
+问「二楼有多少本纸质书？」起初只有二楼的纸质书和一楼的有声书各一本。只筛楼层、只筛载体和同时筛两项都会选中同一本书。要区分这三条查询，只需把已有的楼层和载体重新组合。
+
+```sh
+sqlite3 -header -column :memory: < examples/filter-counterexample.sql
+```
+
+| 数据逐步变化 | 同时筛两项 | 漏掉楼层 | 漏掉载体 |
+| --- | ---: | ---: | ---: |
+| 初始两本书 | 1 | 1 | 1 |
+| 加入一楼纸质书 | 1 | 2 | 1 |
+| 再加入二楼有声书 | 1 | 2 | 2 |
+
+第一条新增记录只违反楼层条件，第二条只违反载体条件。哪次计数偏大，就能定位漏掉了哪项。这个做法适合为查询设计回归测试。论文讨论了单表区间条件组合的保证范围，本仓只运行了上面这个独立示例。 [样例 SQL](examples/filter-counterexample.sql) · [Right Rows, Wrong Rule?](https://arxiv.org/abs/2612.41206)
 
 ## 复现一对多关联造成的计数偏差
 
@@ -33,6 +49,12 @@ sqlite3 -header -column :memory: < examples/join-cardinality.sql
 
 需要练习服务身份、跨会话状态和调用延迟时，可按 Google Codelab 把只读查询接入云端，并检查 Cloud Trace。 [Google ADK 实操](https://codelabs.developers.google.com/next26/adk-deploy-scale)
 
+## 执行前检查能修正多少次错误
+
+SQL 超时后，保留原查询的逻辑可能连错误也一起保留。IntentGuard 根据原问题和表定义提取约束，检查新查询的时间范围和关联粒度。Pipette 则在查询使用的数据快照里检查重复、并列和空值。前者适合研究改写时如何保留意图，后者适合研究哪些错误必须读取数据才看得出来。 [IntentGuard](https://arxiv.org/abs/2612.38209) · [Pipette](https://arxiv.org/abs/2612.33805)
+
+本仓按模型和题号复算了 IntentGuard 第七组的 **96 对公开结果**。只给提示时，17 个答案错误但仍交付。加入检查后，其中 15 个改对，1 个转为澄清或放弃，1 个仍答错。两组调用总数分别为 184 和 201。这里沿用作者的判定标签，下面的三种策略另列为实验设计。 [运行命令与逐项对照](reproductions/intentguard.md)
+
 ## Agent 策略的对照实验
 
 沿同一批任务比较三种策略。固定模型版本、工具权限、数据快照，以及单题的 Token 和工具调用上限。
@@ -53,5 +75,7 @@ sqlite3 -header -column :memory: < examples/join-cardinality.sql
 | --- | --- |
 | 澄清、报错后继续做任务、工具交互轨迹 | [BIRD-INTERACT](https://github.com/bird-bench/BIRD-Interact) |
 | 自动生成反例数据以区分候选 SQL | [DPC](https://github.com/HKUSTDial/DPC) |
+| 为合成题目构造可执行的库，检查不同候选能否产生不同结果 | [BridgeSQL](https://arxiv.org/abs/2612.36467) |
+| 从成功会话中发现重复重试，评估修订目录后的效果 | [GitHub Qubot](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/) |
 | 多文件工作区分析与表格结果 | [DataSpace](https://arxiv.org/abs/2608.03451) |
 | 连续任务中经验复用的收益与成本，以及数据变化后的适应 | [FDABench2](https://arxiv.org/abs/2612.16865) |

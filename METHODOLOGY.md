@@ -2,11 +2,11 @@
 
 ## Snapshot
 
-- Snapshot date: **2026-12-18 (Asia/Shanghai)**
+- Snapshot date: **2026-12-25 (Asia/Shanghai)**
 - Latest targeted evidence review: **2026-11-30**, MotherDuck playback entry and SLayer pinned license and package metadata
-- Latest incremental review: **2026-11-25–2026-11-30**, covering hands-on engineering write-ups, talk materials, and implementation releases. Earlier additions retain their original dates. The review revisits the prior cutoff day to cover publications with day-level dates.
+- Latest incremental review: **2026-12-19–2026-12-25**. Added two engineering articles, two implementations, one product guide and four research papers. Updated the existing OpenDataAgent and Datasette Agent records in place.
 - Latest thematic enrichment: **2026-12-18**, adding selected resources on execution, verification, recovery, and evaluation. The batch includes a December preprint and older sources at their original dates.
-- Latest paper artifact review: **2026-11-30**, checking SIGMOD and VLDB proceedings, publication dates, author code, public data, and the scope of documented reproduction.
+- Latest paper artifact review: **2026-12-25**. Checked author materials for four December submissions. The [IntentGuard recount](reproductions/intentguard.md) uses published verdicts without rerunning inference or the database. The [SQLite filter example](examples/filter-counterexample.sql) uses independently invented data. Neither counts as a full benchmark run.
 - Latest targeted addition: **2026-11-22**, the ISC data-agent general-requirements consultation draft only; original notice date and snapshot cutoff retained, not a full-catalog recheck
 - Scope: Data Agents for analytics, data science, data engineering, data management, and data governance
 - Default evidence: the author, project, vendor, paper, or conference's own page

@@ -21,6 +21,18 @@
 | 数据工程能力验收 | ADE-bench | 固定环境中的任务通过率、成本、运行时和失败记录 |
 | 查询校验、失败恢复与策略对照 | [Data Agent 执行与评测实战](AGENT_PRACTICE.md) | 一条查询结果有误的可复查轨迹，以及模型、工具和预算一致的对照 |
 
+## 从问数到验收
+
+先跑[图书借阅样例](examples/join-cardinality.sql)，再按下表选择一项练习。样例能在 SQLite 中独立运行。表中项目已核对公开材料，接入和运行条件见[本批条目](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification#library)。
+
+| 要回答的问题 | 实现与版本 | 可以怎样验收 |
+| --- | --- | --- |
+| 哪条规则决定了数字？ | [Atlan Analytics Agent 1.0.1](https://github.com/atlan-oss/analytics-agent/blob/f7cf15bf1d2de2f8c0e43b37c600d77b2d36dc41/README.md) · [问数流程](https://github.com/atlan-oss/analytics-agent/blob/f7cf15bf1d2de2f8c0e43b37c600d77b2d36dc41/skills/ask/SKILL.md) | 给虚构 CSV 追加一行合计，核对它是否被重复计入。检查回答能否说明依据，以及何时保存规则。 |
+| 预览成功能发现重复计数吗？ | [DataEase v3.4.0 工具反馈](https://github.com/dataease/dataease/blob/7417798d5bb1f59103f23d446154e0d435dafb5e/core/core-backend/src/main/resources/ai/prompts/tools/dataset-sql.md) · [关联指南](https://github.com/dataease/dataease/blob/7417798d5bb1f59103f23d446154e0d435dafb5e/core/core-backend/src/main/resources/ai/prompts/dataset-sql-guide/join.md) | 对照借阅样例。需要判断有没有标签时用 `EXISTS`，需要标签数时先按书汇总。比较新增标签前后的借阅数。 |
+| 任务超过一次等待时间怎么办？ | [OpenDataAgent v0.9.0 远程 MCP 规范](https://github.com/opendata-lab/opendataagent/blob/v0.9.0/openspec/specs/integration/remote-mcp/spec.md) · [测试](https://github.com/opendata-lab/opendataagent/blob/v0.9.0/dataagent-backend/tests/test_remote_mcp.py#L656-L717) | 让查询超过 25 秒，收到 `in_progress` 后用原 `run_id` 续查。检查任务创建次数和返回前的权限复查。 |
+| 后台任务继承了谁的权限？ | [Datasette Agent 0.8a0 文档](https://github.com/datasette/datasette-agent/blob/0.8a0/README.md) · [预发布说明](https://github.com/datasette/datasette-agent/releases/tag/0.8a0) | 分别用有权和无权的测试身份运行后台任务，核对模型能看到哪些工具，再检查持久化会话的可见性。 |
+| 改名的字段还在哪些图表里出现？ | [dbt Charts 的 CI 教程](https://docs.dbtcharts.com/guides/ci/) | 仅修改上游模型列名，用 `dbt parse` 更新清单，再用 `dct validate charts` 检查看板。单独记录无法推断的列。 |
+
 ## 四条动手阅读路线
 
 | 路线 | 建议顺序 | 第一轮应留下的产物 |

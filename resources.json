@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-25",
   "timezone": "Asia/Shanghai",
   "scope": "2026-focused Data Agent architectures, public implementations, evaluations, papers, talks, and living documentation with selected earlier conference papers, competitions, and talks",
   "resources": [
@@ -5749,7 +5749,7 @@
     },
     {
       "id": "opendataagent-pi-sandbox-implementation",
-      "date": "2026-11-28",
+      "date": "2026-12-23",
       "date_basis": "released",
       "title": "OpenDataAgent",
       "organization": "opendata-lab",
@@ -5764,24 +5764,47 @@
         "trace",
         "visualization"
       ],
-      "summary": "FastAPI 协调 Pi Agent 按执行段运行，把状态和事件持久化并用 SSE 回传。工具运行在隔离沙箱，报表与附件留在工作空间，可接数据工具和嵌入式聊天入口。",
-      "date_evidence": "官方 v0.3.0 发布页标注 2026-11-28T03:06:09Z（上海时间 11:06）。",
-      "evidence_url": "https://github.com/opendata-lab/opendataagent/releases/tag/v0.3.0",
+      "summary": "FastAPI 协调分段执行，事件持久化后通过 SSE 回传。v0.9.0 的远程 MCP 接口限制每次等待时长，长任务可凭同一个 run_id 继续等待，返回前再次核对权限。",
+      "date_evidence": "官方发布页记录 v0.9.0 于 2026-12-23T13:53:25Z 发布。",
+      "evidence_url": "https://github.com/opendata-lab/opendataagent/releases/tag/v0.9.0",
       "license": "GPL-3.0",
-      "license_url": "https://github.com/opendata-lab/opendataagent/blob/v0.3.0/LICENSE",
-      "technical_material_url": "https://github.com/opendata-lab/opendataagent/blob/v0.3.0/docs/handbook/architecture.md",
+      "license_url": "https://github.com/opendata-lab/opendataagent/blob/v0.9.0/LICENSE",
+      "technical_material_url": "https://github.com/opendata-lab/opendataagent/blob/v0.9.0/docs/handbook/architecture.md",
       "component_type": "agent",
-      "use_case": "按 Compose 文档接一个样例数据工具，对照会话暂停恢复、SSE 事件与分析产物落盘。",
-      "caveat": "部署需要另备 MySQL，并配置模型与数据服务。MCP 请求的身份头用于审计，数据权限由实际服务和凭据约束。",
+      "use_case": "让一次任务超过 25 秒。收到 in_progress 后用 get_run 查询原任务，检查是否只执行一次，并模拟等待期间权限变化。",
+      "caveat": "25 秒是单次长轮询的等待上限。部署需另备 MySQL 和模型。数据授权取决于所接 MCP 服务的实现。",
       "reading_path": [
         {
-          "title": "v0.3.0 Compose 部署",
-          "url": "https://github.com/opendata-lab/opendataagent/blob/v0.3.0/deploy/README.md",
-          "focus": "准备独立 MySQL，再配置后端、模型和样例数据工具。"
+          "title": "v0.9.0 Compose 部署",
+          "url": "https://github.com/opendata-lab/opendataagent/blob/v0.9.0/deploy/README.md",
+          "focus": "准备数据库和服务依赖。"
+        },
+        {
+          "title": "远程 MCP 行为约定",
+          "url": "https://github.com/opendata-lab/opendataagent/blob/v0.9.0/openspec/specs/integration/remote-mcp/spec.md",
+          "focus": "分别检查续接、取消和返回结果前的权限校验。"
+        },
+        {
+          "title": "远程调用测试",
+          "url": "https://github.com/opendata-lab/opendataagent/blob/v0.9.0/dataagent-backend/tests/test_remote_mcp.py#L656-L717",
+          "focus": "对照长任务和权限复查用例。"
         }
       ],
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-25",
+      "release_updates": [
+        {
+          "version": "v0.3.0",
+          "published_at": "2026-11-28T03:06:09Z",
+          "url": "https://github.com/opendata-lab/opendataagent/releases/tag/v0.3.0"
+        },
+        {
+          "version": "v0.9.0",
+          "published_at": "2026-12-23T13:53:25Z",
+          "url": "https://github.com/opendata-lab/opendataagent/releases/tag/v0.9.0"
+        }
+      ],
+      "verification_scope": "核对发布记录、架构、部署说明、MCP 规范、测试源码和许可证，未运行服务。"
     },
     {
       "id": "taobao-live-superdata-semantic-dsl",
@@ -5914,7 +5937,7 @@
     },
     {
       "id": "datasette-agent-sqlite-plugin",
-      "date": "2026-11-24",
+      "date": "2026-12-23",
       "date_basis": "released",
       "title": "Datasette Agent",
       "organization": "Datasette",
@@ -5929,23 +5952,36 @@
         "analytics",
         "visualization"
       ],
-      "summary": "在 Datasette 里用对话探索 SQLite 数据库，模型通过 SQL 工具检索表和回答问题。Datasette 插件可扩展工具及图表，查询保存等能力走 Datasette 权限和确认流程。",
-      "date_evidence": "维护者发布日志与 PyPI 均记录 0.7a1 于 2026-11-24 发布。",
-      "evidence_url": "https://simonwillison.net/2026/Nov/24/datasette-agent/",
+      "summary": "在 Datasette 里用 SQL 工具探索 SQLite。0.8a0 会按后台任务的执行身份过滤工具，命令行可把对话写入内部数据库，供相同身份在网页查看。",
+      "date_evidence": "官方发布页记录 0.8a0 于 2026-12-23T11:06:46Z 发布，标为预发布。",
+      "evidence_url": "https://github.com/datasette/datasette-agent/releases/tag/0.8a0",
       "license": "Apache-2.0",
-      "license_url": "https://github.com/datasette/datasette-agent/blob/0.7a1/LICENSE",
-      "technical_material_url": "https://github.com/datasette/datasette-agent/blob/0.7a1/README.md",
+      "license_url": "https://github.com/datasette/datasette-agent/blob/0.8a0/LICENSE",
+      "technical_material_url": "https://github.com/datasette/datasette-agent/blob/0.8a0/README.md",
       "component_type": "agent",
-      "use_case": "在空白 SQLite 样本库中检查数据库访问、SQL 问答以及给插件加入图表工具后的路由。",
-      "caveat": "0.7a1 是 alpha 版本。启用保存或写入工具时，应针对实际角色核对权限与批准流程。",
+      "use_case": "给两个测试身份配置不同权限，比较后台 Agent 收到的工具列表，再检查命令行保存的会话分别对谁可见。",
+      "caveat": "0.8a0 为 alpha。文档说明 ask_user 恢复时会从头执行工具函数，带副作用的步骤应放在确认之后。",
       "related_materials": [
         {
           "title": "Datasette 团队的安装与演示",
           "url": "https://datasette.io/blog/2026/datasette-agent"
+        },
+        {
+          "title": "0.7a1 维护者记录",
+          "url": "https://simonwillison.net/2026/Nov/24/datasette-agent/"
         }
       ],
       "added_on": "2026-11-30",
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-12-25",
+      "release_updates": [
+        {
+          "version": "0.8a0",
+          "published_at": "2026-12-23T11:06:46Z",
+          "url": "https://github.com/datasette/datasette-agent/releases/tag/0.8a0",
+          "prerelease": true
+        }
+      ],
+      "verification_scope": "核对预发布说明、固定版本 README 和许可证，未安装插件。"
     },
     {
       "id": "amap-data-agent-trustworthy-decisions",
@@ -11849,9 +11885,391 @@
       ],
       "added_on": "2026-12-18",
       "last_verified": "2026-12-18"
+    },
+    {
+      "id": "dataease-dataset-sql-assistant",
+      "date": "2026-12-24",
+      "date_basis": "released",
+      "title": "DataEase v3.4.0 · 数据集 AI 助手",
+      "organization": "DataEase",
+      "url": "https://github.com/dataease/dataease",
+      "section": "open-source",
+      "language": "zh",
+      "status": "active-project",
+      "tags": [
+        "sql",
+        "chatbi",
+        "validation",
+        "tool-use",
+        "semantic-validation"
+      ],
+      "summary": "在 BI 数据集编辑器里，助手先查物理字段和表间关系，再按方言生成查询。propose_sql 尝试预览一行，只把校验反馈交给模型。关联指南单独讨论了汇总前如何保持事实表的粒度。",
+      "date_evidence": "官方发布页记录 v3.4.0 于 2026-12-24T05:54:52Z 发布。",
+      "evidence_url": "https://github.com/dataease/dataease/releases/tag/v3.4.0",
+      "license": "修改版 GPLv3（附加条款）",
+      "license_url": "https://github.com/dataease/dataease/blob/7417798d5bb1f59103f23d446154e0d435dafb5e/LICENSE",
+      "license_note": "固定版本的许可证另列前端标识、版权信息和贡献条件。",
+      "technical_material_url": "https://github.com/dataease/dataease/blob/7417798d5bb1f59103f23d446154e0d435dafb5e/core/core-backend/src/main/resources/ai/prompts/tools/dataset-sql.md",
+      "component_type": "bi-assistant",
+      "use_case": "只要求判断是否存在明细时试用 EXISTS。需要明细数量时先按事实键聚合，再比较两种查询的计数。",
+      "caveat": "需配置模型。预览通过只能提供执行线索，不能证明统计粒度正确。",
+      "reading_path": [
+        {
+          "title": "项目与部署说明",
+          "url": "https://github.com/dataease/dataease/blob/7417798d5bb1f59103f23d446154e0d435dafb5e/README.md",
+          "focus": "确认编辑器和数据源的运行条件。"
+        },
+        {
+          "title": "关联与汇总指南",
+          "url": "https://github.com/dataease/dataease/blob/7417798d5bb1f59103f23d446154e0d435dafb5e/core/core-backend/src/main/resources/ai/prompts/dataset-sql-guide/join.md",
+          "focus": "区分明细展示、存在性判断和分组汇总。"
+        }
+      ],
+      "release_updates": [
+        {
+          "version": "v3.4.0",
+          "published_at": "2026-12-24T05:54:52Z",
+          "url": "https://github.com/dataease/dataease/releases/tag/v3.4.0"
+        }
+      ],
+      "verification_scope": "核对发布说明、固定版本的工具提示、关联指南和许可证。未部署服务。",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "atlan-analytics-agent-plugin",
+      "date": "2026-12-24",
+      "date_basis": "updated",
+      "title": "Analytics Agent",
+      "organization": "Atlan",
+      "url": "https://github.com/atlan-oss/analytics-agent",
+      "section": "open-source",
+      "language": "en",
+      "status": "active-project",
+      "tags": [
+        "skills",
+        "context",
+        "sqlite",
+        "verification",
+        "metrics"
+      ],
+      "summary": "给现有 AI 工具增加问数能力。先找用户确认的口径和项目里的计算依据，经许可再参考历史查询。回答同时给出数字、计算方法和依据，并检查重复计数和未结束的统计周期。",
+      "date_evidence": "项目 1.0.1 提交于 2026-12-24T08:06:32Z，调整了插件目录和各宿主的安装方式。",
+      "evidence_url": "https://github.com/atlan-oss/analytics-agent/commit/f7cf15bf1d2de2f8c0e43b37c600d77b2d36dc41",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/atlan-oss/analytics-agent/blob/f7cf15bf1d2de2f8c0e43b37c600d77b2d36dc41/LICENSE",
+      "technical_material_url": "https://github.com/atlan-oss/analytics-agent/blob/f7cf15bf1d2de2f8c0e43b37c600d77b2d36dc41/skills/ask/SKILL.md",
+      "component_type": "plugin",
+      "use_case": "给虚构 CSV 加一行合计，比较前后答案，检查助手能否指出重复计入的风险，并在确认后再保留口径。",
+      "caveat": "本地文件工具需要 Python 3.9+，交互需要宿主。数仓权限取决于连接器。默认遥测可按隐私说明关闭。",
+      "reading_path": [
+        {
+          "title": "安装和数据源",
+          "url": "https://github.com/atlan-oss/analytics-agent/blob/f7cf15bf1d2de2f8c0e43b37c600d77b2d36dc41/README.md",
+          "focus": "从 CSV 或 SQLite 开始，检查答案引用了哪条规则。"
+        },
+        {
+          "title": "本地检查",
+          "url": "https://github.com/atlan-oss/analytics-agent/blob/f7cf15bf1d2de2f8c0e43b37c600d77b2d36dc41/CONTRIBUTING.md",
+          "focus": "用 make check 核对插件测试范围。"
+        },
+        {
+          "title": "隐私与遥测",
+          "url": "https://github.com/atlan-oss/analytics-agent/blob/f7cf15bf1d2de2f8c0e43b37c600d77b2d36dc41/PRIVACY.md",
+          "focus": "查看事件字段、存储与退出方式。"
+        }
+      ],
+      "verification_scope": "核对插件提交、工作流程、测试说明、隐私声明和根许可证，未运行插件。",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "dataworks-agent-goal-task",
+      "date": "2026-12-23",
+      "date_basis": "updated",
+      "title": "DataAgent 智能 Goal 任务",
+      "organization": "阿里云 DataWorks",
+      "url": "https://help.aliyun.com/zh/dataworks/user-guide/dataagent-intelligent-goal-task",
+      "section": "living-doc",
+      "language": "zh",
+      "status": "living-doc",
+      "tags": [
+        "data-engineering",
+        "execution",
+        "human-in-the-loop",
+        "observability",
+        "cost-control"
+      ],
+      "summary": "用实时同步的延迟或故障触发排障，先限定可调参数和算力上限，调整后在稳定窗口内判断是否恢复。执行结束时，系统分别标出目标达成、无需变更或目标未达成。",
+      "use_case": "比较延迟自行消退和触及资源上限两种情况，核对结论、观察指标和后续动作。遇到同表写入冲突时检查人工确认点。",
+      "caveat": "文档涉及按量计费服务及资源组配置。仅核对官方操作说明，未在云端运行。",
+      "date_evidence": "官方帮助页的 last-modified 元数据为 2026-12-23T15:19:23+08:00。",
+      "evidence_url": "https://help.aliyun.com/zh/dataworks/user-guide/dataagent-intelligent-goal-task",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "github-qubot-learning-loops",
+      "date": "2026-12-22",
+      "date_basis": "published",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "organization": "GitHub / Tobias Tschuemperlin",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "section": "architecture",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "context",
+        "memory",
+        "retrieval",
+        "failure-analysis",
+        "evaluation"
+      ],
+      "summary": "Qubot 每晚把人工发起且执行成功的查询去重，按采用情况等信号排序并生成可检索的意图描述。每周再从会话中找反复出现的重试，核对现有目录和技能后提出修改。",
+      "date_evidence": "GitHub 工程博客署名文章标注 2026-12-22。",
+      "evidence_url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "use_case": "把最后答对但多次重试的任务单列，检查修订目录后同类错误是否减少。再单独开关历史查询检索，测首轮正确率。",
+      "caveat": "文章中的查询库对照来自 GitHub 内部题集。周度修订的贡献需另测。",
+      "reading_path": [
+        {
+          "title": "Qubot 架构前篇",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/how-we-built-an-internal-data-analytics-agent/",
+          "focus": "先看上下文如何进入一次分析，再看跨会话更新。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "dbt-charts-agent-board-validation",
+      "date": "2026-12-22",
+      "date_basis": "updated",
+      "title": "dbt Charts: Analytics built for AI agents",
+      "organization": "dbt Labs / Daniel Poppy",
+      "url": "https://www.getdbt.com/blog/dbt-charts-analytics-built-for-ai-agents",
+      "section": "architecture",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "visualization",
+        "dbt",
+        "validation",
+        "regression",
+        "lineage"
+      ],
+      "summary": "把 Agent 生成的筛选、查询、图表与布局写入同一份 YAML。结合 dbt 模型清单，评审时就能定位仍在引用旧字段的看板。",
+      "date_evidence": "原文标注 Last edited on Dec 22, 2026，按修订日收录。",
+      "evidence_url": "https://www.getdbt.com/blog/dbt-charts-analytics-built-for-ai-agents",
+      "use_case": "在测试分支只改模型输出列名，保留看板原引用。用 dbt parse 更新清单，再跑 dct validate charts，观察能否在仓库表重建前定位失效字段。",
+      "caveat": "静态推断无法展开的列会触发警告。引用有效也可能算错指标，仍要对账。",
+      "reading_path": [
+        {
+          "title": "看板持续集成指南",
+          "url": "https://docs.dbtcharts.com/guides/ci/",
+          "focus": "比较结构、模型清单和连接数仓三种检查需要哪些输入。"
+        }
+      ],
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "right-rows-wrong-rule",
+      "date": "2026-12-24",
+      "date_basis": "published",
+      "title": "Right Rows, Wrong Rule? Testing Text-to-SQL Filters by Recombining Observed Values",
+      "organization": "Zhiyang Niu et al. / 哈尔滨工业大学",
+      "url": "https://arxiv.org/abs/2612.41206",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "text-to-sql",
+        "evaluation",
+        "verification",
+        "testing"
+      ],
+      "date_evidence": "arXiv 提交历史显示 v1 首次提交于 2026-12-24。",
+      "evidence_url": "https://arxiv.org/abs/2612.41206",
+      "summary": "缺少一个筛选条件的 SQL 也可能碰巧选中正确的行。用各列出现过的值拼出新行，让它只违反其中一项条件，就能观察查询是否把它误选进来。",
+      "use_case": "先比较原表命中的行，再逐个加入只违反一项条件的反例，定位漏写的筛选条件。",
+      "caveat": "论文的保证限定在列区间条件的合取与观测值的重组空间内。WikiSQL 提供原始数据，未核实论文专用代码。",
+      "reading_path": [
+        {
+          "title": "附录 A 审计协议",
+          "url": "https://arxiv.org/html/2612.41206v1#A1",
+          "focus": "核对任务筛选、候选预测和额外行的构造。"
+        },
+        {
+          "title": "WikiSQL 数据与原始评测器",
+          "url": "https://github.com/salesforce/WikiSQL/tree/cffb423077756d04c1bac5bcd45167c86903fbcb",
+          "focus": "区分基础数据集与论文新增的边界测试。"
+        },
+        {
+          "title": "本仓 SQLite 反例",
+          "url": "https://github.com/Pyramiding/awesome-data-agents/blob/main/examples/filter-counterexample.sql",
+          "focus": "在虚构图书表中分别漏掉楼层和载体条件。"
+        }
+      ],
+      "verification_scope": "运行了本仓独立编写的 SQLite 教学样例，未重跑 WikiSQL 实验。",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "intentguard-sql-recovery",
+      "date": "2026-12-23",
+      "date_basis": "published",
+      "title": "IntentGuard: SQL Recovery When the Initial Query Is Wrong",
+      "organization": "Jiaheng Huang, Dingfeng Wang, Huck Boon Soon",
+      "url": "https://arxiv.org/abs/2612.38209",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "text-to-sql",
+        "verification",
+        "evaluation",
+        "failure-analysis"
+      ],
+      "date_evidence": "arXiv 提交历史显示 v1 首次提交于 2026-12-23。",
+      "evidence_url": "https://arxiv.org/abs/2612.38209",
+      "summary": "初始 SQL 超时后，等价改写也会保留原查询的逻辑错误。IntentGuard 从问题和表定义提取约束，在执行改写前检查时间边界和关联是否放大行数。",
+      "use_case": "对同一问题和模型，分别统计改写后答对、仍然答错、转为澄清或放弃的次数，再对照调用开销。",
+      "caveat": "本仓复算的是作者对第七组的判定标签。论文另报无时间戳的 BIRD-Dev 子集上两种策略答对数相同。",
+      "reading_path": [
+        {
+          "title": "作者代码与评测说明",
+          "url": "https://github.com/kilianhuang/intentguard/tree/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25",
+          "focus": "区分结构检查器测试与恢复策略对照。"
+        },
+        {
+          "title": "第七组逐题记录",
+          "url": "https://github.com/kilianhuang/intentguard/blob/16f3e9d41c9836fbe2da03c535856b0cdf2aaa25/results/p12_v5_cohort7_clean_ledger.jsonl",
+          "focus": "每行包含同一个模型和问题下的多种策略。"
+        },
+        {
+          "title": "本仓逐条复算",
+          "url": "https://github.com/Pyramiding/awesome-data-agents/blob/main/reproductions/intentguard.md",
+          "focus": "核对 96 对结果的转移表、调用数和复算命令。"
+        }
+      ],
+      "verification_scope": "按模型和题号核对 48 题 × 2 个模型的公开记录。未重新调用模型或执行作者的 PostgreSQL 查询。",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "bridgesql-execution-grounded-curation",
+      "date": "2026-12-22",
+      "date_basis": "published",
+      "title": "BridgeSQL: Bridging the Synthesis-Execution Gap in Text-to-SQL with Execution-Grounded Data Curation",
+      "organization": "Yin Zhu, Yifu Liu, Teng Cao, Bin Yang / Alibaba",
+      "url": "https://arxiv.org/abs/2612.36467",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "text-to-sql",
+        "synthetic-data",
+        "execution",
+        "training"
+      ],
+      "date_evidence": "arXiv 提交历史显示 v1 首次提交于 2026-12-22。",
+      "evidence_url": "https://arxiv.org/abs/2612.36467",
+      "summary": "用模型编写的程序给空数据库填入满足约束的记录，再执行多个模型的候选 SQL，按结果一致性筛选训练样本。论文讨论了监督微调与基于可验证奖励的强化学习。",
+      "use_case": "先检查合成库里的候选 SQL 能否产生不同结果，再评估按执行结果筛选样本的收益。",
+      "caveat": "作者在 arXiv 注明 ICDM 2026 接收。固定版本未附 48k 和 5k 成品及填好的数据库，重建和训练需另备模型及算力。",
+      "reading_path": [
+        {
+          "title": "数据构造与训练说明",
+          "url": "https://github.com/alibaba/XiYan-SQL/tree/6e102ff35b2c95c0c197d9a0454608efe6b0dc68/BridgeSQL",
+          "focus": "从选库、填充、候选执行到训练分别核对输入。"
+        },
+        {
+          "title": "上游 SynSQL-2.5M",
+          "url": "https://huggingface.co/datasets/seeklhy/SynSQL-2.5M",
+          "focus": "区分上游合成问题和作者筛选出的训练集。"
+        }
+      ],
+      "verification_scope": "核对预印本、代码目录与上游数据入口，未生成数据库或训练模型。",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": "pipette-self-checking-queries",
+      "date": "2026-12-21",
+      "date_basis": "published",
+      "title": "Pipette: A Self-Checking Query Language for LLM Agents -- Learned from One Page, Trained into a 4B Model",
+      "organization": "Gene Zhang",
+      "url": "https://arxiv.org/abs/2612.33805",
+      "section": "research",
+      "language": "en",
+      "status": "published",
+      "tags": [
+        "text-to-sql",
+        "verification",
+        "postgresql",
+        "evaluation"
+      ],
+      "date_evidence": "arXiv 提交历史显示 v1 首次提交于 2026-12-21。",
+      "evidence_url": "https://arxiv.org/abs/2612.33805",
+      "summary": "将管道式查询编译成 PostgreSQL SQL，在同一数据快照内检查关联增行、排序并列和空值等情况。遇到拒绝时，模型可在预算内修订查询。",
+      "use_case": "用相同题目和修复轮数比较 SQL 与 Pipette，区分主动拒绝、修复成功和输出了错误结果三种情况。",
+      "caveat": "内置 63 道易错题和 59 道普通题。参考查询检查需要 Python 3 和 PostgreSQL，BIRD Mini-Dev 数据另取。论文未发现前沿模型配对准确率有显著优势。",
+      "reading_path": [
+        {
+          "title": "编译器与语言设计",
+          "url": "https://github.com/genezhang/pipette/tree/f2de04c34c5e228dd395b721cd37bc3790d8e87f",
+          "focus": "区分静态检查与读取数据后的判断。"
+        },
+        {
+          "title": "评测与环境说明",
+          "url": "https://github.com/genezhang/pipette/blob/f2de04c34c5e228dd395b721cd37bc3790d8e87f/eval/README.md",
+          "focus": "从 verify_gold.py 入手，对照参考查询、等价查询和错误写法。"
+        },
+        {
+          "title": "内置题集",
+          "url": "https://github.com/genezhang/pipette/tree/f2de04c34c5e228dd395b721cd37bc3790d8e87f/eval/questions",
+          "focus": "按错误类型选择陷阱题和普通题。"
+        },
+        {
+          "title": "样例数据库",
+          "url": "https://github.com/genezhang/pipette/tree/f2de04c34c5e228dd395b721cd37bc3790d8e87f/eval/fixture",
+          "focus": "核对建表脚本、数据与模式文件。"
+        }
+      ],
+      "verification_scope": "核对作者提供的编译器、题集和运行说明，未执行模型评测。",
+      "added_on": "2026-12-25",
+      "last_verified": "2026-12-25"
     }
   ],
   "refresh_history": [
+    {
+      "id": "2026-12-25-query-verification",
+      "title": "查询校验、执行恢复与经验复用",
+      "kind": "incremental",
+      "as_of": "2026-12-25",
+      "window_start": "2026-12-19",
+      "previous_as_of": "2026-12-18",
+      "base_commit": "63a82c52b3f18c8e411b362df76eafdafa68cf60",
+      "previous_total": 367,
+      "added_total": 9,
+      "updated_total": 2,
+      "added_ids": [
+        "dataease-dataset-sql-assistant",
+        "atlan-analytics-agent-plugin",
+        "dataworks-agent-goal-task",
+        "github-qubot-learning-loops",
+        "dbt-charts-agent-board-validation",
+        "right-rows-wrong-rule",
+        "intentguard-sql-recovery",
+        "bridgesql-execution-grounded-curation",
+        "pipette-self-checking-queries"
+      ],
+      "updated_ids": [
+        "opendataagent-pi-sandbox-implementation",
+        "datasette-agent-sqlite-plugin"
+      ],
+      "review_note": "新增 2 篇工程文章、2 个公开实现、1 份官方文档和 4 篇论文。更新 OpenDataAgent 与 Datasette Agent 的版本证据。实跑虚构图书筛选反例，按模型与题号复算 IntentGuard 第七组公开判定。"
+    },
     {
       "id": "2026-12-18-agent-execution-eval",
       "title": "Data Agent 执行与评测实战",

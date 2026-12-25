@@ -4,6 +4,16 @@
 
 按批次查看新增资料、条目修订和核验说明。每个资料批次都有固定的网页版链接。条目沿用原始发布、会议场次或版本日期，站点改版也在这里留档。
 
+## 2026-12-25 查询校验、执行恢复与经验复用
+
+[查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification#library) · [只看这批论文](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification&type=research#library) · [项目练习](PROJECT_GUIDE.md#从问数到验收)
+
+12 月 19 日至 25 日新增 **9 条**，总数从 **367 条增至 376 条**。另有 **2 个项目**更新版本，沿用原条目。
+
+- **查询怎样才算通过？** [DataEase](https://github.com/dataease/dataease/releases/tag/v3.4.0) 给出编辑器的 SQL 校验流程，[Atlan](https://github.com/atlan-oss/analytics-agent) 追踪计算依据，[dbt Charts](https://www.getdbt.com/blog/dbt-charts-analytics-built-for-ai-agents) 把看板字段引用放进持续集成检查。
+- **一次任务结束后还要看什么？** [DataWorks](https://help.aliyun.com/zh/dataworks/user-guide/dataagent-intelligent-goal-task) 用观察窗口验收恢复效果，[GitHub Qubot](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/) 从多次重试中发现过期知识。更新 [OpenDataAgent v0.9.0](https://github.com/opendata-lab/opendataagent/releases/tag/v0.9.0) 与 [Datasette Agent 0.8a0](https://github.com/datasette/datasette-agent/releases/tag/0.8a0)，分别核对长任务续接和后台工具权限。后者为预发布版。
+- **论文与实操。** BridgeSQL 讨论训练样本构造，Pipette 讨论运行时检查。另两篇配有本仓实操，分别用 [独立 SQLite 反例](examples/filter-counterexample.sql) 展示漏掉条件的影响，按作者公开的结果标签 [复算 IntentGuard 的 96 对记录](reproductions/intentguard.md)。未运行模型评测或部署上述项目。
+
 ## Data Agent 执行与评测实战
 
 [查看网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-18-agent-execution-eval#library) · [专题导读](AGENT_PRACTICE.md)

@@ -6,9 +6,9 @@
 
 A curated guide to Data Agent architectures, implementations, research, competitions, and talks, with Chinese reading notes and links to original sources.
 
-**367 条资料** · `89` 架构与实践 · `40` 公开实现 · `45` 分享与议程 · `128` 研究 · `36` 持续文档 · `29` 评测
+**376 条资料** · `91` 架构与实践 · `42` 公开实现 · `45` 分享与议程 · `132` 研究 · `37` 持续文档 · `29` 评测
 
-**资料截止：2026-12-18（Asia/Shanghai）** · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
+**资料截止：2026-12-25（Asia/Shanghai）** · [本批新增 9 条、更新 2 条](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification#library) · [收录方法](METHODOLOGY.md) · [机器可读索引](resources.json)
 
 ![Data Agent 系统参考图。身份、权限、预算和审计贯穿上下文检索、工具执行与结果验证。运行记录经评测与人工审核后用于改进。](data-agent-system-map-v2.png)
 
@@ -25,7 +25,7 @@ A curated guide to Data Agent architectures, implementations, research, competit
 | 选择实现并跑通样例 | [项目指南](PROJECT_GUIDE.md#按任务选择起点) · [实现选型快表](#选型快表) |
 | 找讲义、实录与工程案例 | [公开分享](TALKS.md) · [DataFunTalk](TALKS.md#datafuntalk-讲义与图文实录) · [国内案例](#国内工程案例与项目文档) · [海外案例](#海外工程案例与项目文档) |
 | 找论文、数据和复现入口 | [论文目录](PAPERS.md) · [本仓实跑记录](#论文筛选与本仓实跑) · [评测基准](#benchmark-选择指南) |
-| 验证 Agent 的执行和修复 | [执行与评测实战](AGENT_PRACTICE.md) · [SQLite 样例](examples/join-cardinality.sql) |
+| 验证 Agent 的执行和修复 | [执行与评测实战](AGENT_PRACTICE.md) · [漏筛反例](examples/filter-counterexample.sql) · [IntentGuard 复算](reproductions/intentguard.md) |
 | 看竞赛、数据与获奖方案 | [KDD Cup 与阿里云天池](#竞赛与赛后方案) |
 | 回查收录批次 | [更新记录与网页版批次链接](UPDATES.md) |
 
@@ -201,7 +201,7 @@ Trace → Evals → 回归 → 反馈/记忆
 
 ### 执行与评测实战
 
-用虚构的图书借阅数据复现关联重复计数，练习工具执行、结果对账与失败恢复。专题给出固定模型和预算的策略对照方法，并收录工程复盘、官方实操与评测论文。 [专题导读](AGENT_PRACTICE.md) · [网页版资料批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-18-agent-execution-eval#library)
+**SQL 查出的数字对了，筛选条件就一定写全了吗？** 用两组 SQLite 样例复现漏筛和关联重复计数，再用 IntentGuard 的公开记录区分改对、仍然答错和转为澄清或放弃三种结果。 [专题导读](AGENT_PRACTICE.md) · [逐题复算](reproductions/intentguard.md) · [本批 4 篇论文](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification&type=research#library)
 
 ### 竞赛与赛后方案
 
@@ -221,7 +221,7 @@ Trace → Evals → 回归 → 反馈/记忆
 
 ## 增量更新
 
-每批新增、修订和材料复核均可从固定的网页版链接回查。 [完整更新记录](UPDATES.md) · [最近一批 · 执行与评测](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-18-agent-execution-eval#library)
+**12 月 25 日** · 从 [DataEase 关联指南](https://github.com/dataease/dataease/blob/7417798d5bb1f59103f23d446154e0d435dafb5e/core/core-backend/src/main/resources/ai/prompts/dataset-sql-guide/join.md) 看如何避免重复计数，从 [GitHub Qubot](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/) 看如何把反复重试变成目录修订。 [项目练习](PROJECT_GUIDE.md#从问数到验收) · [网页版批次](https://pyramiding.github.io/awesome-data-agents/?batch=2026-12-25-query-verification#library) · [完整更新记录](UPDATES.md)
 
 <a name="11-月工程落地与开源实现补录"></a>
 <a name="2026-11-30可跟做的工程分享与开源实现"></a>
